@@ -1,0 +1,102 @@
+[
+  {
+    "customerId": "679b12fae3456b0012cd89f5",
+    "status": 1,
+    "shippingCost": 5.99,
+    "products": [
+      {
+        "productId": "67a12e9f8f2c3000185d3b9e",
+        "quantity": 2,
+        "variantId": "67a12e9f8f2c3000185d3b9f",
+        "priceAtPurchase": 199.99
+      },
+      {
+        "productId": "67a13c4a9b2d90001a7f2b8c",
+        "quantity": 1,
+        "priceAtPurchase": 89.5
+      }
+    ],
+    "shippingAddress": {
+      "fullName": "Rakibul Hasan",
+      "phone": "+8801770001111",
+      "street": "House 12, Road 5, Uttara",
+      "city": "Dhaka",
+      "postalCode": "1230",
+      "country": "Bangladesh"
+    },
+    "paymentInfo": {
+      "method": "card",
+      "status": "paid",
+      "transactionId": "txn_9a2b3c4d5e6f7g",
+      "amount": 489.48,
+      "currency": "USD"
+    },
+    "couponCode": "WINTER25",
+    "note": "Please deliver between 9AM–12PM",
+    "deliveryOption": "express",
+    "orderDate": "2025-11-01T14:22:00Z",
+    "expectedDeliveryDate": "2025-11-03T14:22:00Z"
+  },
+
+  {
+    "orderId": "ORD-20251101-00123",
+    "customer": {
+      "id": "679b12fae3456b0012cd89f5",
+      "name": "Rakibul Hasan",
+      "email": "rakibul@example.com",
+      "phone": "+8801770001111"
+    },
+    "items": [
+      {
+        "productId": "67a12e9f8f2c3000185d3b9e",
+        "name": "iPhone 15 Pro",
+        "variantId": "67a12e9f8f2c3000185d3b9f",
+        "variantName": "256GB - Black Titanium",
+        "quantity": 2,
+        "unitPrice": 199.99,
+        "subtotal": 399.98
+      },
+      {
+        "productId": "67a13c4a9b2d90001a7f2b8c",
+        "name": "AirPods Pro",
+        "quantity": 1,
+        "unitPrice": 89.5,
+        "subtotal": 89.5
+      }
+    ],
+    "shipping": {
+      "address": {
+        "fullName": "Rakibul Hasan",
+        "street": "House 12, Road 5, Uttara",
+        "city": "Dhaka",
+        "postalCode": "1230",
+        "country": "Bangladesh"
+      },
+      "deliveryOption": "express",
+      "expectedDeliveryDate": "2025-11-03T14:22:00Z",
+      "trackingId": null,
+      "shippingCost": 5.99
+    },
+    "payment": {
+      "method": "card",
+      "status": "paid",
+      "transactionId": "txn_9a2b3c4d5e6f7g",
+      "amount": 495.47,
+      "currency": "USD",
+      "paidAt": "2025-11-01T14:22:00Z"
+    },
+    "discount": {
+      "couponCode": "WINTER25",
+      "discountAmount": 10.0
+    },
+    "additionalInfo": {
+      "note": "Please deliver between 9AM–12PM",
+      "orderFrom": "web"
+    },
+    "timestamps": {
+      "orderDate": "2025-11-01T14:22:00Z",
+      "updatedAt": "2025-11-01T14:25:00Z"
+    },
+    "status": "processing"
+  }
+]
