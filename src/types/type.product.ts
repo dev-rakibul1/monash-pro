@@ -73,6 +73,11 @@ export interface IProduct {
   logisticsType: LogisticsType
   shippingCharge: number
 
+  quantity?: number
+  productId: string
+
+  message?: string
+
   // relations
   variants?: Variant[]
   reviews?: Review[]

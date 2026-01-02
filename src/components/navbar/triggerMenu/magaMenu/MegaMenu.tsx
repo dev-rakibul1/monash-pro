@@ -8,6 +8,7 @@ import {
   MenuOutlined,
   RightOutlined,
 } from '@ant-design/icons'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
@@ -85,7 +86,9 @@ function MegaMenuDropdown({
         {/* LEFT IMAGE / INFO */}
         <div>
           {category.image && (
-            <img
+            <Image
+              width={300}
+              height={300}
               src={category.image}
               alt={category.name}
               className='rounded mb-4 aspect-video object-cover'
@@ -164,10 +167,7 @@ export default function CategoryMegaMenu() {
   const router = useRouter()
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  const { data, isLoading, error } = useGetAllCategoryQuery(
-    {},
-    { pollingInterval: 30000 }
-  )
+  const { data, isLoading, error } = useGetAllCategoryQuery(undefined)
 
   const categories: Category[] = data?.data ?? []
 

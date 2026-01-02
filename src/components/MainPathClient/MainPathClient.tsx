@@ -1,7 +1,8 @@
 'use client'
 
 import { useGetSingleCategoryBySlugQuery } from '@/redux/APIs/categories/categoriesAPIs'
-import { IProduct } from '@/types/Common'
+
+import { IProduct } from '@/types/type.product'
 import { Checkbox, Divider, Drawer, Select, Slider, Spin } from 'antd'
 import { ChevronDown, Filter, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -52,10 +53,9 @@ export default function MainPathClient({ categorySlug }: Props) {
   // 1. STATE AND HOOKS
   // =======================================================
 
-  const { data, isLoading, isError } = useGetSingleCategoryBySlugQuery(
-    categorySlug!,
-    { skip: !categorySlug }
-  )
+  const { data, isLoading } = useGetSingleCategoryBySlugQuery(categorySlug!, {
+    skip: !categorySlug,
+  })
 
   const [priceRange, setPriceRange] = useState([3000, 70000])
   const [selectedCountries, setSelectedCountries] = useState<string[]>([])
@@ -432,7 +432,7 @@ export default function MainPathClient({ categorySlug }: Props) {
                     key={product.id}
                     className='bg-white border border-gray-200  transition-shadow duration-300'
                   >
-                    <ProductCard product={product} path='/' />
+                    <ProductCard product={product} />
                   </div>
                 ))}
               </div>

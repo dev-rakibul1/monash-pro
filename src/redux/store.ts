@@ -1,7 +1,7 @@
 // store.ts
 import { configureStore } from '@reduxjs/toolkit'
 import { baseApi } from './APIs/BaseAPIs'
-import { apiBase } from './BaseQuery'
+// import { apiBase } from './BaseQuery'
 import cartReducer from './features/cart'
 import userReducer from './features/user' // Add user reducer
 import wishlistReducer from './features/wishlist'
@@ -11,11 +11,11 @@ export const store = configureStore({
     cart: cartReducer,
     user: userReducer, // Add user reducer
     wishlist: wishlistReducer,
-    [apiBase.reducerPath]: apiBase.reducer,
+    // [apiBase.reducerPath]: apiBase.reducer,
     [baseApi.reducerPath]: baseApi.reducer,
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(apiBase.middleware, baseApi.middleware),
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware().concat(baseApi.middleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>

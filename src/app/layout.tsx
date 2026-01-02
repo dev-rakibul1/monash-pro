@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Flipcart-x',
-  description: 'MetaMart main layout page',
+  title: 'MONASH Lite',
+  description: 'MONASH Lite main layout page',
 }
 
 export default function RootLayout({
@@ -13,10 +13,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <Providers>
-      <html lang='en'>
-        <body>{children}</body>
-      </html>
-    </Providers>
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
   )
 }

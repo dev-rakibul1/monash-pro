@@ -36,6 +36,7 @@ import {
   WomanOutlined,
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
+import { MenuDividerType } from 'antd/es/menu/interface'
 import Link from 'next/link'
 
 // =======================================================
@@ -44,9 +45,15 @@ import Link from 'next/link'
 
 type AntdMenuItem = Exclude<MenuProps['items'], undefined>[number]
 
-interface CustomMenuItem extends AntdMenuItem {
+type ObjectMenuItem = Exclude<AntdMenuItem, null | MenuDividerType>
+
+type CustomMenuItem = ObjectMenuItem & {
   children?: CustomMenuItem[]
 }
+
+// interface CustomMenuItem extends AntdMenuItem {
+//   children?: CustomMenuItem[]
+// }
 
 type IconType = React.ReactNode
 

@@ -1,5 +1,6 @@
 import { SafetyOutlined } from '@ant-design/icons'
 import React from 'react'
+// @ts-ignore
 import { ShippingAddress } from '../CheckoutCoordinator'
 
 interface AddressSelectorProps {

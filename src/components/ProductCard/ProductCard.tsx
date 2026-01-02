@@ -1,6 +1,6 @@
 'use client'
 
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { ShoppingCartOutlined } from '@ant-design/icons'
 import { Badge, Button, Card, Rate, Space, Tag, Typography } from 'antd'
 import Image from 'next/image'
@@ -15,7 +15,6 @@ type IProps = {
 
 const ProductCard = ({ product }: IProps) => {
   const [client, setClient] = useState(false)
-  // //console.log('ProductCard component rendered with product s:', product)
 
   useEffect(() => {
     setClient(true)
@@ -61,7 +60,7 @@ const ProductCard = ({ product }: IProps) => {
                 {product.images &&
                   product.images
                     .slice(0, 1)
-                    .map((img) => (
+                    .map((img: string) => (
                       <Image
                         key={product.id}
                         src={img}

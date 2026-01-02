@@ -1,5 +1,7 @@
 'use client'
 
+import { useNotification } from '@/utils/Notify'
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   CheckCircleOutlined,
   GlobalOutlined,
@@ -35,6 +37,7 @@ const RegisterCom = () => {
   const [loading, setLoading] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [form] = Form.useForm()
+  const { openNotification } = useNotification()
 
   const onFinish = async (values: {
     firstName: string
@@ -60,8 +63,12 @@ const RegisterCom = () => {
 
       message.success('Registration successful! Welcome to our platform.')
       router.push('/login')
-    } catch (err: any) {
-      message.error(err.message)
+    } catch (error) {
+      openNotification({
+        type: 'error',
+        title: 'Failed to login',
+        message: getRTKErrorMessage(error!),
+      })
     } finally {
       setLoading(false)
     }
@@ -74,7 +81,11 @@ const RegisterCom = () => {
       await form.validateFields(fields)
       setCurrentStep(currentStep + 1)
     } catch (error) {
-      message.error('Please complete all required fields correctly')
+      openNotification({
+        type: 'error',
+        title: 'Please complete all required fields correctly',
+        message: getRTKErrorMessage(error!),
+      })
     }
   }
 
@@ -83,46 +94,46 @@ const RegisterCom = () => {
   }
 
   // Password strength indicator
-  const PasswordStrength = ({ password }: { password: string }) => {
-    if (!password) return null
+  // const PasswordStrength = ({ password }: { password: string }) => {
+  //   if (!password) return null
 
-    const hasMinLength = password.length >= 8
-    const hasUpperCase = /[A-Z]/.test(password)
-    const hasLowerCase = /[a-z]/.test(password)
-    const hasNumber = /\d/.test(password)
+  //   const hasMinLength = password.length >= 8
+  //   const hasUpperCase = /[A-Z]/.test(password)
+  //   const hasLowerCase = /[a-z]/.test(password)
+  //   const hasNumber = /\d/.test(password)
 
-    const strength = [
-      hasMinLength,
-      hasUpperCase,
-      hasLowerCase,
-      hasNumber,
-    ].filter(Boolean).length
-    const strengthText = ['Weak', 'Fair', 'Good', 'Strong'][strength - 1] || ''
-    const strengthColor =
-      ['#ff4d4f', '#faad14', '#a0d911', '#52c41a'][strength - 1] || ''
+  //   const strength = [
+  //     hasMinLength,
+  //     hasUpperCase,
+  //     hasLowerCase,
+  //     hasNumber,
+  //   ].filter(Boolean).length
+  //   const strengthText = ['Weak', 'Fair', 'Good', 'Strong'][strength - 1] || ''
+  //   const strengthColor =
+  //     ['#ff4d4f', '#faad14', '#a0d911', '#52c41a'][strength - 1] || ''
 
-    return (
-      <div style={{ marginTop: 8 }}>
-        <Text style={{ fontSize: 12, color: '#666' }}>Password strength: </Text>
-        <Text style={{ fontSize: 12, fontWeight: 500, color: strengthColor }}>
-          {strengthText}
-        </Text>
-        <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              style={{
-                height: 4,
-                flex: 1,
-                backgroundColor: i <= strength ? strengthColor : '#f0f0f0',
-                borderRadius: 2,
-              }}
-            />
-          ))}
-        </div>
-      </div>
-    )
-  }
+  //   return (
+  //     <div style={{ marginTop: 8 }}>
+  //       <Text style={{ fontSize: 12, color: '#666' }}>Password strength: </Text>
+  //       <Text style={{ fontSize: 12, fontWeight: 500, color: strengthColor }}>
+  //         {strengthText}
+  //       </Text>
+  //       <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
+  //         {[1, 2, 3, 4].map((i) => (
+  //           <div
+  //             key={i}
+  //             style={{
+  //               height: 4,
+  //               flex: 1,
+  //               backgroundColor: i <= strength ? strengthColor : '#f0f0f0',
+  //               borderRadius: 2,
+  //             }}
+  //           />
+  //         ))}
+  //       </div>
+  //     </div>
+  //   )
+  // }
 
   // Steps for the registration process
   const steps = [

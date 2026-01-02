@@ -7,7 +7,7 @@ import {
 } from '@/redux/features/cart'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import { ThemeColors } from '@/theme/color'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from '@ant-design/icons'
 import type { DrawerProps } from 'antd'
 
@@ -91,7 +91,7 @@ const MesageInfo = ({ open, setOpen }: Props) => {
               {/* Product Image */}
               <Col xs={8} sm={8} lg={8}>
                 <Image
-                  src={product.imageUrl}
+                  src={product.images![0]}
                   alt={product.name}
                   style={{
                     width: '100%',

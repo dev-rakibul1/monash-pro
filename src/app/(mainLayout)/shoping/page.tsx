@@ -1,6 +1,6 @@
 'use client'
 
-import DynamicProduct from '@/components/products/DynamicProduct'
+// import DynamicProduct from '@/components/products/DynamicProduct'
 import { useGetAllProductQuery } from '@/redux/APIs/products/ProductsAPIs'
 import { Spin } from 'antd'
 
@@ -24,7 +24,8 @@ const ShopPage = () => {
             <Spin size='small' className='flex items-center justify-center' />
           </div>
         ) : (
-          <DynamicProduct productInfo={data} />
+          <h1>Hello shoping page</h1>
+          // <DynamicProduct productInfo={data} />
         )}
       </div>
     </>

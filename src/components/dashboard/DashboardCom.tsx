@@ -44,7 +44,7 @@ const DashboardCom: React.FC<IProps> = ({ setCollapsed, role }) => {
         defaultSelectedKeys={['home']}
         mode='inline'
         className='bg-primary-light text-secondary border-r-0 h-full pb-10'
-        items={getCustomerSidebarItems(role)}
+        items={getCustomerSidebarItems()}
       />
     </Sider>
   )

@@ -1,5 +1,6 @@
 'use client'
 
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   ArrowLeftOutlined,
   GlobalOutlined,
@@ -32,7 +33,7 @@ const OtpVerificationCom = () => {
   const [timeLeft, setTimeLeft] = useState(60) // 60 seconds countdown
   const router = useRouter()
   const searchParams = useSearchParams()
-  const email = searchParams.get('email')
+  const email = searchParams!.get('email')
 
   // Countdown timer for resend OTP
   useEffect(() => {
@@ -66,8 +67,8 @@ const OtpVerificationCom = () => {
 
       message.success('New verification code sent to your email!')
       setTimeLeft(60) // Reset countdown
-    } catch (err: any) {
-      message.error(err.message || 'Failed to resend code')
+    } catch (error) {
+      message.error(getRTKErrorMessage(error!))
     } finally {
       setResendLoading(false)
     }
@@ -97,8 +98,8 @@ const OtpVerificationCom = () => {
         '/login/reset-password/' +
           (email ? `?email=${encodeURIComponent(email)}` : '')
       )
-    } catch (err: any) {
-      message.error(err.message || 'Invalid code. Please try again.')
+    } catch (error) {
+      message.error(getRTKErrorMessage(error!))
     } finally {
       setLoading(false)
     }
@@ -172,8 +173,8 @@ const OtpVerificationCom = () => {
               marginBottom: 32,
             }}
           >
-            We've sent a 6-digit verification code to your email address to
-            ensure your account's security.
+            We have sent a 6-digit verification code to your email address to
+            ensure your accounts security.
           </Text>
 
           <Divider
@@ -349,14 +350,15 @@ const OtpVerificationCom = () => {
                   gap: 8,
                   justifyContent: 'center',
                 }}
-                inputStyle={{
-                  width: 50,
-                  height: 50,
-                  fontSize: 18,
-                  fontWeight: 600,
-                  borderRadius: 8,
-                  border: '2px solid #d9d9d9',
-                }}
+                className='w-[50px] h-[50px] text-lg font-bold rounded-sm border-gray-200'
+                // inputStyle={{
+                //   width: 50,
+                //   height: 50,
+                //   fontSize: 18,
+                //   fontWeight: 600,
+                //   borderRadius: 8,
+                //   border: '2px solid #d9d9d9',
+                // }}
               />
               <Text
                 type='secondary'

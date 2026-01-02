@@ -4,7 +4,7 @@ import {
   removeOneFromCart,
 } from '@/redux/features/cart'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from '@ant-design/icons'
 import { Button, Divider, Input, Space, Tag } from 'antd'
 import React from 'react'

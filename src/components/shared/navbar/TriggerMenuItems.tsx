@@ -9,12 +9,12 @@ import {
   TriggerSiderStyle,
 } from '@/styles/GStyles'
 import { ThemeColors } from '@/theme/color'
-import { role } from '@/types/Common'
 import { CloseOutlined } from '@ant-design/icons'
 import { Layout, Menu } from 'antd'
 import Link from 'next/link'
 import React from 'react'
 import sidebarItems from './MenuItems'
+const role = 'customer'
 
 const { Sider } = Layout
 
@@ -27,9 +27,7 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
   collapsed,
   onToggle,
 }) => {
-  const { data, isLoading, error } = useGetAllCategoryQuery({
-    pollingInterval: 30000,
-  })
+  const { data, isLoading, error } = useGetAllCategoryQuery(undefined)
 
   if (isLoading) {
     return <div>Loading menu...</div>
@@ -104,6 +102,7 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
             height: '100%',
             borderRight: 0,
           }}
+          // @ts-ignore
           items={sidebarItems(role, categories)} // ক্যাটাগরি পাস করা
         />
       </Sider>

@@ -1,6 +1,6 @@
 'use client'
 
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import {
   CloseOutlined,
   ReloadOutlined,

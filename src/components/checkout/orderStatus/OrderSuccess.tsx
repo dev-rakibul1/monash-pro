@@ -1,16 +1,48 @@
 'use client'
 
+import { Variant } from '@/types/base'
+import { ICustomer } from '@/types/Common'
+import { useNotification } from '@/utils/Notify'
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   DownloadOutlined,
-  FilePdfOutlined,
   FileTextOutlined,
   PrinterOutlined,
 } from '@ant-design/icons'
 import { Button, Card, message, Space, Table, Typography } from 'antd'
+import type { ColumnsType } from 'antd/es/table'
+import Image from 'next/image'
 import React, { useMemo, useRef } from 'react'
 
-// Types that match your API shape (simplified)
-type APIOrderGroup = {
+/** Interfaces */
+interface IOrderProduct {
+  id: string
+  orderId: string
+  productId: string
+  quantity: number
+  priceAtPurchase: number
+  variant?: Variant
+  subtotal: number
+  discountAmount?: number | null
+  discountPct?: number | null
+  product?: {
+    id: string
+    name?: string | null
+    brand?: string | null
+    model?: string | null
+    thumbnail?: string | null
+    images?: string[]
+  }
+}
+
+interface IEnrichedProduct extends IOrderProduct {
+  key: string
+  perItemDiscount: number
+  perItemDiscountPct: number | null
+  total: number
+}
+
+interface APIOrderGroup {
   id: string
   uniqueId?: string
   status?: number
@@ -21,7 +53,6 @@ type APIOrderGroup = {
   paymentAmount?: number | null
   paymentCurrency?: string | null
   shippingCost?: number | null
-  // order-level discount amount OR percent (we support both)
   discountAmount?: number | null
   discountPct?: number | null
   shippingFullName?: string
@@ -33,27 +64,14 @@ type APIOrderGroup = {
   note?: string | null
   createdAt?: string
   updatedAt?: string
-  products?: Array<{
-    id: string
-    orderId: string
-    productId: string
-    quantity: number
-    priceAtPurchase: number
-    variant?: any
-    subtotal: number
-    // support per-item discount percent or absolute amount
-    discountAmount?: number | null
-    discountPct?: number | null
-    product?: {
-      id: string
-      name?: string | null
-      brand?: string | null
-      model?: string | null
-      thumbnail?: string | null
-      images?: string[]
-    }
-  }>
-  address?: any
+  products?: IOrderProduct[]
+  address?: {
+    name?: string
+    phone?: string
+    street?: string
+    city?: string
+    zip?: string
+  }
   PaymentInfo?: Array<{
     id: string
     method?: string
@@ -63,20 +81,32 @@ type APIOrderGroup = {
     currency?: string | null
     orderId?: string
   }>
-  customer?: any
+  customer?: ICustomer
 }
 
-type APIEnvelope = {
+interface APIEnvelope {
   statusCode?: number
   success: boolean
   message?: string
   data: APIOrderGroup
 }
 
-const { Title, Text, Paragraph } = Typography
-const LOGO_PATH = '/mnt/data/order info.png' // adjust to your project public path
+interface OrderTotals {
+  totalQuantity: number
+  itemsTotal: number
+  totalItemDiscounts: number
+  orderLevelDiscount: number
+  totalDiscount: number
+  shipping: number
+  grand: number
+  paid: number
+  due: number
+}
 
-const formatCurrency = (v?: number | null) => {
+const { Title, Text } = Typography
+const LOGO_PATH = '/mnt/data/order info.png'
+
+const formatCurrency = (v?: number | null): string => {
   const n = Number(v ?? 0)
   return n.toLocaleString(undefined, {
     minimumFractionDigits: 2,
@@ -88,38 +118,38 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
   response,
 }) => {
   const printableRef = useRef<HTMLDivElement | null>(null)
-  if (!response || !response.data) return null
+  const { openNotification } = useNotification()
+  const order = response?.data
 
-  const order = response.data as APIOrderGroup
-
-  // Items (from API)
-  const items = order.products ?? []
-
-  // Enrich items: compute subtotal, perItemDiscount (from pct or amount) and per-item total (subtotal - perItemDiscount)
-  const enrichedItems = useMemo(() => {
-    return items.map((it) => {
+  // 1. Enrich items with calculations (Logic moved inside to fix ESLint warning)
+  const enrichedItems = useMemo<IEnrichedProduct[]>(() => {
+    const products = order?.products ?? []
+    return products.map(it => {
       const subtotal = Number(it.subtotal ?? it.priceAtPurchase ?? 0)
       const pct =
         typeof it.discountPct === 'number' ? Number(it.discountPct) : null
       const explicitAmt = Number(it.discountAmount ?? 0)
-      // If pct provided use pct, else use explicit amount
+
       const perItemDiscount =
         pct !== null && !Number.isNaN(pct)
           ? +(subtotal * (pct / 100))
           : explicitAmt
+
       const total = subtotal - perItemDiscount
+
       return {
         ...it,
+        key: it.id,
         subtotal,
         perItemDiscount,
         total,
         perItemDiscountPct: pct,
       }
     })
-  }, [items])
+  }, [order?.products])
 
-  // Totals: total quantity, itemsTotal, discounts (per-item total & order-level based on pct or amount), shipping, grand, paid, due
-  const totals = useMemo(() => {
+  // 2. Calculate Order Totals
+  const totals = useMemo<OrderTotals>(() => {
     const totalQuantity = enrichedItems.reduce(
       (s, i) => s + Number(i.quantity || 0),
       0
@@ -128,31 +158,26 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       (s, i) => s + Number(i.subtotal || 0),
       0
     )
-    // total of per-item discounts (calculated)
     const totalItemDiscounts = enrichedItems.reduce(
       (s, i) => s + Number(i.perItemDiscount || 0),
       0
     )
 
-    // order-level discount - prefer percentage discount if provided, else explicit amount
     let orderLevelDiscount = 0
     if (
-      typeof order.discountPct === 'number' &&
+      typeof order?.discountPct === 'number' &&
       !Number.isNaN(order.discountPct)
     ) {
       orderLevelDiscount = +(itemsTotal * (Number(order.discountPct) / 100))
     } else {
-      orderLevelDiscount = Number(order.discountAmount ?? 0)
+      orderLevelDiscount = Number(order?.discountAmount ?? 0)
     }
 
-    // total discount displayed = per-item discounts + order-level discount
     const totalDiscount = totalItemDiscounts + orderLevelDiscount
-
-    const shipping = Number(order.shippingCost ?? 0)
+    const shipping = Number(order?.shippingCost ?? 0)
     const grand = itemsTotal + shipping - totalDiscount
-
     const paid = Number(
-      order.PaymentInfo?.[0]?.amount ?? order.paymentAmount ?? 0
+      order?.PaymentInfo?.[0]?.amount ?? order?.paymentAmount ?? 0
     )
     const due = grand - paid
 
@@ -167,23 +192,29 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       paid,
       due,
     }
-  }, [enrichedItems, order])
+  }, [
+    enrichedItems,
+    order?.discountPct,
+    order?.discountAmount,
+    order?.shippingCost,
+    order?.PaymentInfo,
+    order?.paymentAmount,
+  ])
 
-  const columns = [
+  const columns: ColumnsType<IEnrichedProduct> = [
     {
       title: 'PRODUCT',
-      dataIndex: 'productId',
-      key: 'productId',
-      render: (_: any, rec: any) => (
+      key: 'productInfo',
+      render: (_, rec) => (
         <div>
           <div style={{ fontWeight: 600 }}>
             {rec.product?.name || rec.productId}
           </div>
           <div style={{ fontSize: 12, color: '#666' }}>
-            {rec?.product?.model}
+            {rec.product?.model}
           </div>
           <div style={{ fontSize: 12, color: '#666' }}>
-            {rec?.product?.brand}
+            {rec.product?.brand}
           </div>
         </div>
       ),
@@ -193,7 +224,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       title: 'VARIANTS',
       dataIndex: 'variant',
       key: 'variant',
-      render: (v: any) => (
+      render: (v: Variant) => (
         <div style={{ fontSize: 12 }}>{v ? JSON.stringify(v) : '-'}</div>
       ),
       width: 220,
@@ -221,8 +252,8 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       title: 'DIS (%)',
       dataIndex: 'perItemDiscountPct',
       key: 'perItemDiscountPct',
-      render: (v: number, rec: any) =>
-        typeof v === 'number' && !Number.isNaN(v) ? (
+      render: (v: number | null) =>
+        v !== null ? (
           <div style={{ textAlign: 'center' }}>{v.toFixed(2)}%</div>
         ) : (
           <div style={{ textAlign: 'center' }}>-</div>
@@ -234,7 +265,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       dataIndex: 'perItemDiscount',
       key: 'perItemDiscount',
       render: (v: number) =>
-        v && v > 0 ? (
+        v > 0 ? (
           <div style={{ textAlign: 'right' }}>- {formatCurrency(v)} TK</div>
         ) : (
           <div style={{ textAlign: 'right' }}>-</div>
@@ -245,16 +276,17 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       title: 'TOTAL',
       dataIndex: 'total',
       key: 'total',
-      render: (_: any, rec: any) => (
+      render: (v: number) => (
         <div style={{ textAlign: 'right', fontWeight: 700 }}>
-          {formatCurrency(rec.total)} TK
+          {formatCurrency(v)} TK
         </div>
       ),
       width: 140,
     },
   ]
 
-  // Downloads
+  if (!order) return null
+
   const handleDownloadJSON = () => {
     try {
       const blob = new Blob([JSON.stringify(response, null, 2)], {
@@ -266,97 +298,54 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       a.download = `invoice_${order.uniqueId || order.id || Date.now()}.json`
       a.click()
       URL.revokeObjectURL(url)
-    } catch (err) {
-      message.error('Could not download JSON')
+    } catch (error) {
+      openNotification({
+        type: 'error',
+        title: 'Could not download JSON',
+        message: getRTKErrorMessage(error!),
+      })
     }
-  }
-
-  const convertOrderItemsToCSV = (itemsToConvert: any[]) => {
-    const header = [
-      'Product',
-      'OrderItemId',
-      'Quantity',
-      'UnitPrice',
-      'Subtotal',
-      'DiscountPct',
-      'DiscountAmt',
-      'Total',
-    ]
-    const rows = itemsToConvert.map((it) => [
-      `"${it.product?.name || it.productId}"`,
-      `"${it.id}"`,
-      String(it.quantity),
-      String(it.priceAtPurchase),
-      String(it.subtotal),
-      String(it.perItemDiscountPct ?? ''),
-      String(it.perItemDiscount ?? 0),
-      String(it.total),
-    ])
-    return [header, ...rows].map((r) => r.join(',')).join('\n')
   }
 
   const handleDownloadCSV = () => {
-    try {
-      const csv = convertOrderItemsToCSV(enrichedItems)
-      const blob = new Blob([csv], { type: 'text/csv' })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `invoice_items_${
-        order.uniqueId || order.id || Date.now()
-      }.csv`
-      a.click()
-      URL.revokeObjectURL(url)
-    } catch (err) {
-      message.error('Could not download CSV')
-    }
-  }
-
-  // PDF export using html2pdf CDN
-  const loadScript = (src: string) =>
-    new Promise<void>((resolve, reject) => {
-      if (document.querySelector(`script[src="${src}"]`)) return resolve()
-      const s = document.createElement('script')
-      s.src = src
-      s.onload = () => resolve()
-      s.onerror = () => reject()
-      document.body.appendChild(s)
-    })
-
-  const handleDownloadPDF = async () => {
-    if (!printableRef.current) return
-    try {
-      await loadScript(
-        'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js'
-      )
-      // @ts-ignore
-      window
-        .html2pdf()
-        .set({
-          filename: `invoice_${order.uniqueId || order.id || Date.now()}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2 },
-        })
-        .from(printableRef.current)
-        .save()
-    } catch (err) {
-      console.error('PDF export failed', err)
-      message.error('PDF export failed. Try Print instead.')
-    }
+    const header = [
+      'Product',
+      'Quantity',
+      'UnitPrice',
+      'Subtotal',
+      'DiscountAmt',
+      'Total',
+    ]
+    const rows = enrichedItems.map(it => [
+      `"${it.product?.name || it.productId}"`,
+      it.quantity,
+      it.priceAtPurchase,
+      it.subtotal,
+      it.perItemDiscount,
+      it.total,
+    ])
+    const csvContent = [header, ...rows].map(r => r.join(',')).join('\n')
+    const blob = new Blob([csvContent], { type: 'text/csv' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `invoice_${order.uniqueId}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   const handlePrint = () => {
     const html = printableRef.current?.innerHTML ?? ''
     const newWin = window.open('', '_blank', 'width=900,height=700')
-    if (!newWin)
-      return message.error('Could not open print window. Allow popups.')
-    newWin.document.open()
+    if (!newWin) return message.error('Could not open print window.')
     newWin.document.write(
-      `<!doctype html><html><head><meta charset="utf-8"/><title>Invoice</title><meta name="viewport" content="width=device-width,initial-scale=1"/><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #eaeaea;padding:8px;text-align:left}th{background:#f7f7f7}</style></head><body>${html}</body></html>`
+      `<html><head><title>Invoice</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #eee;padding:8px}</style></head><body>${html}</body></html>`
     )
     newWin.document.close()
-    newWin.focus()
-    setTimeout(() => newWin.print(), 300)
+    setTimeout(() => {
+      newWin.print()
+      newWin.close()
+    }, 500)
   }
 
   return (
@@ -367,37 +356,31 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'flex-start',
+              position: 'relative',
             }}
           >
             <div style={{ textAlign: 'center', width: '100%' }}>
-              <img
+              <Image
+                width={140}
+                height={60}
                 src={LOGO_PATH}
-                alt='logo'
-                style={{ width: 140, objectFit: 'contain', marginBottom: 6 }}
+                alt="logo"
+                style={{ objectFit: 'contain', marginBottom: 6 }}
               />
               <div style={{ fontWeight: 700, fontSize: 18 }}>E-Shop LLC</div>
               <div style={{ fontSize: 13, color: '#666' }}>
-                Email: bussiness@eshop.com | Phone: 01792502722
+                Email: business@eshop.com | Phone: 01792502722
               </div>
-              <div style={{ fontSize: 13, color: '#666', marginTop: 6 }}>
-                Address: Dhaka 1212, Bangladesh
-              </div>
-
               <Title level={4} style={{ marginTop: 12 }}>
                 SELLING INVOICE
               </Title>
             </div>
-
-            <Space style={{ position: 'absolute', right: 16, top: 16 }}>
+            <Space style={{ position: 'absolute', right: 0, top: 0 }}>
               <Button icon={<DownloadOutlined />} onClick={handleDownloadJSON}>
                 JSON
               </Button>
               <Button icon={<FileTextOutlined />} onClick={handleDownloadCSV}>
                 CSV
-              </Button>
-              <Button icon={<FilePdfOutlined />} onClick={handleDownloadPDF}>
-                PDF
               </Button>
               <Button icon={<PrinterOutlined />} onClick={handlePrint}>
                 Print
@@ -407,17 +390,23 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
         </Card>
 
         <div
-          ref={printableRef as any}
+          ref={printableRef}
           style={{
             border: '1px solid #e6e6e6',
-            padding: 12,
+            padding: 20,
             borderRadius: 4,
             background: '#fff',
           }}
         >
-          <div style={{ display: 'flex', gap: 12 }}>
-            <div style={{ flex: 1 }}>
-              <Text strong>Customer information</Text>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              marginBottom: 20,
+            }}
+          >
+            <div>
+              <Text strong>Customer Information</Text>
               <div style={{ marginTop: 8, fontSize: 13 }}>
                 <div>
                   Name:{' '}
@@ -429,108 +418,52 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
                 </div>
                 <div>
                   Address:{' '}
-                  {(order.address?.street || '-') +
-                    (order.address?.city ? `, ${order.address?.city}` : '')}
+                  {`${order.address?.street || ''}, ${
+                    order.address?.city || ''
+                  }`}
                 </div>
-                <div>{order.address?.zip || ''}</div>
               </div>
             </div>
-
-            <div style={{ width: 360 }}>
+            <div style={{ width: 300 }}>
               <Text strong>Invoice Info</Text>
               <div style={{ marginTop: 8, fontSize: 13 }}>
                 <div>Invoice No: {order.uniqueId || order.id}</div>
                 <div>
-                  Invoice Date:{' '}
+                  Date:{' '}
                   {order.createdAt
-                    ? new Date(order.createdAt).toLocaleString()
-                    : new Date().toLocaleString()}
+                    ? new Date(order.createdAt).toLocaleDateString()
+                    : '-'}
                 </div>
                 <div>
                   Status:{' '}
-                  {order.status === 1 ? 'Pending' : String(order.status)}
-                </div>
-                <div style={{ marginTop: 8 }}>
-                  Total Qty: {totals.totalQuantity}
-                </div>
-                <div style={{ marginTop: 6 }}>
-                  Order Discount:{' '}
-                  {typeof order.discountPct === 'number' &&
-                  !Number.isNaN(order.discountPct)
-                    ? `${order.discountPct}%`
-                    : order.discountAmount
-                    ? `- ${formatCurrency(Number(order.discountAmount))} TK`
-                    : '-'}
+                  <Text color="blue">
+                    {order.status === 1 ? 'Pending' : 'Processed'}
+                  </Text>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div
-          style={{
-            marginTop: 14,
-            background: '#fff',
-            padding: 8,
-            borderRadius: 4,
-          }}
-        >
           <Table
-            dataSource={enrichedItems.map((i) => ({ key: i.id, ...i }))}
+            dataSource={enrichedItems}
             columns={columns}
             pagination={false}
             bordered
+            size="small"
           />
 
           <div
             style={{
               display: 'flex',
-              justifyContent: 'space-between',
-              marginTop: 12,
+              justifyContent: 'flex-end',
+              marginTop: 20,
             }}
           >
-            <div style={{ width: '65%' }}>
-              <Title level={5}>Payment / Order notes</Title>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <div style={{ flex: 1, border: '1px solid #eee', padding: 12 }}>
-                  <div style={{ fontSize: 12, color: '#777' }}>
-                    Payment date
-                  </div>
-                  <div style={{ marginTop: 6 }}>
-                    {order.updatedAt
-                      ? new Date(order.updatedAt).toLocaleString()
-                      : '-'}
-                  </div>
-                </div>
-
-                <div style={{ flex: 1, border: '1px solid #eee', padding: 12 }}>
-                  <div style={{ fontSize: 12, color: '#777' }}>
-                    Payment method
-                  </div>
-                  <div style={{ marginTop: 6 }}>
-                    {order.paymentMethod ||
-                      order.PaymentInfo?.[0]?.method ||
-                      '-'}
-                  </div>
-                </div>
-
-                <div style={{ flex: 1, border: '1px solid #eee', padding: 12 }}>
-                  <div style={{ fontSize: 12, color: '#777' }}>Total paid</div>
-                  <div style={{ marginTop: 6 }}>
-                    {formatCurrency(
-                      order.PaymentInfo?.[0]?.amount ?? order.paymentAmount ?? 0
-                    )}{' '}
-                    TK
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <div
               style={{
-                width: '32%',
+                width: 300,
                 border: '1px solid #eee',
-                padding: 12,
+                padding: 15,
                 borderRadius: 4,
               }}
             >
@@ -538,95 +471,46 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  marginBottom: 8,
+                  marginBottom: 5,
                 }}
               >
-                <div>Total Net:</div>
-                <div>{formatCurrency(totals.itemsTotal)} TK</div>
+                <span>Subtotal:</span>
+                <span>{formatCurrency(totals.itemsTotal)} TK</span>
               </div>
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  marginBottom: 8,
+                  marginBottom: 5,
+                  color: 'red',
                 }}
               >
-                <div>Item Discounts:</div>
-                <div>- {formatCurrency(totals.totalItemDiscounts)} TK</div>
+                <span>Discount:</span>
+                <span>- {formatCurrency(totals.totalDiscount)} TK</span>
               </div>
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  marginBottom: 8,
+                  marginBottom: 5,
                 }}
               >
-                <div>Order Discount:</div>
-                <div>- {formatCurrency(totals.orderLevelDiscount)} TK</div>
+                <span>Shipping:</span>
+                <span>{formatCurrency(totals.shipping)} TK</span>
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginBottom: 8,
-                }}
-              >
-                <div>Total Discount:</div>
-                <div>- {formatCurrency(totals.totalDiscount)} TK</div>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginBottom: 8,
-                }}
-              >
-                <div>Shipping:</div>
-                <div>{formatCurrency(totals.shipping)} TK</div>
-              </div>
+              <hr />
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
                   fontWeight: 700,
-                  marginTop: 6,
+                  fontSize: 16,
                 }}
               >
-                <div>Grand Total:</div>
-                <div>{formatCurrency(totals.grand)} TK</div>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginTop: 6,
-                }}
-              >
-                <div>Paid:</div>
-                <div>{formatCurrency(totals.paid)} TK</div>
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginTop: 6,
-                }}
-              >
-                <div>Due:</div>
-                <div>{formatCurrency(totals.due)} TK</div>
+                <span>Total:</span>
+                <span>{formatCurrency(totals.grand)} TK</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div style={{ marginTop: 18, textAlign: 'center' }}>
-          <Title level={4}>Order placed successfully</Title>
-          <Paragraph>
-            Thank you for shopping with E-Shop LLC. We have accepted your order
-            and will process it shortly.
-          </Paragraph>
-          <div style={{ color: '#888', fontSize: 13 }}>
-            If you have any questions, contact us at bussiness@eshop.com
           </div>
         </div>
       </div>

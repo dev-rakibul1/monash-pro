@@ -3,7 +3,7 @@
 import { addToCart } from '@/redux/features/cart'
 import { useAppDispatch } from '@/redux/hooks'
 import { ThemeColors } from '@/theme/color'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { MinusOutlined, PlusOutlined } from '@ant-design/icons'
 import {
   Button,
@@ -66,7 +66,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
           }}
         >
           <Image
-            src={product?.imageUrl}
+            src={product?.images![0]}
             alt={product?.name}
             style={{
               width: '100%',

@@ -60,7 +60,7 @@ const Aside = ({ priceRange, setPriceRange }: IProps) => {
           </Collapse.Panel>
         ))}
       </Collapse>
-
+      {/* @ts-ignore */}
       <Filters categories={cate} />
     </div>
   )

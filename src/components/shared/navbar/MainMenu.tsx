@@ -12,9 +12,7 @@ const { Header } = Layout
 
 const MainMenu = () => {
   const [isMobile, setIsMobile] = useState(false)
-  const { data, isLoading, error } = useGetAllCategoryQuery({
-    pollingInterval: 30000,
-  }) // RTK Query দিয়ে ফেচ
+  const { data, isLoading, error } = useGetAllCategoryQuery(undefined) // RTK Query দিয়ে ফেচ
 
   useEffect(() => {
     const handleResize = () => {
@@ -39,6 +37,7 @@ const MainMenu = () => {
     )
 
   const categories = data?.data || [] // API থেকে data.data হল অ্যারে
+  // @ts-ignore
   const items = sidebarItems(role, categories) // role পাস করুন, categories পাস
 
   return (

@@ -1,6 +1,6 @@
 'use client'
 
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { Button, Carousel, Tag, Typography } from 'antd'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -72,7 +72,7 @@ const FeatureSlider = ({ featuredProducts }: IProps) => {
                 }}
               >
                 Now at ${product.purchasePrice} (Save $
-                {(product.sellingPrice || 0) - product.purchasePrice})
+                {(product.sellingPrice || 0) - product.purchasePrice!})
               </Text>
               <Button type='primary' size='large'>
                 Shop Now

@@ -10,10 +10,6 @@ import Image from 'next/image'
 const { Text } = Typography
 
 const HomeCategories = () => {
-  // const { data, isLoading } = useGetAllCategoriesQuery({
-  //   pollingInterval: 30000,
-  // })
-
   const { data, isLoading } = useGetAllCategoryQuery(1)
 
   console.log('product cagegories', data?.data)
@@ -21,26 +17,25 @@ const HomeCategories = () => {
   const categories: ICategory[] = data?.data
 
   return (
-    <div className='box-container mt-50'>
+    <div className="box-container mt-50">
       {/* content */}
-      <div className='categories-grid'>
+      <div className="categories-grid">
         {isLoading ? (
           <div>
-            <Spin size='small' className='flex items-center justify-center' />
+            <Spin size="small" className="flex items-center justify-center" />
           </div>
         ) : (
           categories?.map((category: ICategory) => (
-            <div className='categories-child' key={category.id}>
+            <div className="categories-child" key={category.id}>
               {/* image */}
               <div
-                className='category-image-area'
+                className="category-image-area"
                 style={{
                   border: `1px solid ${ThemeColors.colorBorder}`,
                   background: ThemeColors.colorPrimaryLight,
                 }}
               >
                 <Image
-                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                   // @ts-ignore
                   src={category?.image}
                   alt={`Slide ${category?.id}`}

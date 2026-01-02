@@ -1,12 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import ProductDetailsCom from '@/components/productDetails/ProductDetails'
 
 type IProps = {
-  params: any
+  params: Promise<{
+    id: string
+  }>
 }
 
-const ProductDetails = ({ params }: IProps) => {
-  const id = params?.id
+const ProductDetails = async ({ params }: IProps) => {
+  const { id } = await params
 
   return (
     <div>

@@ -32,11 +32,11 @@ const ProductSlider = ({ data }: IProps) => {
   const { data: productData } = useGetRendomCatagoryProductQuery(categoryId)
   const products = (productData?.data as IProduct[]) || []
 
-  const swiperRef = React.useRef<SwiperType>()
+  const swiperRef = React.useRef<SwiperType>(undefined)
   const pathName = usePathname()
 
   const getPageTitle = () => {
-    const segments = pathName.split('/').filter(Boolean)
+    const segments = pathName!.split('/').filter(Boolean)
     return segments[0] || 'products'
   }
 

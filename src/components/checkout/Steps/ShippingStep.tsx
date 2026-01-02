@@ -1,4 +1,5 @@
-// src/components/checkout/Steps/ShippingStep.tsx
+'use client'
+
 import { NewAddressFormValues } from '@/types/Common'
 import {
   ArrowLeftOutlined,
@@ -40,18 +41,19 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
     return current.isBefore(dayjs().startOf('day'))
   }
 
-  // DatePicker change handler
+  // DatePicker change handler - Fixed Type Error
   const onDateChange: DatePickerProps['onChange'] = (date, dateString) => {
     if (!date) {
       setSelectedDate(null)
       return
     }
-    setSelectedDate(dateString)
+
+    // Ant Design's dateString can be string | string[]
+    // We force it to a single string here
+    const finalDate = Array.isArray(dateString) ? dateString[0] : dateString
+    setSelectedDate(finalDate)
   }
 
-  // Choose a sensible default time slot:
-  // - prefer a slot that contains the current hour (e.g. current time falls into 12:00-13:00)
-  // - otherwise fall back to the recommended slot (index 1) or the first slot
   const pickDefaultSlot = (): string => {
     const now = dayjs()
     const currentHour = now.hour()
@@ -70,18 +72,13 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
         // ignore parse errors
       }
     }
-
     return shippingTimeSlots?.[1]?.value ?? shippingTimeSlots?.[0]?.value ?? ''
   }
 
-  // On mount, default date => today and default time slot
   useEffect(() => {
-    // set today's date (YYYY-MM-DD)
     const todayString = dayjs().format('YYYY-MM-DD')
-    // calling setSelectedDate with same value is harmless if parent already set it
     setSelectedDate(todayString)
 
-    // set default time slot if none selected
     if (!selectedTimeSlot) {
       const defaultSlot = pickDefaultSlot()
       if (defaultSlot) setSelectedTimeSlot(defaultSlot)
@@ -137,6 +134,8 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
             placeholder='Select Delivery Date'
             className='!w-full !rounded-sm'
             suffixIcon={<CalendarOutlined className='text-gray-400' />}
+            // Note: Use value instead of defaultValue for controlled components
+            // to stay in sync with the parent state
             defaultValue={dayjs()}
             disabledDate={disabledDate}
             format='YYYY-MM-DD'

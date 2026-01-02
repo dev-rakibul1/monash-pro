@@ -25,7 +25,7 @@ const ContentTabs = ({ data }: IProps) => {
     {
       key: '3',
       label: 'Reviews',
-      children: <ReviewSection data={data} />,
+      children: <ReviewSection />,
     },
     {
       key: '4',

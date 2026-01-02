@@ -1,5 +1,7 @@
 'use client'
 
+import { useNotification } from '@/utils/Notify'
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   ArrowLeftOutlined,
   CustomerServiceOutlined,
@@ -28,9 +30,10 @@ const ForgotPassword = () => {
   const [loading, setLoading] = useState(false)
   const [emailSent, setEmailSent] = useState(false)
   const [showLogin, setShowLogin] = useState<boolean>(false)
+  const { openNotification } = useNotification()
 
   const onFinish = async (values: { email: string }) => {
-    //console.log(values)
+    console.log(values)
     setLoading(true)
     try {
       // Simulate API call
@@ -45,8 +48,12 @@ const ForgotPassword = () => {
 
       message.success('Password reset instructions sent to your email!')
       setEmailSent(true)
-    } catch (err: any) {
-      message.error(err.message || 'Failed to send reset instructions')
+    } catch (error) {
+      openNotification({
+        type: 'error',
+        title: 'Failed to send reset instructions',
+        message: getRTKErrorMessage(error!),
+      })
     } finally {
       setLoading(false)
     }
@@ -124,7 +131,7 @@ const ForgotPassword = () => {
               marginBottom: 32,
             }}
           >
-            Secure access to your account is just a few steps away. We'll help
+            Secure access to your account is just a few steps away. We will help
             you regain access quickly and safely.
           </Text>
 
@@ -288,7 +295,7 @@ const ForgotPassword = () => {
                 <Text
                   style={{ color: '#666', display: 'block', marginBottom: 16 }}
                 >
-                  Didn't receive the email?
+                  Did not receive the email?
                 </Text>
                 <Button
                   type='primary'

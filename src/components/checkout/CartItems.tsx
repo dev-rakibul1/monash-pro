@@ -4,9 +4,10 @@ import {
   removeOneFromCart,
 } from '@/redux/features/cart'
 import { useAppDispatch } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { DeleteOutlined, MinusOutlined, PlusOutlined } from '@ant-design/icons'
 import { Button, Tag } from 'antd'
+import Image from 'next/image'
 import React from 'react'
 
 const DEFAULT_IMG = '/mnt/data/5290032f-b874-44b0-b907-956daff2c896.png'
@@ -63,7 +64,9 @@ const CartItems: React.FC<CartItemsProps> = ({ products }) => {
           >
             <div className='flex gap-3 items-start'>
               <div className='w-20 h-20 flex-shrink-0 rounded-sm overflow-hidden bg-gray-50 border'>
-                <img
+                <Image
+                  width={300}
+                  height={300}
                   src={product?.thumbnail ?? DEFAULT_IMG}
                   alt={product?.name ?? 'product'}
                   className='w-full h-full object-cover'

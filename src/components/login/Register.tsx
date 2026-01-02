@@ -1,5 +1,6 @@
 'use client'
 
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   ArrowLeftOutlined,
   CheckCircleOutlined,
@@ -63,8 +64,8 @@ const RegisterCom = () => {
 
       message.success('Registration successful! Welcome to our platform.')
       router.push('/login')
-    } catch (err: any) {
-      message.error(err.message)
+    } catch (error) {
+      message.error(getRTKErrorMessage(error!))
     } finally {
       setLoading(false)
     }
@@ -77,7 +78,7 @@ const RegisterCom = () => {
       await form.validateFields(fields)
       setCurrentStep(currentStep + 1)
     } catch (error) {
-      message.error('Please complete all required fields correctly')
+      message.error(getRTKErrorMessage(error!))
     }
   }
 
@@ -85,9 +86,9 @@ const RegisterCom = () => {
     setCurrentStep(currentStep - 1)
   }
 
-  const handleBack = () => {
-    router.back()
-  }
+  // const handleBack = () => {
+  //   router.back()
+  // }
 
   if (showLogin) {
     return <LoginCom />

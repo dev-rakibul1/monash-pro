@@ -5,7 +5,7 @@ import { useSetVisitorCartMutation } from '@/redux/APIs/visitor/visitorAPIs'
 import { addToCart, removeOneFromCart } from '@/redux/features/cart'
 import { toggleWishlist } from '@/redux/features/wishlist'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { Heart, Minus, Plus, ShoppingCart, Star } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -14,16 +14,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 type IProps = {
   product: IProduct
-  path: string
 }
 
-const ProductCard = ({ product, path }: IProps) => {
+const ProductCard = ({ product }: IProps) => {
   //console.log(product)
 
   const [isHovered, setIsHovered] = useState<boolean>(false)
   const [cartLoading, setCartLoading] = useState<boolean>(false)
   const [wishlistLoading, setWishlistLoading] = useState<boolean>(false)
   const router = useRouter()
+
+  console.log(isHovered)
 
   // add to cart and wishlist async
   useCartSync()

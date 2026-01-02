@@ -40,7 +40,7 @@ const fmt = (value?: number, label = 'TK') =>
 
 const OrderSummary: React.FC<OrderSummaryProps> = ({
   totals: totalsProp,
-  promoCode,
+  // promoCode,
   setPromoCode,
   currentStep,
   nextStep,
@@ -51,6 +51,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   handlePlaceOrder,
 }) => {
   const totalAmount = useAppSelector((s) => s?.cart?.totalAmount ?? 0)
+  // @ts-ignore
   const totalsFromState = useAppSelector((s) => s?.cart?.totals)
 
   const totals = {
@@ -182,7 +183,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 <Button
                   block
                   onClick={prevStep}
-                  className='!rounded'
+                  className='!rounded!'
                   type='default'
                 >
                   ← Back
@@ -198,7 +199,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 type='primary'
                 onClick={onPrimaryClick}
                 disabled={disableNext}
-                className='!rounded'
+                className='!rounded!'
               >
                 {isFirstStep
                   ? 'Continue to Payment →'
@@ -211,7 +212,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
           <Button
             type='link'
-            className='mt-3 p-0 text-gray-500 text-sm hover:!text-gray-700 w-full text-center'
+            className='mt-3 p-0 text-gray-500 text-sm hover:!text-gray-700! w-full text-center'
             onClick={() => {
               if (typeof window !== 'undefined') {
                 // optionally navigate to cart

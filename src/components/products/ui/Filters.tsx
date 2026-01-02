@@ -83,6 +83,7 @@ const NestedCategoryPanel: React.FC<{
 // Main Component
 const CategoryFilterAccordion: React.FC = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
+  console.log(selectedCategories)
 
   const handleFilterChange = (categoryId: string, checked: boolean) => {
     setSelectedCategories((prev) =>

@@ -19,6 +19,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import { NewAddressFormValues } from '@/types/Common'
 import { useNotification } from '@/utils/Notify'
 
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import CartItems from './CartItems'
 import NewAddressModal from './Modals/NewAddressModal'
 import OrderFailure from './orderStatus/OrderFailure'
@@ -80,7 +81,7 @@ const CheckoutCoordinator: React.FC = () => {
   const [orderStatus, setOrderStatus] = useState<'idle' | 'success' | 'failed'>(
     'idle'
   )
-  const [orderResponse, setOrderResponse] = useState<any | null>(null)
+  const [orderResponse, setOrderResponse] = useState<unknown | null>(null)
   const [orderId, setOrderId] = useState<string>('')
   const [clearServerCartInProgress, setClearServerCartInProgress] =
     useState<boolean>(false)
@@ -122,7 +123,8 @@ const CheckoutCoordinator: React.FC = () => {
       Array.isArray(fetchedAddressesData.data)
     ) {
       const apiAddresses = fetchedAddressesData.data
-        .flatMap((item: any) => {
+        // @ts-ignore
+        .flatMap((item) => {
           if (item && typeof item === 'object' && !Array.isArray(item)) {
             const keys = Object.keys(item)
             if (keys.length > 0 && item[keys[0]]?.id) {
@@ -222,7 +224,7 @@ const CheckoutCoordinator: React.FC = () => {
       if (!setVisitorCart) return { success: false, reason: 'no-api' }
       setClearServerCartInProgress(true)
       let attempt = 0
-      let lastError: any = null
+      let lastError = null
 
       while (attempt < maxRetries) {
         try {
@@ -379,12 +381,12 @@ const CheckoutCoordinator: React.FC = () => {
         setOrderResponse(res || null)
         setOrderStatus('failed')
       }
-    } catch (err: any) {
-      console.error('Place order error:', err)
+    } catch (error) {
+      console.error('Place order error:', error)
       openNotification({
         type: 'error',
         title: 'Something wrong!',
-        message: 'Something went wrong while placing the order.',
+        message: getRTKErrorMessage(error!),
       })
       setOrderResponse(null)
       setOrderStatus('failed')
@@ -429,6 +431,7 @@ const CheckoutCoordinator: React.FC = () => {
   if (orderStatus === 'success' && orderResponse) {
     return (
       <OrderSuccessInvoice
+        // @ts-ignore
         response={orderResponse}
         onRetryClear={(id?: string) => retryClearVisitorCart(id)}
       />

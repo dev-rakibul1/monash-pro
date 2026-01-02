@@ -1,5 +1,6 @@
 'use client'
 
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   ArrowLeftOutlined,
   GlobalOutlined,
@@ -19,16 +20,17 @@ import {
 } from 'antd'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
 
 const { Title, Text } = Typography
 
 const ResetPasswordCom = () => {
-  const [loading, setLoading] = useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
-  const token = searchParams.get('token')
-  const email = searchParams.get('email')
+  // const token = searchParams.get('token')
+  const email = searchParams!.get('email')
+  const isLoading = false
+
+  //  const [resetPassword, { isLoading }] = useResetPasswordMutation()
 
   const onFinish = async (values: {
     password: string
@@ -38,28 +40,16 @@ const ResetPasswordCom = () => {
       return message.warning('Passwords do not match')
     }
 
-    setLoading(true)
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      // await resetPassword({
+      //   token: searchParams.get('token')!,
+      //   password: values.password,
+      // }).unwrap()   // 🔥 এইটা সবচেয়ে গুরুত্বপূর্ণ
 
-      // In real app:
-      // const res = await fetch("/api/auth/reset-password", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ token, password: values.password }),
-      // });
-      // const data = await res.json();
-      // if (!res.ok) {
-      //   throw new Error(data.message || "Failed to reset password");
-      // }
-
-      message.success('Password has been reset successfully!')
+      message.success('Password reset successful')
       router.push('/login')
-    } catch (err: any) {
-      message.error(err.message)
-    } finally {
-      setLoading(false)
+    } catch (error) {
+      message.error(getRTKErrorMessage(error!))
     }
   }
 
@@ -131,7 +121,7 @@ const ResetPasswordCom = () => {
               marginBottom: 32,
             }}
           >
-            Create a new strong password to secure your account. Make sure it's
+            Create a new strong password to secure your account. Make sure its
             unique and not used elsewhere.
           </Text>
 
@@ -214,7 +204,7 @@ const ResetPasswordCom = () => {
                   Immediate Access
                 </Title>
                 <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  You'll be able to login immediately after resetting your
+                  You will be able to login immediately after resetting your
                   password
                 </Text>
               </div>
@@ -340,7 +330,7 @@ const ResetPasswordCom = () => {
               <Button
                 type='primary'
                 htmlType='submit'
-                loading={loading}
+                loading={isLoading}
                 size='large'
                 block
                 style={{

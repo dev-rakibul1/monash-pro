@@ -3,11 +3,13 @@ import { baseApi } from '../BaseAPIs'
 
 const AUTH_URL = '/auth'
 
+type IAuth = { email: string; password: string }
+
 export const loginApi = baseApi.injectEndpoints({
-  endpoints: (build: any) => ({
+  endpoints: (build) => ({
     // Login user
     loginUser: build.mutation({
-      query: (payload: { email: string; password: string }) => {
+      query: (payload: IAuth) => {
         //console.log("Data from login APIs", payload);
         return {
           url: `${AUTH_URL}/web-login`,

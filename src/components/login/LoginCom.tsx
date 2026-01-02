@@ -3,6 +3,7 @@
 import { useLoginCustomerMutation } from '@/redux/APIs/customers/customerAPIs'
 import { useNotification } from '@/utils/Notify'
 
+import { IProduct } from '@/types/type.product'
 import {
   ArrowLeftOutlined,
   LockOutlined,
@@ -30,7 +31,7 @@ const LoginCom = () => {
   const [isMobile, setIsMobile] = useState(false)
   const [showRegister, setShowRegister] = useState<boolean>(false)
   const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false)
-  const [loginCustomer, { isLoading, data, error }] = useLoginCustomerMutation()
+  const [loginCustomer, { isLoading }] = useLoginCustomerMutation()
 
   //console.log(data)
   //console.log(error)
@@ -51,7 +52,7 @@ const LoginCom = () => {
 
   const onFinish = async (values: ILogin) => {
     try {
-      const result = await loginCustomer({
+      await loginCustomer({
         email: values.email,
         password: values.password,
       }).unwrap()
@@ -66,7 +67,11 @@ const LoginCom = () => {
       router.push('/')
     } catch (err) {
       // RTK Query error typing
-      const rtkError = err as { status?: number; data?: any; error?: string }
+      const rtkError = err as {
+        status?: number
+        data?: IProduct
+        error?: string
+      }
 
       //console.log('RTK Query error:', rtkError)
 

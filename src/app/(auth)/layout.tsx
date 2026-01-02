@@ -2,9 +2,9 @@ import Providers from '@/lib/Providers'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'MEGA MART',
+  title: 'MONASH Lite',
   description:
-    'Mega Mart is a dynamic eCommerce website designed to meet all your shopping needs...',
+    'Monash Lite is a dynamic eCommerce website designed to meet all your shopping needs...',
 }
 
 export default function RootLayout({

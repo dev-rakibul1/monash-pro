@@ -6,7 +6,7 @@ import {
   removeOneFromCart,
 } from '@/redux/features/cart'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import {
   DeleteOutlined,
   GiftOutlined,
@@ -19,6 +19,7 @@ import {
 import type { DrawerProps } from 'antd'
 
 import { Button, Drawer, Progress, Tag } from 'antd'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -135,7 +136,9 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                 {/* Product Image with Gradient Border */}
                 <div className='flex-shrink-0 relative'>
                   <div className='w-20 h-20 bg-gradient-to-br from-blue-400 to-purple-500 rounded-sm-sm p-0.5'>
-                    <img
+                    <Image
+                      width={300}
+                      height={300}
                       src={product.images?.[0] ?? ''}
                       alt={product?.name}
                       className='w-full h-full object-cover rounded-sm-sm'

@@ -6,6 +6,7 @@ import { HomeOutlined, UserOutlined } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
 import { Avatar, Dropdown, Spin } from 'antd'
 import { LogOut } from 'lucide-react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
@@ -83,7 +84,13 @@ const Profile: React.FC<IProps> = ({ image }) => {
         {image && !imgError ? (
           <Avatar
             src={
-              <img src={image} alt='avatar' onError={() => setImgError(true)} />
+              <Image
+                width={300}
+                height={300}
+                src={image}
+                alt='avatar'
+                onError={() => setImgError(true)}
+              />
             }
             size={28}
           />

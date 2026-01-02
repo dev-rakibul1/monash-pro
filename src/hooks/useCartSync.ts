@@ -3,7 +3,7 @@ import { useGetVisitorIdQuery } from '@/redux/APIs/visitor/visitorAPIs'
 import { setCart } from '@/redux/features/cart'
 import { setWishlistItems } from '@/redux/features/wishlist'
 import { useAppDispatch } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { useEffect } from 'react'
 
 export const useCartSync = () => {

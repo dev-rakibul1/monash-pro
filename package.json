@@ -15,6 +15,7 @@
     "@types/swiper": "^5.4.3",
     "antd": "^5.22.7",
     "autoprefixer": "^10.4.21",
+    "eslint-plugin-react-hooks": "^7.1.0-canary-65eec428-20251218",
     "framer-motion": "^11.15.0",
     "jwt-decode": "^4.0.0",
     "lightgallery": "^2.8.3",

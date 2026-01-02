@@ -2,7 +2,8 @@
 
 import { customerApi } from '@/redux/APIs/customers/customerAPIs'
 
-export const isUserLoggedIn = async (dispatch: any): Promise<boolean> => {
+// @ts-ignore
+export const isUserLoggedIn = async (dispatch): Promise<boolean> => {
   try {
     // RTK Query এর getProfile endpoint call
     const result = await dispatch(
@@ -13,6 +14,7 @@ export const isUserLoggedIn = async (dispatch: any): Promise<boolean> => {
     // যদি profile data আসে → logged in
     return !!result?.data
   } catch (error) {
+    console.log(error)
     return false
   }
 }

@@ -1,6 +1,6 @@
 import { useGetAllProductQuery } from '@/redux/APIs/products/ProductsAPIs'
 import { useDebounced } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { Spin } from 'antd'
 import { useState } from 'react'
 import ProductCard from '../Cart'
@@ -72,7 +72,6 @@ const MainContent = ({ product, productType }: IProps) => {
 
   const { isLoading, data } = useGetAllProductQuery(query)
   const products = data?.data || product
-  const path = '/shopping/details/'
 
   const clearSearch = () => {
     setSearchTerm('')
@@ -108,7 +107,7 @@ const MainContent = ({ product, productType }: IProps) => {
         ) : (
           products.map((product: IProduct) => (
             <div key={product.id}>
-              <ProductCard product={product} path={path} />
+              <ProductCard product={product} />
             </div>
           ))
         )}

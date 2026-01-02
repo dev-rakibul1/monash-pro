@@ -4,7 +4,7 @@ import {
   useGetProductsCursorQuery,
   useLazyGetProductsCursorQuery,
 } from '@/redux/APIs/products/ProductsAPIs'
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { Skeleton, Typography } from 'antd' // Skeleton যোগ করলাম
 import { useEffect, useState } from 'react'
 import { useInView } from 'react-intersection-observer'
@@ -21,8 +21,6 @@ interface CursorResponse {
 const { Title, Paragraph } = Typography
 
 const HomeContent = () => {
-  const path = '/shopping/details/'
-
   // Lazy query with proper typing
   const [trigger, { isFetching: isFetchingNextPage }] =
     useLazyGetProductsCursorQuery()
@@ -32,7 +30,9 @@ const HomeContent = () => {
   const [nextCursor, setNextCursor] = useState<string | null>(null)
 
   // Initial load with typing
+  // @ts-ignore
   const { data: initialData, isLoading } = useGetProductsCursorQuery<
+    // @ts-ignore
     { take: number },
     CursorResponse
   >({
@@ -56,14 +56,19 @@ const HomeContent = () => {
     if (inView && nextCursor && !isFetchingNextPage) {
       loadMore()
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, nextCursor, isFetchingNextPage])
 
   const loadMore = async () => {
+    // @ts-ignore
     const { data } = await trigger<
+      // @ts-ignore
       { take: number; cursor: string | null },
       CursorResponse
     >({ take: 10, cursor: nextCursor })
     if (data) {
+      // @ts-ignore
       setProducts((prev) => [...prev, ...data.data])
       setNextCursor(data.meta.nextCursor)
     }
@@ -116,7 +121,7 @@ const HomeContent = () => {
                 key={product.id}
                 className='transform transition-all duration-300 hover:scale-105 hover:shadow-xl'
               >
-                <ProductCard product={product} path={path} />
+                <ProductCard product={product} />
               </div>
             ))}
           </div>

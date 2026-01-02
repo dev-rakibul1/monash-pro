@@ -1,4 +1,4 @@
-import { IProduct } from '@/types/Common'
+import { IProduct } from '@/types/type.product'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 // import { useGetVisitorIdQuery } from '../APIs/visitor/visitorAPIs'
 

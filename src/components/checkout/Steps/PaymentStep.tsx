@@ -1,6 +1,7 @@
 import { ArrowLeftOutlined, CreditCardOutlined } from '@ant-design/icons'
 import { Button } from 'antd'
 import React from 'react'
+// @ts-ignore
 import { ShippingAddress } from '../CheckoutCoordinator'
 
 // Import payment logos (use actual SVGs or icon components if available)
@@ -25,8 +26,8 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
   setSelectedPaymentMethod,
   // isTermsAccepted,
   // setIsTermsAccepted,
-  handlePlaceOrder,
-  total,
+  // handlePlaceOrder,
+  // total,
 }) => {
   return (
     <div className='max-w-2xl mx-auto space-y-8 py-6'>

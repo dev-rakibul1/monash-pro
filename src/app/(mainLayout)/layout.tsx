@@ -5,9 +5,9 @@ import Providers from '@/lib/Providers'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'MEGA MART',
+  title: 'MONASH Lite',
   description:
-    'Mega Mart is a dynamic eCommerce website designed to meet all your shopping needs...',
+    'MONASH Lite is a dynamic eCommerce website designed to meet all your shopping needs...',
 }
 
 export default function RootLayout({
@@ -16,9 +16,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <Providers>
-      <html lang='en'>
-        <body>
+    <html lang="en">
+      <body>
+        <Providers>
           <nav>
             {/* <TopMenu /> */}
             <StickyMenuWrapper />
@@ -29,8 +29,8 @@ export default function RootLayout({
           <footer>
             <Footer />
           </footer>
-        </body>
-      </html>
-    </Providers>
+        </Providers>
+      </body>
+    </html>
   )
 }

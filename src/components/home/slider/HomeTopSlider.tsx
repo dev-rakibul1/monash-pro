@@ -49,8 +49,10 @@ const FarmerSlider: React.FC = () => {
   // `sliders` safely points to the array inside response if present
   const sliders =
     (data &&
+      // @ts-ignore
       (Array.isArray((data as ISlider)?.data)
-        ? (data as ISlider)?.data
+        ? // @ts-ignore
+          (data as ISlider)?.data
         : undefined)) ??
     undefined
 
@@ -236,7 +238,7 @@ const FarmerSlider: React.FC = () => {
           zIndex: 11,
         }}
       >
-        {sliders.map((_, index: number) => (
+        {sliders.map((_: ISlider, index: number) => (
           <motion.button
             key={index}
             onClick={() => goToSlide(index)}

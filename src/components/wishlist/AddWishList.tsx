@@ -1,19 +1,22 @@
 'use client'
 
-import { removeFromWishlist } from '@/redux/features/wishlist' // ✅ Updated import
-import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { IProduct } from '@/types/Common'
+import { removeFromWishlist } from '@/redux/features/wishlist'; // ✅ Updated import
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { IProduct } from '@/types/type.product';
+import { useNotification } from '@/utils/Notify';
+import { getRTKErrorMessage } from '@/utils/rtkError';
 import {
   DeleteOutlined,
   GiftOutlined,
   HeartFilled,
   HeartOutlined,
   ShoppingOutlined,
-} from '@ant-design/icons'
-import type { DrawerProps } from 'antd'
+} from '@ant-design/icons';
+import type { DrawerProps } from 'antd';
 
-import { Button, Drawer, Tag, message } from 'antd'
-import { useState } from 'react'
+import { Button, Drawer, Tag, message } from 'antd';
+import Image from 'next/image';
+import { useState } from 'react';
 
 type Props = {
   open: boolean
@@ -23,6 +26,7 @@ type Props = {
 const WishlistDrawer = ({ open, setOpen }: Props) => {
   const [placement] = useState<DrawerProps['placement']>('right')
   const [loadingItems, setLoadingItems] = useState<Record<string, boolean>>({})
+  const { openNotification } = useNotification()
 
   const onClose = () => {
     setOpen(false)
@@ -46,7 +50,11 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
       // ✅ OPTIONAL: Remove from wishlist after adding to cart
       // dispatch(removeFromWishlist(product))
     } catch (error) {
-      message.error('Failed to add to cart')
+      openNotification({
+        type: 'error',
+        title: 'Failed to add to cart',
+        message: getRTKErrorMessage(error!),
+      })
     } finally {
       setLoadingItems((prev) => ({ ...prev, [itemId]: false }))
     }
@@ -61,7 +69,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
       dispatch(removeFromWishlist(product))
       message.success('Removed from wishlist! 💔')
     } catch (error) {
-      message.error('Failed to remove from wishlist')
+      message.error(getRTKErrorMessage(error!))
     } finally {
       setLoadingItems((prev) => ({ ...prev, [itemId]: false }))
     }
@@ -125,7 +133,9 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
                   {/* Product Image with Heart Badge */}
                   <div className='flex-shrink-0 relative'>
                     <div className='w-20 h-20 bg-gradient-to-br from-pink-400/20 to-rose-500/20 rounded-sm p-1'>
-                      <img
+                      <Image
+                      width={300}
+                      height={300}
                         src={product.images?.[0] ?? '/placeholder-image.jpg'}
                         alt={product?.name}
                         className='w-full h-full object-cover rounded-sm'
