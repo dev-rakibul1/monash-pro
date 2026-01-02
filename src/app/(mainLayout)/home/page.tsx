@@ -16,7 +16,6 @@ const HomePage = () => {
       <HomeCategories />
       <HomeCategoryGrid />
       <HomeContent />
-      {/* <DailyOffer /> */}
     </div>
   )
 }
