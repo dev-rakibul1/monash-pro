@@ -30,8 +30,7 @@ export default ProductPage
 //             <Spin size='small' className='flex items-center justify-center' />
 //           </div>
 //         ) : (
-//           <p>hello world</p<>
-//           // <DynamicProduct productInfo={data} />
+//          <DynamicProduct productInfo={data} />
 //         )}
 //       </div>
 //     </>
