@@ -1,7 +1,7 @@
 'use client'
 
 import { IProduct } from '@/types/type.product'
-import { buildSpecifications } from '@/utils/buildSpecifications'
+import { useBuildSpecifications } from '@/utils/buildSpecifications'
 import { Table, Typography } from 'antd'
 
 const { Title } = Typography
@@ -22,11 +22,11 @@ const columns = [
 ]
 
 const ProductSpecifications = ({ data }: { data?: IProduct }) => {
-  if (!data) return null
+  const specifications = useBuildSpecifications(data as IProduct)
 
-  const specifications = buildSpecifications(data)
-
-  if (specifications.length === 0) return null
+  if (!data || specifications.length === 0) {
+    return null
+  }
 
   return (
     <div className="w-full">

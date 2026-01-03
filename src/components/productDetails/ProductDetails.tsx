@@ -118,10 +118,10 @@ const ProductDetails = ({ id }: { id: string }) => {
 
                       <div className="relative z-10">
                         <p className="text-sm leading-relaxed text-gray-600 font-medium italic">
-                          "Possimus numquam minima ex temporibus mollitia nemo
+                          Possimus numquam minima ex temporibus mollitia nemo
                           voluptate necessitatibus, ad adipisci nihil tenetur
                           est consequatur! Amet dicta debitis rem ipsum sit
-                          architecto?"
+                          architecto?
                         </p>
 
                         {/* You can map your recent products here */}
