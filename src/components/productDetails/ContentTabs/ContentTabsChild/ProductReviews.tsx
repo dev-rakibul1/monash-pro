@@ -103,50 +103,50 @@ export default function ProductReviewsFull() {
     size?: string
   }) => (
     <div className={`flex text-yellow-500 ${size}`}>
-      {[1, 2, 3, 4, 5].map((i) => {
+      {[1, 2, 3, 4, 5].map(i => {
         if (value >= i) return <StarFilled key={i} />
         if (value >= i - 0.5)
           return (
-            <div key={i} className='relative inline-block'>
-              <StarOutlined className='text-gray-200' />
-              <StarFilled className='absolute top-0 left-0 w-[50%] overflow-hidden' />
+            <div key={i} className="relative inline-block">
+              <StarOutlined className="text-gray-200" />
+              <StarFilled className="absolute top-0 left-0 w-[50%] overflow-hidden" />
             </div>
           )
-        return <StarOutlined key={i} className='text-gray-200' />
+        return <StarOutlined key={i} className="text-gray-200" />
       })}
     </div>
   )
 
   return (
-    <div className='max-w-5xl mx-auto mt-10 px-4 mb-20 font-sans text-gray-800 antialiased'>
-      <div className='grid grid-cols-1 lg:grid-cols-12 gap-8'>
+    <div className=" mx-auto mt-10 mb-20 font-sans text-gray-800 antialiased">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* LEFT COLUMN: Summary Card */}
-        <div className='lg:col-span-4'>
-          <div className='sticky top-6 border border-gray-200 rounded-sm p-6 bg-white'>
-            <h3 className='text-xs font-bold mb-4 uppercase tracking-widest text-gray-400'>
+        <div className="lg:col-span-4">
+          <div className="sticky top-6 border border-gray-200 rounded-sm p-6 bg-white">
+            <h3 className="text-xs font-bold mb-4 uppercase tracking-widest text-gray-400">
               Customer Reviews
             </h3>
-            <div className='flex items-center gap-4 mb-6'>
-              <span className='text-5xl font-bold tracking-tighter'>4.6</span>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="text-5xl font-bold tracking-tighter">4.6</span>
               <div>
-                <StarDisplay value={4.5} size='text-sm' />
-                <p className='text-[11px] text-gray-400 mt-1'>
+                <StarDisplay value={4.5} size="text-sm" />
+                <p className="text-[11px] text-gray-400 mt-1">
                   Based on 1,248 ratings
                 </p>
               </div>
             </div>
 
-            <div className='space-y-2 mb-6'>
-              {[5, 4, 3, 2, 1].map((star) => (
-                <div key={star} className='flex items-center gap-3 text-[11px]'>
-                  <span className='w-2 font-bold text-gray-600'>{star}</span>
-                  <div className='flex-1 h-1.5 bg-gray-50 rounded-full overflow-hidden'>
+            <div className="space-y-2 mb-6">
+              {[5, 4, 3, 2, 1].map(star => (
+                <div key={star} className="flex items-center gap-3 text-[11px]">
+                  <span className="w-2 font-bold text-gray-600">{star}</span>
+                  <div className="flex-1 h-1.5 bg-gray-50 rounded-full overflow-hidden">
                     <div
-                      className='h-full bg-yellow-500'
+                      className="h-full bg-yellow-500"
                       style={{ width: star === 5 ? '70%' : '15%' }}
                     />
                   </div>
-                  <span className='w-8 text-gray-400 text-right font-medium'>
+                  <span className="w-8 text-gray-400 text-right font-medium">
                     {star === 5 ? '70%' : '15%'}
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export default function ProductReviewsFull() {
 
             <button
               onClick={() => setIsModalOpen(true)}
-              className='w-full py-2.5 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-widest hover:bg-black transition-all active:scale-[0.98]'
+              className="w-full py-2.5 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-widest hover:bg-black transition-all active:scale-[0.98]"
             >
               WRITE A REVIEW
             </button>
@@ -163,41 +163,41 @@ export default function ProductReviewsFull() {
         </div>
 
         {/* RIGHT COLUMN: Review List */}
-        <div className='lg:col-span-8'>
-          <div className='flex items-center justify-between border-b border-gray-100 pb-3 mb-4'>
-            <h3 className='text-sm font-bold uppercase tracking-wide'>
+        <div className="lg:col-span-8">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wide">
               Top Feedback
             </h3>
           </div>
 
-          <div className='divide-y divide-gray-100'>
-            {reviews.map((review) => (
-              <div key={review.id} className='py-6 first:pt-0'>
-                <div className='flex items-center gap-2 mb-2'>
-                  <div className='w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold border border-gray-200'>
+          <div className="divide-y divide-gray-100">
+            {reviews.map(review => (
+              <div key={review.id} className="py-6 first:pt-0">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold border border-gray-200">
                     {review.name[0]}
                   </div>
-                  <span className='text-xs font-bold'>{review.name}</span>
-                  <span className='text-[10px] text-gray-400'>
+                  <span className="text-xs font-bold">{review.name}</span>
+                  <span className="text-[10px] text-gray-400">
                     • {review.date}
                   </span>
                 </div>
-                <div className='flex items-center gap-3 mb-3'>
+                <div className="flex items-center gap-3 mb-3">
                   <StarDisplay value={review.rating} />
                   {review.verified && (
-                    <span className='text-[9px] font-bold text-green-700 bg-green-50 px-1.5 py-0.5 rounded-sm uppercase'>
+                    <span className="text-[9px] font-bold text-green-700 bg-green-50 px-1.5 py-0.5 rounded-sm uppercase">
                       Verified Purchase
                     </span>
                   )}
                 </div>
-                <p className='text-sm leading-relaxed text-gray-600 mb-4'>
+                <p className="text-sm leading-relaxed text-gray-600 mb-4">
                   {review.comment}
                 </p>
                 <button
                   onClick={() =>
-                    setReviews(reviews.filter((r) => r.id !== review.id))
+                    setReviews(reviews.filter(r => r.id !== review.id))
                   }
-                  className='text-[10px] text-gray-300 hover:text-red-500 flex items-center gap-1 uppercase font-bold tracking-tighter'
+                  className="text-[10px] text-gray-300 hover:text-red-500 flex items-center gap-1 uppercase font-bold tracking-tighter"
                 >
                   <DeleteOutlined /> Remove Review
                 </button>
@@ -214,7 +214,7 @@ export default function ProductReviewsFull() {
         }`}
       >
         <div
-          className='absolute inset-0 bg-gray-900/60 backdrop-blur-sm'
+          className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm"
           onClick={() => setIsModalOpen(false)}
         />
 
@@ -223,17 +223,17 @@ export default function ProductReviewsFull() {
             isModalOpen ? 'scale-100 translate-y-0' : 'scale-95 translate-y-4'
           }`}
         >
-          <div className='flex justify-between items-center mb-8'>
-            <h2 className='text-sm font-bold uppercase tracking-[0.2em] text-gray-900'>
+          <div className="flex justify-between items-center mb-8">
+            <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-gray-900">
               Your Review
             </h2>
             <CloseOutlined
-              className='cursor-pointer text-gray-400 hover:text-gray-900'
+              className="cursor-pointer text-gray-400 hover:text-gray-900"
               onClick={() => setIsModalOpen(false)}
             />
           </div>
 
-          <form onSubmit={handleSubmit} className='space-y-8'>
+          <form onSubmit={handleSubmit} className="space-y-8">
             {/* INTERACTIVE STAR PICKER */}
             <div>
               <label
@@ -242,29 +242,29 @@ export default function ProductReviewsFull() {
                 }`}
               >
                 Rating:{' '}
-                <span className='text-gray-900 ml-1'>
+                <span className="text-gray-900 ml-1">
                   {(hoverRating ?? formData.rating) || 0} / 5
                 </span>
               </label>
               <div
-                className='flex gap-2 text-4xl'
+                className="flex gap-2 text-4xl"
                 onMouseLeave={() => setHoverRating(null)}
               >
-                {[1, 2, 3, 4, 5].map((index) => (
+                {[1, 2, 3, 4, 5].map(index => (
                   <div
                     key={index}
-                    className='relative cursor-pointer transition-transform hover:scale-110'
-                    onMouseMove={(e) => handleMouseMove(e, index)}
+                    className="relative cursor-pointer transition-transform hover:scale-110"
+                    onMouseMove={e => handleMouseMove(e, index)}
                     onClick={() =>
                       setFormData({ ...formData, rating: hoverRating || index })
                     }
                   >
-                    <StarOutlined className='text-gray-100' />
-                    <div className='absolute top-0 left-0 overflow-hidden text-yellow-500 pointer-events-none'>
+                    <StarOutlined className="text-gray-100" />
+                    <div className="absolute top-0 left-0 overflow-hidden text-yellow-500 pointer-events-none">
                       {(hoverRating ?? formData.rating) >= index ? (
                         <StarFilled />
                       ) : (hoverRating ?? formData.rating) >= index - 0.5 ? (
-                        <div className='w-[50%] overflow-hidden'>
+                        <div className="w-[50%] overflow-hidden">
                           <StarFilled />
                         </div>
                       ) : null}
@@ -273,14 +273,14 @@ export default function ProductReviewsFull() {
                 ))}
               </div>
               {errors.rating && (
-                <p className='text-red-500 text-[10px] mt-2 font-bold uppercase tracking-tighter'>
+                <p className="text-red-500 text-[10px] mt-2 font-bold uppercase tracking-tighter">
                   {errors.rating}
                 </p>
               )}
             </div>
 
             <div>
-              <label className='block text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-widest'>
+              <label className="block text-[10px] font-bold text-gray-400 uppercase mb-2 tracking-widest">
                 Review Detail
               </label>
               <textarea
@@ -290,22 +290,22 @@ export default function ProductReviewsFull() {
                     ? 'border-red-500 bg-red-50/30'
                     : 'border-gray-100 bg-gray-50 focus:bg-white focus:border-gray-900'
                 }`}
-                placeholder='What did you like or dislike about this product?'
+                placeholder="What did you like or dislike about this product?"
                 value={formData.comment}
                 onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
                   setFormData({ ...formData, comment: e.target.value })
                 }
               />
               {errors.comment && (
-                <p className='text-red-500 text-[10px] mt-2 font-bold uppercase tracking-tighter'>
+                <p className="text-red-500 text-[10px] mt-2 font-bold uppercase tracking-tighter">
                   {errors.comment}
                 </p>
               )}
             </div>
 
             <button
-              type='submit'
-              className='w-full py-4 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-[0.2em] hover:bg-black transition-all shadow-lg active:shadow-none'
+              type="submit"
+              className="w-full py-4 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-[0.2em] hover:bg-black transition-all shadow-lg active:shadow-none"
             >
               POST REVIEW
             </button>

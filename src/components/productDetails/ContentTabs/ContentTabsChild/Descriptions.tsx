@@ -13,12 +13,12 @@ const Description = ({ data }: IProps) => {
   const description = data?.description?.trim()
 
   return (
-    <div className='max-w-3xl mx-auto p-4'>
+    <div className="w-full">
       <Title level={5}>Product Description</Title>
       {description ? (
         <Paragraph>{description}</Paragraph>
       ) : (
-        <Empty description='No description available for this product.' />
+        <Empty description="No description available for this product." />
       )}
     </div>
   )

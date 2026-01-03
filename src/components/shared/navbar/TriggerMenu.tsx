@@ -20,6 +20,7 @@ import {
   ShoppingCartOutlined,
 } from '@ant-design/icons'
 import { Badge, Space, Spin } from 'antd'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import TriggerMenuItems from './TriggerMenuItems'
@@ -29,8 +30,8 @@ const TriggerMenu = () => {
   const [open, setOpen] = useState(false)
   const [wishilist, setWishlist] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
-  const { products } = useAppSelector((state) => state.cart)
-  const { wishlistItems } = useAppSelector((state) => state.wishlist)
+  const { products } = useAppSelector(state => state.cart)
+  const { wishlistItems } = useAppSelector(state => state.wishlist)
 
   const [mobileView, setMobileView] = useState(0)
 
@@ -61,7 +62,7 @@ const TriggerMenu = () => {
 
   // Toggle the sidebar's collapsed state
   const handleToggle = () => {
-    setCollapsed((prev) => !prev)
+    setCollapsed(prev => !prev)
   }
 
   // Responsive device
@@ -102,7 +103,7 @@ const TriggerMenu = () => {
   if (loggedIn === null)
     return (
       <div>
-        <Spin size='small' className='flex items-center justify-center' />
+        <Spin size="small" className="flex items-center justify-center" />
       </div>
     )
   return (
@@ -115,27 +116,36 @@ const TriggerMenu = () => {
       <TriggerMenuItems collapsed={collapsed} onToggle={handleToggle} />
 
       <div className={` ${isMobile ? 'trigger-menu' : ''}`}>
-        <div className='box-container'>
+        <div className="box-container">
           {/* Parent */}
           <div style={TriggerMenuParent}>
             {/* icon and trigger menu */}
-            <div style={TriggerMenuIconParent}>
-              <h1 style={{ fontSize: '22px', color: ThemeColors.colorPrimary }}>
-                <AlignRightOutlined
-                  onClick={handleToggle}
-                  style={{
-                    marginRight: '15px',
-                    color: ThemeColors.colorPrimary,
-                    cursor: 'pointer',
-                  }}
+            <div
+              style={TriggerMenuIconParent}
+              className="flex items-center justify-center"
+            >
+              <AlignRightOutlined
+                onClick={handleToggle}
+                style={{
+                  marginRight: '15px',
+                  color: ThemeColors.colorPrimary,
+                  cursor: 'pointer',
+                }}
+              />
+
+              <Link
+                href={`/home`}
+                style={{ fontSize: '22px', color: ThemeColors.colorPrimary }}
+              >
+                <Image
+                  src="https://res.cloudinary.com/do8gv54da/image/upload/v1767423764/watches/monash_light_so4fnb.png"
+                  alt="Monash Lite"
+                  width={120}
+                  height={40}
+                  priority
+                  // className="object-contain w-auto h-8 md:h-10"
                 />
-                <Link
-                  href={`/home`}
-                  style={{ fontSize: '22px', color: ThemeColors.colorPrimary }}
-                >
-                  monash
-                </Link>
-              </h1>
+              </Link>
             </div>
 
             {/* signup/signin and cart area */}

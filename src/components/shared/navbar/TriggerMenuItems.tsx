@@ -11,6 +11,7 @@ import {
 import { ThemeColors } from '@/theme/color'
 import { CloseOutlined } from '@ant-design/icons'
 import { Layout, Menu } from 'antd'
+import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import sidebarItems from './MenuItems'
@@ -61,9 +62,9 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
       {/* Sidebar */}
       <Sider
         collapsed={collapsed}
-        collapsedWidth='0'
+        collapsedWidth="0"
         width={350}
-        theme='light'
+        theme="light"
         style={{
           transform: collapsed ? 'translateX(-100%)' : 'translateX(0)',
           transition: 'transform 0.3s ease-in-out',
@@ -73,7 +74,7 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
           zIndex: 999,
           ...TriggerSiderStyle,
         }}
-        className='trigger-menu'
+        className="trigger-menu"
       >
         {/* Close icon */}
         <div onClick={onToggle} style={TriggerMenuCloseIconParent}>
@@ -83,19 +84,24 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
         </div>
 
         {/* Logo area */}
-        <Link href='/'>
+        <Link href="/">
           <div style={TriggerMenuLogoParent}>
-            <h1 style={{ fontSize: '22px', color: ThemeColors.colorPrimary }}>
-              monash
-            </h1>
+            <Image
+              src="https://res.cloudinary.com/do8gv54da/image/upload/v1767385410/monash-lite_h5czzv.png"
+              alt="Monash Lite Multi-Vendor Ecommerce"
+              width={180}
+              height={50}
+              priority
+              className="object-contain w-auto h-8 md:h-10"
+            />
           </div>
         </Link>
 
         {/* Menu */}
         <Menu
-          theme='light'
+          theme="light"
           defaultSelectedKeys={['1']}
-          mode='inline'
+          mode="inline"
           style={{
             background: ThemeColors.colorPrimaryLight,
             color: ThemeColors.colorTextSecondary,

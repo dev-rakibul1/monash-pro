@@ -40,12 +40,12 @@ const ProductCard = ({ product }: IProps) => {
     ? sellingPrice * (1 - discountPercentage / 100)
     : sellingPrice
 
-  const { products } = useAppSelector((state) => state.cart)
-  const { wishlistItems } = useAppSelector((state) => state.wishlist)
+  const { products } = useAppSelector(state => state.cart)
+  const { wishlistItems } = useAppSelector(state => state.wishlist)
   const dispatch = useAppDispatch()
 
-  const isWishlisted = wishlistItems.some((item) => item.id === product.id)
-  const cartItem = products.find((item) => item.id === product.id)
+  const isWishlisted = wishlistItems.some(item => item.id === product.id)
+  const cartItem = products.find(item => item.id === product.id)
   const cartQuantity = cartItem?.quantity || 0
   const isInCart = cartQuantity > 0
 
@@ -180,29 +180,29 @@ const ProductCard = ({ product }: IProps) => {
   // ✅ YOUR EXACT ORIGINAL OUT OF STOCK CARD
   if (stock === 0) {
     return (
-      <div className='bg-white rounded-sm border border-gray-200 overflow-hidden opacity-70'>
-        <div className='relative aspect-square bg-gray-100'>
+      <div className="bg-white rounded-sm border border-gray-200 overflow-hidden opacity-70">
+        <div className="relative aspect-square bg-gray-100">
           <Image
             src={mainImage}
             alt={product?.name || 'Product image'}
             fill
             style={{ objectFit: 'cover' }}
-            className='opacity-60'
-            sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+            className="opacity-60"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          <div className='absolute inset-0 bg-black/40 flex items-center justify-center'>
-            <div className='bg-white p-2 rounded-sm font-medium text-gray-900'>
+          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+            <div className="bg-white p-2 rounded-sm font-medium text-gray-900">
               Out of Stock
             </div>
           </div>
-          <div className='absolute top-2 left-2 flex flex-col gap-1'>
+          <div className="absolute top-2 left-2 flex flex-col gap-1">
             {hasDiscount && (
-              <div className='bg-red-500 text-white px-2 py-1 rounded-sm text-xs font-medium'>
+              <div className="bg-red-500 text-white px-2 py-1 rounded-sm text-xs font-medium">
                 -{discountPercentage}%
               </div>
             )}
             {product.isNew && !hasDiscount && (
-              <div className='bg-green-500 text-white px-2 py-1 rounded-sm text-xs font-medium'>
+              <div className="bg-green-500 text-white px-2 py-1 rounded-sm text-xs font-medium">
                 NEW
               </div>
             )}
@@ -226,17 +226,17 @@ const ProductCard = ({ product }: IProps) => {
             />
           </button>
         </div>
-        <div className='p-4'>
-          <div className='mb-3'>
-            <h3 className='font-medium text-gray-900 line-clamp-2 mb-1'>
+        <div className="p-4">
+          <div className="mb-3">
+            <h3 className="font-medium text-gray-900 line-clamp-2 mb-1">
               {product?.name || 'Unnamed Product'}
             </h3>
-            <p className='text-sm text-gray-500 mb-2'>
+            <p className="text-sm text-gray-500 mb-2">
               {product.brand || 'Unknown Brand'}
             </p>
-            <div className='flex items-center gap-1 mb-2'>
-              <div className='flex items-center gap-0.5'>
-                {[1, 2, 3, 4, 5].map((star) => (
+            <div className="flex items-center gap-1 mb-2">
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map(star => (
                   <Star
                     key={star}
                     size={12}
@@ -245,16 +245,16 @@ const ProductCard = ({ product }: IProps) => {
                   />
                 ))}
               </div>
-              <span className='text-xs text-gray-600'>
+              <span className="text-xs text-gray-600">
                 ({rating.toFixed(1)})
               </span>
             </div>
-            <div className='flex items-center gap-2'>
-              <span className='text-lg font-semibold text-gray-900'>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-semibold text-gray-900">
                 ${calculatedDiscountPrice.toFixed(2)}
               </span>
               {hasDiscount && (
-                <del className='text-sm text-gray-400'>
+                <del className="text-sm text-gray-400">
                   ${sellingPrice.toFixed(2)}
                 </del>
               )}
@@ -262,7 +262,7 @@ const ProductCard = ({ product }: IProps) => {
           </div>
           <button
             disabled
-            className='w-full p-2 rounded-sm font-medium bg-gray-200 text-gray-500 cursor-not-allowed'
+            className="w-full p-2 rounded-sm font-medium bg-gray-200 text-gray-500 cursor-not-allowed"
           >
             Out of Stock
           </button>
@@ -274,18 +274,18 @@ const ProductCard = ({ product }: IProps) => {
   // ✅ YOUR EXACT ORIGINAL NORMAL CARD
   return (
     <div
-      className='bg-white rounded-sm border border-gray-200 overflow-hidden hover:shadow-sm transition-shadow duration-300'
+      className="bg-white rounded-sm border border-gray-200 overflow-hidden hover:shadow-sm transition-shadow duration-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className='relative aspect-square bg-gray-100'>
+      <div className="relative aspect-square bg-gray-100">
         <Image
           src={mainImage}
           alt={product?.name || 'Product image'}
           fill
           style={{ objectFit: 'cover' }}
-          className='transition-transform duration-300 hover:scale-105'
-          sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
+          className="transition-transform duration-300 hover:scale-105"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <button
           onClick={handleWishlistToggle}
@@ -303,38 +303,38 @@ const ProductCard = ({ product }: IProps) => {
             className={wishlistLoading ? 'animate-pulse' : ''}
           />
         </button>
-        <div className='absolute top-2 left-2 flex flex-col gap-1'>
+        <div className="absolute top-2 left-2 flex flex-col gap-1">
           {hasDiscount && (
-            <div className='bg-red-500 text-white px-2 py-1 rounded-sm text-xs font-medium'>
+            <div className="bg-red-500 text-white px-2 py-1 rounded-sm text-xs font-medium">
               -{discountPercentage}%
             </div>
           )}
           {product.isNew && !hasDiscount && (
-            <div className='bg-green-500 text-white px-2 py-1 rounded-sm text-xs font-medium'>
+            <div className="bg-green-500 text-white px-2 py-1 rounded-sm text-xs font-medium">
               NEW
             </div>
           )}
         </div>
         {stock > 0 && stock < 10 && (
-          <div className='absolute bottom-2 left-2 right-2'>
-            <div className='bg-black/80 text-white text-xs px-2 py-1 rounded-sm text-center'>
+          <div className="absolute bottom-2 left-2 right-2">
+            <div className="bg-black/80 text-white text-xs px-2 py-1 rounded-sm text-center">
               Only {stock} left
             </div>
           </div>
         )}
       </div>
-      <div className='p-4'>
+      <div className="p-4">
         <Link href={`/products/details/${product?.slug}`} passHref>
-          <div className='mb-3 cursor-pointer'>
-            <h3 className='font-medium text-gray-900 line-clamp-2 mb-1 hover:text-blue-600 transition-colors'>
+          <div className="mb-3 cursor-pointer">
+            <h3 className="font-medium text-gray-900 line-clamp-2 mb-1 hover:text-blue-600 transition-colors">
               {product?.name || 'Unnamed Product'}
             </h3>
-            <p className='text-sm text-gray-500 mb-2'>
+            <p className="text-sm text-gray-500 mb-2">
               {product.brand || 'Unknown Brand'}
             </p>
-            <div className='flex items-center gap-1 mb-2'>
-              <div className='flex items-center gap-0.5'>
-                {[1, 2, 3, 4, 5].map((star) => (
+            <div className="flex items-center gap-1 mb-2">
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map(star => (
                   <Star
                     key={star}
                     size={12}
@@ -343,25 +343,25 @@ const ProductCard = ({ product }: IProps) => {
                   />
                 ))}
               </div>
-              <span className='text-xs text-gray-600'>
+              <span className="text-xs text-gray-600">
                 ({rating.toFixed(1)})
               </span>
             </div>
-            <div className='flex items-center gap-2'>
-              <span className='text-lg font-semibold text-gray-900'>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-semibold text-gray-900">
                 ${calculatedDiscountPrice.toFixed(2)}
               </span>
               {hasDiscount && (
-                <del className='text-sm text-gray-400'>
+                <del className="text-sm text-gray-400">
                   ${sellingPrice.toFixed(2)}
                 </del>
               )}
             </div>
           </div>
         </Link>
-        <div className=''>
+        <div className="">
           {isInCart ? (
-            <div className='flex w-full items-center bg-gray-50 rounded-sm overflow-hidden border border-gray-200'>
+            <div className="flex w-full items-center bg-gray-50 rounded-sm overflow-hidden border border-gray-200">
               <button
                 onClick={handleDecrement}
                 disabled={cartLoading || cartQuantity === 0}
@@ -370,11 +370,11 @@ const ProductCard = ({ product }: IProps) => {
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : 'bg-white hover:bg-gray-100 text-gray-700'
                 }`}
-                aria-label='Decrease quantity'
+                aria-label="Decrease quantity"
               >
                 <Minus size={16} />
               </button>
-              <span className='w-10 flex-1 p-2 text-center font-medium text-gray-900 border-x border-gray-200'>
+              <span className="w-10 flex-1 p-2 text-center font-medium text-gray-900 border-x border-gray-200">
                 {cartQuantity}
               </span>
               <button
@@ -385,23 +385,23 @@ const ProductCard = ({ product }: IProps) => {
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : 'bg-white hover:bg-gray-100 text-gray-700'
                 }`}
-                aria-label='Increase quantity'
+                aria-label="Increase quantity"
               >
                 <Plus size={16} />
               </button>
             </div>
           ) : (
-            <div className='flex'>
+            <div className="flex">
               <button
                 onClick={handleAddToCart}
                 disabled={cartLoading}
                 className={`flex-1 p-2 flex items-center justify-center gap-1 rounded-l-sm font-medium transition-colors bg-blue-500 text-white hover:bg-blue-600 ${
                   cartLoading ? 'opacity-50' : ''
                 }`}
-                aria-label='Add to cart'
+                aria-label="Add to cart"
               >
                 <Plus size={16} />
-                <span className='text-sm'>{cartLoading ? '...' : 'Cart'}</span>
+                <span className="text-sm">{cartLoading ? '...' : 'Cart'}</span>
               </button>
 
               <button
@@ -410,10 +410,10 @@ const ProductCard = ({ product }: IProps) => {
                 className={`flex-1 p-2 flex items-center justify-center gap-1 rounded-r-sm font-medium transition-colors bg-green-500 text-white hover:bg-green-600 border-l border-white/20 ${
                   cartLoading ? 'opacity-50' : ''
                 }`}
-                aria-label='Buy'
+                aria-label="Buy"
               >
                 <ShoppingCart size={16} />
-                <span className='text-sm'>Buy</span>
+                <span className="text-sm">Buy</span>
               </button>
             </div>
           )}

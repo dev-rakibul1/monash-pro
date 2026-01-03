@@ -20,7 +20,7 @@ const ProductFAQ = ({ data }: IProps) => {
   //console.log(faqs)
 
   return (
-    <div className='max-w-3xl mx-auto p-4'>
+    <div className="w-full">
       <Title level={5} style={{ fontWeight: 'bold' }}>
         Frequently Asked Questions
       </Title>
@@ -32,15 +32,15 @@ const ProductFAQ = ({ data }: IProps) => {
             key: String(index),
             label: faq.question,
             children: (
-              <div className='text-sm text-gray-700 space-y-2'>
+              <div className="text-sm text-gray-700 space-y-2">
                 <p>{faq.answer}</p>
               </div>
             ),
           }))}
-          expandIconPosition='end'
+          expandIconPosition="end"
         />
       ) : (
-        <Empty description='No FAQs available for this product' />
+        <Empty description="No FAQs available for this product" />
       )}
     </div>
   )

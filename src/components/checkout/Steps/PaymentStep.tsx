@@ -30,14 +30,14 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
   // total,
 }) => {
   return (
-    <div className='max-w-2xl mx-auto space-y-8 py-6'>
+    <div className="max-w-2xl mx-auto space-y-8 py-6">
       {/* Header */}
-      <div className='flex justify-between items-center'>
-        <h2 className='text-xl font-bold text-gray-900'>Payment Method</h2>
+      <div className="flex justify-between items-center">
+        <h2 className="text-xl font-bold text-gray-900">Payment Method</h2>
         {currentStep > 0 && (
           <Button
-            size='large'
-            className='hidden md:flex items-center gap-2 text-gray-600 border-gray-300'
+            size="large"
+            className="hidden md:flex items-center gap-2 text-gray-600 border-gray-300"
             onClick={prevStep}
             icon={<ArrowLeftOutlined />}
           >
@@ -47,7 +47,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
       </div>
 
       {/* Payment Options - Card Style with Icons */}
-      <div className='grid gap-3'>
+      <div className="grid gap-3">
         {/* Credit/Debit Card */}
         <label
           className={`flex items-center p-4 rounded-sm border-2 cursor-pointer transition-all ${
@@ -58,28 +58,28 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           onClick={() => setSelectedPaymentMethod('card')}
         >
           <input
-            type='radio'
-            name='payment'
-            value='card'
+            type="radio"
+            name="payment"
+            value="card"
             checked={selectedPaymentMethod === 'card'}
             onChange={() => {}}
-            className='sr-only'
+            className="sr-only"
           />
-          <div className='flex items-center w-full justify-between'>
-            <div className='flex items-center gap-3'>
-              <div className='w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center text-white shadow-md'>
-                <CreditCardOutlined className='text-xl' />
+          <div className="flex items-center w-full justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-sm flex items-center justify-center text-white shadow-md">
+                <CreditCardOutlined className="text-xl" />
               </div>
               <div>
-                <p className='font-semibold text-gray-900'>
+                <p className="font-semibold text-gray-900">
                   Credit / Debit Card
                 </p>
-                <p className='text-sm text-gray-500'>Visa, MasterCard, AMEX</p>
+                <p className="text-sm text-gray-500">Visa, MasterCard, AMEX</p>
               </div>
             </div>
-            <div className='w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center'>
+            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'card' && (
-                <div className='w-3 h-3 rounded-full bg-blue-600'></div>
+                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
               )}
             </div>
           </div>
@@ -95,29 +95,29 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           onClick={() => setSelectedPaymentMethod('paypal')}
         >
           <input
-            type='radio'
-            name='payment'
-            value='paypal'
+            type="radio"
+            name="payment"
+            value="paypal"
             checked={selectedPaymentMethod === 'paypal'}
             onChange={() => {}}
-            className='sr-only'
+            className="sr-only"
           />
-          <div className='flex items-center w-full justify-between'>
-            <div className='flex items-center gap-3'>
-              <div className='w-12 h-12 bg-[#003087] rounded-lg flex items-center justify-center p-1 shadow-md'>
+          <div className="flex items-center w-full justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-[#003087] rounded-sm flex items-center justify-center p-1 shadow-md">
                 {/* Replace with actual PayPal SVG or use text fallback */}
-                <span className='text-white font-bold text-xs'>PayPal</span>
+                <span className="text-white font-bold text-xs">PayPal</span>
               </div>
               <div>
-                <p className='font-semibold text-gray-900'>PayPal</p>
-                <p className='text-sm text-gray-500'>
+                <p className="font-semibold text-gray-900">PayPal</p>
+                <p className="text-sm text-gray-500">
                   Pay with your PayPal account
                 </p>
               </div>
             </div>
-            <div className='w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center'>
+            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'paypal' && (
-                <div className='w-3 h-3 rounded-full bg-blue-600'></div>
+                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
               )}
             </div>
           </div>
@@ -133,26 +133,26 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           onClick={() => setSelectedPaymentMethod('cod')}
         >
           <input
-            type='radio'
-            name='payment'
-            value='cod'
+            type="radio"
+            name="payment"
+            value="cod"
             checked={selectedPaymentMethod === 'cod'}
             onChange={() => {}}
-            className='sr-only'
+            className="sr-only"
           />
-          <div className='flex items-center w-full justify-between'>
-            <div className='flex items-center gap-3'>
-              <div className='w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center text-white shadow-md'>
-                <span className='text-lg font-bold'>COD</span>
+          <div className="flex items-center w-full justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-sm flex items-center justify-center text-white shadow-md">
+                <span className="text-lg font-bold">COD</span>
               </div>
               <div>
-                <p className='font-semibold text-gray-900'>cod on Delivery</p>
-                <p className='text-sm text-gray-500'>Pay when you receive</p>
+                <p className="font-semibold text-gray-900">cod on Delivery</p>
+                <p className="text-sm text-gray-500">Pay when you receive</p>
               </div>
             </div>
-            <div className='w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center'>
+            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'cod' && (
-                <div className='w-3 h-3 rounded-full bg-blue-600'></div>
+                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
               )}
             </div>
           </div>
@@ -160,16 +160,16 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
       </div>
 
       {/* Review Section */}
-      <div className='space-y-4'>
-        <h3 className='text-lg font-bold text-gray-900'>Review Order</h3>
-        <div className='bg-gray-50 rounded-sm p-4 space-y-2'>
-          <div className='flex justify-between text-sm'>
-            <span className='text-gray-600'>Shipping to:</span>
-            <span className='font-medium text-gray-900'>
+      <div className="space-y-4">
+        <h3 className="text-lg font-bold text-gray-900">Review Order</h3>
+        <div className="bg-gray-50 rounded-sm p-4 space-y-2">
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Shipping to:</span>
+            <span className="font-medium text-gray-900">
               {currentAddress?.name}
             </span>
           </div>
-          <p className='text-sm text-gray-600 pl-20'>
+          <p className="text-sm text-gray-600 pl-20">
             {currentAddress?.street}, {currentAddress?.city}
           </p>
         </div>
