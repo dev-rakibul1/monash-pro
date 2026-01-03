@@ -5,4 +5,9 @@ export interface IMobileDetails {
   realiseDate: string
   operatingSystem: OSType | string
   productId: string
+
+  ram?: string
+  rom?: string
+  sku?: string
+  imeiNumber?: string
 }

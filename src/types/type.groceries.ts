@@ -1,5 +1,4 @@
 // types/groceries.ts
-import { Dayjs } from 'dayjs'
 
 /* --- Option unions --- */
 export type PackagingType = 'bottle' | 'tube' | 'jar' | 'box' | 'pump' | 'spray'
@@ -17,7 +16,7 @@ export interface IGroceriesFormValues {
   productLine?: string
   weight?: number // kg
   // DatePicker returns a Dayjs instance unless transformed
-  expiryDate?: Dayjs | string | null
+  expiryDate?: string | null
 
   storageInstructions?: string
   ingredients?: string[] // Select mode="tags"

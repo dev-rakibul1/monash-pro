@@ -1,6 +1,6 @@
 'use client'
 
-import { useProductVariantFields } from '@/hooks/useProductVariantFields'
+import { useProductAllFields } from '@/hooks/useProductVariantFields'
 import { IProduct } from '@/types/type.product'
 import {
   EnvironmentOutlined,
@@ -34,7 +34,7 @@ const ProductContent = ({ data }: IProps) => {
   const finalPricePerUnit = basePrice - discountAmountPerUnit
 
   // --- State Management ---
-  const { colors, sizes } = useProductVariantFields(data)
+  const { colors, sizes } = useProductAllFields(data)
   const [selectedColor, setSelectedColor] = useState<string>('Cream')
   const [selectedSize, setSelectedSize] = useState<string>('S')
   const [quantity, setQuantity] = useState<number>(1)

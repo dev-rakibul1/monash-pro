@@ -1,25 +1,10 @@
 'use client'
 
+import { IProduct } from '@/types/type.product'
+import { buildSpecifications } from '@/utils/buildSpecifications'
 import { Table, Typography } from 'antd'
-import React from 'react'
 
 const { Title } = Typography
-
-interface Specification {
-  key: string
-  attribute: string
-  value: string
-}
-
-const specifications: Specification[] = [
-  { key: '1', attribute: 'Brand', value: 'Sony' },
-  { key: '2', attribute: 'Model', value: 'WH-1000XM5' },
-  { key: '3', attribute: 'Connectivity', value: 'Bluetooth 5.2' },
-  { key: '4', attribute: 'Battery Life', value: 'Up to 30 hours' },
-  { key: '5', attribute: 'Noise Cancellation', value: 'Yes' },
-  { key: '6', attribute: 'Weight', value: '250g' },
-  { key: '7', attribute: 'Color', value: 'Matte Black' },
-]
 
 const columns = [
   {
@@ -36,7 +21,13 @@ const columns = [
   },
 ]
 
-const ProductSpecifications: React.FC = () => {
+const ProductSpecifications = ({ data }: { data?: IProduct }) => {
+  if (!data) return null
+
+  const specifications = buildSpecifications(data)
+
+  if (specifications.length === 0) return null
+
   return (
     <div className="w-full">
       <Title level={5}>Product Specifications</Title>
@@ -45,6 +36,7 @@ const ProductSpecifications: React.FC = () => {
         dataSource={specifications}
         pagination={false}
         bordered
+        rowKey="key"
       />
     </div>
   )
