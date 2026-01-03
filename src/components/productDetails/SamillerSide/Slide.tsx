@@ -55,7 +55,7 @@ const ProductSlider = ({ data }: { data?: IProduct }) => {
   if (isError || products.length === 0) return null
 
   return (
-    <div className="py-6 px-2 max-w-[1600px] mx-auto group/slider relative overflow-hidden">
+    <div className="py-6 px-2 box-container group/slider relative overflow-hidden">
       {/* Header */}
       <div className="flex justify-between items-center mb-4 px-2">
         <h2 className="text-sm md:text-base font-bold text-gray-800 tracking-tight flex items-center gap-2">

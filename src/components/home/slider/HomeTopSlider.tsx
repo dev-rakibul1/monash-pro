@@ -1,319 +1,193 @@
 'use client'
 
 import { useGetSliderQuery } from '@/redux/APIs/slider/sliderAPIs'
-import { ThemeColors } from '@/theme/color'
 import { ISlider } from '@/types/Common'
 import { LeftOutlined, RightOutlined } from '@ant-design/icons'
 import { AnimatePresence, motion } from 'framer-motion'
-import React, { useEffect, useState } from 'react'
-import '../Home.css'
+import { useCallback, useEffect, useState } from 'react'
 
-// --- Motion Variants for Navigation Buttons ---
-const navButtonVariants = {
-  hidden: (isRight: boolean) => ({
-    opacity: 0,
-    x: isRight ? 20 : -20,
-    scale: 0.7,
-  }),
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: { type: 'spring', stiffness: 300, damping: 30 },
-  },
-}
-
-// --- Motion Variants for Dots ---
-const dotVariants = {
-  active: {
-    backgroundColor: ThemeColors.colorPrimary,
-    width: 40,
-    height: 8,
-    transition: { type: 'spring', stiffness: 400, damping: 20 },
-  },
-  inactive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-    scale: 1,
-    width: 8,
-    transition: { duration: 0.3 },
-  },
-}
-
-const FarmerSlider: React.FC = () => {
+const HomeTopSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [direction, setDirection] = useState(0)
   const [isHovered, setIsHovered] = useState(false)
 
-  // Fetch only active sliders (true => ?isActive=true or ?active=true depending on your API)
-  const { data, isLoading, isFetching, error } = useGetSliderQuery(true)
+  const { data, isLoading, isFetching } = useGetSliderQuery(true)
+  // @ts-ignore
+  const sliders: ISlider[] = data?.data || []
 
-  // `sliders` safely points to the array inside response if present
-  const sliders =
-    (data &&
-      // @ts-ignore
-      (Array.isArray((data as ISlider)?.data)
-        ? // @ts-ignore
-          (data as ISlider)?.data
-        : undefined)) ??
-    undefined
-
-  // Reset currentIndex when sliders change (for example, after fetch)
-  useEffect(() => {
-    if (sliders && sliders.length > 0) {
-      setCurrentIndex((idx) => (idx >= sliders.length ? 0 : idx))
-    } else {
-      setCurrentIndex(0)
-    }
-  }, [sliders])
-
-  // --- Auto-Slide Logic: only start when we have slides ---
-  useEffect(() => {
-    if (!sliders || sliders.length === 0) return undefined
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) =>
-        sliders.length ? (prevIndex + 1) % sliders.length : 0
+  const paginate = useCallback(
+    (newDirection: number) => {
+      setDirection(newDirection)
+      setCurrentIndex(
+        prev => (prev + newDirection + sliders.length) % sliders.length
       )
-    }, 5000)
+    },
+    [sliders.length]
+  )
 
-    return () => clearInterval(interval)
-  }, [sliders])
+  useEffect(() => {
+    if (sliders.length === 0 || isHovered) return
+    const timer = setInterval(() => paginate(1), 6000)
+    return () => clearInterval(timer)
+  }, [sliders.length, isHovered, paginate])
 
-  // Navigation handlers with safety checks
-  const nextSlide = () => {
-    if (!sliders || sliders.length === 0) return
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % sliders.length)
-  }
-
-  const prevSlide = () => {
-    if (!sliders || sliders.length === 0) return
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? sliders.length - 1 : prevIndex - 1
-    )
-  }
-
-  const goToSlide = (index: number) => {
-    if (!sliders || index < 0 || index >= sliders.length) return
-    setCurrentIndex(index)
-  }
-
-  // Safe current slide
-  const currentSlide =
-    sliders && sliders.length > 0 ? sliders[currentIndex] : null
-  const slideKey =
-    (currentSlide && (currentSlide.id ?? currentIndex)) ??
-    `empty-${currentIndex}`
-
-  // Render states: loading, error, empty, or normal slider
-  if (isLoading || isFetching) {
+  // --- Smooth Shimmer Skeleton ---
+  if (isLoading || (isFetching && sliders.length === 0)) {
     return (
-      <div
-        className='slider-parent w-full md:mx-auto md:max-w-7xl'
-        style={{ minHeight: 200 }}
-      >
-        {/* You can replace this with a skeleton */}
-        <div className='flex items-center justify-center h-full'>
-          Loading slider...
-        </div>
+      <div className="w-full md:max-w-7xl mx-auto h-[40vh] md:h-[60vh] min-h-[350px] bg-[#ddd] rounded-sm overflow-hidden animate-pulse relative">
+        <motion.div
+          initial={{ x: '-100%' }}
+          animate={{ x: '100%' }}
+          transition={{ repeat: Infinity, duration: 1.5, ease: 'linear' }}
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+        />
       </div>
     )
   }
 
-  if (error) {
-    return (
-      <div
-        className='slider-parent w-full md:mx-auto md:max-w-7xl'
-        style={{ minHeight: 200 }}
-      >
-        <div className='flex items-center justify-center h-full text-red-600'>
-          Failed to load slider.
-        </div>
-      </div>
-    )
+  if (!sliders.length) return null
+  const currentSlide = sliders[currentIndex]
+
+  const slideVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? '100%' : '-100%',
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        x: { type: 'spring', stiffness: 300, damping: 30 },
+        opacity: { duration: 0.5 },
+      },
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? '100%' : '-100%',
+      opacity: 0,
+      transition: {
+        x: { type: 'spring', stiffness: 300, damping: 30 },
+        opacity: { duration: 0.4 },
+      },
+    }),
   }
 
-  if (!sliders || sliders.length === 0) {
-    return (
-      <div
-        className='slider-parent w-full md:mx-auto md:max-w-7xl'
-        style={{ minHeight: 200 }}
-      >
-        <div className='flex items-center justify-center h-full text-gray-600'>
-          No sliders available.
-        </div>
-      </div>
-    )
-  }
-
-  // --- MAIN SLIDER MARKUP (we have at least one slide) ---
   return (
-    <div
-      className='slider-parent w-full md:mx-auto md:max-w-7xl'
+    <section
+      className="relative w-full md:max-w-7xl mx-auto overflow-hidden bg-[#0a0a0a] group sm:rounded-sm"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        height: '60vh',
-        minHeight: '200px',
-      }}
+      style={{ height: 'clamp(400px, 60vh, 600px)' }}
     >
-      <AnimatePresence mode='popLayout'>
+      <AnimatePresence initial={false} custom={direction} mode="popLayout">
         <motion.div
-          key={slideKey}
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -100 }}
-          transition={{ duration: 0.7, ease: [0.42, 0, 0.58, 1] }}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url(${currentSlide?.image})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'start',
-            color: '#fff',
-            textAlign: 'left',
-          }}
+          key={currentIndex}
+          custom={direction}
+          variants={slideVariants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          className="absolute inset-0 w-full h-full"
         >
-          <div className='slider-article-wrap p-4 sm:p-8 md:p-12'>
-            <motion.h4
-              initial={{ y: -30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className='text-sm sm:text-lg md:text-xl lg:text-[22px]'
-              style={{
-                fontWeight: 500,
-                textShadow: '0 2px 5px rgba(0, 0, 0, 0.7)',
-              }}
-            >
-              {currentSlide?.title}
-            </motion.h4>
+          {/* Background */}
+          <motion.div
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 8, ease: 'linear' }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${currentSlide?.image})` }}
+          />
 
-            <motion.h1
-              initial={{ y: -30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className='text-2xl sm:text-4xl md:text-5xl lg:text-[45px]'
-              style={{
-                fontWeight: 700,
-                textShadow: '0 2px 5px rgba(0, 0, 0, 0.7)',
-                marginTop: '10px',
-              }}
-            >
-              {currentSlide?.title}
-            </motion.h1>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent md:from-black/70" />
 
-            <motion.p
-              initial={{ y: -30, opacity: 0 }}
+          {/* Content Layer */}
+          <div className="relative h-full flex flex-col justify-center px-6 sm:px-12 md:px-20 lg:px-24">
+            <motion.div
+              initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className='text-xs sm:text-sm md:text-base lg:text-[19px] hidden sm:block'
-              style={{
-                marginTop: '0.5rem',
-                textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)',
-              }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="max-w-2xl"
             >
-              {currentSlide?.description}
-            </motion.p>
+              <span className="inline-block text-blue-500 font-black text-[10px] uppercase tracking-[0.5em] mb-4">
+                Premium Edition
+              </span>
+
+              <h2 className="text-white text-3xl font-black leading-[1.1] uppercase tracking-tighter">
+                {currentSlide?.title}
+              </h2>
+
+              <p className="mt-2 text-gray-300 text-xs sm:text-sm md:text-base max-w-lg font-medium leading-relaxed opacity-80 line-clamp-3">
+                {currentSlide?.description}
+              </p>
+
+              <div className="mt-2">
+                <button className="bg-white text-black px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-blue-600 hover:text-white transition-all duration-500">
+                  Explore Now
+                </button>
+              </div>
+            </motion.div>
           </div>
         </motion.div>
       </AnimatePresence>
 
-      {/* Dots */}
-      <div
-        className='slider-dots-wrap'
-        style={{
-          position: 'absolute',
-          bottom: '10px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          gap: '8px',
-          zIndex: 11,
-        }}
-      >
-        {sliders.map((_: ISlider, index: number) => (
-          <motion.button
+      {/* --- FIXED ARROW BUTTONS --- */}
+      <div className="hidden md:flex absolute inset-x-8 top-1/2 -translate-y-1/2 justify-between pointer-events-none z-50">
+        <motion.button
+          animate={{
+            x: isHovered ? 0 : -20,
+            opacity: isHovered ? 1 : 0,
+          }}
+          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          onClick={() => paginate(-1)}
+          className="pointer-events-auto w-12 h-12 flex items-center justify-center border border-white/10 bg-black/40 backdrop-blur-md text-white hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
+        >
+          <LeftOutlined />
+        </motion.button>
+
+        <motion.button
+          animate={{
+            x: isHovered ? 0 : 20,
+            opacity: isHovered ? 1 : 0,
+          }}
+          transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+          onClick={() => paginate(1)}
+          className="pointer-events-auto w-12 h-12 flex items-center justify-center border border-white/10 bg-black/40 backdrop-blur-md text-white hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
+        >
+          <RightOutlined />
+        </motion.button>
+      </div>
+
+      {/* Pagination Bars */}
+      <div className="absolute bottom-8 left-6 sm:left-12 md:left-20 flex items-end gap-3 z-30">
+        {sliders.map((_, index) => (
+          <button
             key={index}
-            onClick={() => goToSlide(index)}
-            animate={currentIndex === index ? 'active' : 'inactive'}
-            variants={dotVariants}
-            style={{
-              height: '8px',
-              minWidth: '8px',
-              borderRadius: '5px',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-              boxShadow: '0 1px 3px rgba(0,0,0,0.5)',
+            onClick={() => {
+              setDirection(index > currentIndex ? 1 : -1)
+              setCurrentIndex(index)
             }}
-          />
+            className="relative h-10 w-1 group/dot"
+          >
+            <div
+              className={`absolute bottom-0 w-full transition-all duration-500 rounded-full ${
+                currentIndex === index
+                  ? 'h-full bg-blue-600'
+                  : 'h-2 bg-white/20'
+              }`}
+            />
+          </button>
         ))}
       </div>
 
-      {/* Prev */}
-      <motion.button
-        className='prev-nav'
-        onClick={prevSlide}
-        custom={false}
-        variants={navButtonVariants}
-        initial='hidden'
-        animate={isHovered ? 'visible' : 'hidden'}
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '5px',
-          transform: 'translateY(-50%)',
-          background: ThemeColors.bgWhite,
-          color: ThemeColors.colorPrimary,
-          border: 'none',
-          borderRadius: '50%',
-          padding: '8px',
-          cursor: 'pointer',
-          width: '40px',
-          height: '40px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          zIndex: 10,
-        }}
-      >
-        <LeftOutlined style={{ fontSize: '14px' }} />
-      </motion.button>
-
-      {/* Next */}
-      <motion.button
-        className='next-nav'
-        onClick={nextSlide}
-        custom={true}
-        variants={navButtonVariants}
-        initial='hidden'
-        animate={isHovered ? 'visible' : 'hidden'}
-        style={{
-          position: 'absolute',
-          top: '50%',
-          right: '5px',
-          transform: 'translateY(-50%)',
-          background: ThemeColors.bgWhite,
-          color: ThemeColors.colorPrimary,
-          border: 'none',
-          borderRadius: '50%',
-          padding: '8px',
-          cursor: 'pointer',
-          width: '40px',
-          height: '40px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          zIndex: 10,
-        }}
-      >
-        <RightOutlined style={{ fontSize: '14px' }} />
-      </motion.button>
-    </div>
+      {/* Visual Timer Bar */}
+      <motion.div
+        key={`timer-${currentIndex}`}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 6, ease: 'linear' }}
+        className="absolute top-0 left-0 right-0 h-[2px] bg-blue-600 origin-left z-40"
+      />
+    </section>
   )
 }
 
-export default FarmerSlider
+export default HomeTopSlider

@@ -30,7 +30,6 @@ const ProductSpecifications = ({ data }: { data?: IProduct }) => {
 
   return (
     <div className="w-full">
-      <Title level={5}>Product Specifications</Title>
       <Table
         columns={columns}
         dataSource={specifications}
