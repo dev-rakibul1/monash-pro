@@ -12,6 +12,8 @@ export const useCartSync = () => {
     pollingInterval: 3000,
   })
 
+  // console.log('from sync data in cart', data)
+
   const visitorData = data?.data
 
   useEffect(() => {

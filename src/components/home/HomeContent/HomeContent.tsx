@@ -1,6 +1,7 @@
 'use client'
 
-import ProductCard from '@/components/products/Cart'
+import ProductCard from '@/components/products/cards/ProductCard'
+// import ProductCard from '@/components/products/Cart'
 import {
   useGetProductsCursorQuery,
   useLazyGetProductsCursorQuery,

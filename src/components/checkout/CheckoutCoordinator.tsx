@@ -54,14 +54,14 @@ const calculateTotals = () => {
 }
 const totals = calculateTotals()
 
-const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms))
+const sleep = (ms: number) => new Promise(res => setTimeout(res, ms))
 
 const CheckoutCoordinator: React.FC = () => {
   const { openNotification } = useNotification()
   const dispatch = useAppDispatch()
-  const { profile } = useAppSelector((s) => s.user)
-  const { products } = useAppSelector((s) => s.cart)
-  const productsInfo = useAppSelector((s) => s?.cart?.products ?? [])
+  const { profile } = useAppSelector(s => s.user)
+  const { products } = useAppSelector(s => s.cart)
+  const productsInfo = useAppSelector(s => s?.cart?.products ?? [])
 
   // UI state
   const [currentStep, setCurrentStep] = useState<number>(0)
@@ -124,7 +124,7 @@ const CheckoutCoordinator: React.FC = () => {
     ) {
       const apiAddresses = fetchedAddressesData.data
         // @ts-ignore
-        .flatMap((item) => {
+        .flatMap(item => {
           if (item && typeof item === 'object' && !Array.isArray(item)) {
             const keys = Object.keys(item)
             if (keys.length > 0 && item[keys[0]]?.id) {
@@ -135,7 +135,7 @@ const CheckoutCoordinator: React.FC = () => {
         })
         .filter(Boolean) as NewAddressFormValues[]
 
-      newAddresses = apiAddresses.map((addr) => ({
+      newAddresses = apiAddresses.map(addr => ({
         id: addr.id || uuidv4(),
         name: addr.name,
         street: `${addr.street} ${addr.zip}`,
@@ -154,7 +154,7 @@ const CheckoutCoordinator: React.FC = () => {
       } else if (
         newAddresses.length > 0 &&
         selectedAddressId &&
-        !newAddresses.some((a) => a.id === selectedAddressId)
+        !newAddresses.some(a => a.id === selectedAddressId)
       ) {
         setSelectedAddressId(defaultAddressId)
       }
@@ -170,11 +170,11 @@ const CheckoutCoordinator: React.FC = () => {
     }
   }, [fetchedOrderGroupData, orderId])
 
-  const nextStep = () => setCurrentStep((s) => Math.min(s + 1, 1))
-  const prevStep = () => setCurrentStep((s) => Math.max(s - 1, 0))
+  const nextStep = () => setCurrentStep(s => Math.min(s + 1, 1))
+  const prevStep = () => setCurrentStep(s => Math.max(s - 1, 0))
 
   const currentAddress = shippingAddressList.find(
-    (a) => a.id === selectedAddressId
+    a => a.id === selectedAddressId
   )
 
   const handleAddNewAddress = async (formValues: NewAddressFormValues) => {
@@ -208,7 +208,7 @@ const CheckoutCoordinator: React.FC = () => {
         country: formValues.country ?? 'Bangladesh',
       }
 
-      setShippingAddressList((prev) => [...prev, newAddress])
+      setShippingAddressList(prev => [...prev, newAddress])
       setSelectedAddressId(newAddress.id)
       setIsModalVisible(false)
       message.success('Address added successfully')
@@ -296,7 +296,7 @@ const CheckoutCoordinator: React.FC = () => {
       return
     }
 
-    const productFromCart = products.map((product) => ({
+    const productFromCart = products.map(product => ({
       productId: product.id,
       quantity: product.quantity,
       priceAtPurchase: product?.sellingPrice,
@@ -393,7 +393,7 @@ const CheckoutCoordinator: React.FC = () => {
     }
   }
 
-  console.log(shippingAddressList)
+  // console.log(shippingAddressList)
 
   const renderContent = () => {
     if (currentStep === 0) {
@@ -448,27 +448,27 @@ const CheckoutCoordinator: React.FC = () => {
   )
 
   return (
-    <div className='min-h-screen bg-gray-50 p-4 sm:p-8'>
-      <div className='max-w-7xl mx-auto'>
-        <h1 className='text-4xl font-black text-gray-900 mb-8 text-center hidden md:block'>
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-4xl font-black text-gray-900 mb-8 text-center hidden md:block">
           Secure Checkout
         </h1>
 
-        <div className='grid grid-cols-1 gap-8 lg:grid-cols-3'>
-          <div className='lg:col-span-2 space-y-3 order-1 lg:order-2'>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2 space-y-3 order-1 lg:order-2">
             <div
-              className=' border-b'
+              className=" border-b"
               style={{ borderColor: 'rgba(0,0,0,0.04)' }}
             >
-              <h2 className='text-base font-semibold text-gray-900'>
+              <h2 className="text-base font-semibold text-gray-900">
                 Order summary
               </h2>
-              <p className='text-xs text-gray-500 mt-1'>
+              <p className="text-xs text-gray-500 mt-1">
                 {productCount} items in Cart
               </p>
             </div>
 
-            <div className='max-h-56 overflow-y-auto pr-1'>
+            <div className="max-h-56 overflow-y-auto pr-1">
               <CartItems products={productsInfo} />
             </div>
 
@@ -491,17 +491,17 @@ const CheckoutCoordinator: React.FC = () => {
               />
             </div> */}
 
-            <div className='shadow-sm rounded-sm p-4 sm:p-6 bg-white'>
+            <div className="shadow-sm rounded-sm p-4 sm:p-6 bg-white">
               {renderContent()}
               {clearServerCartInProgress && (
-                <div className='mt-4 text-sm text-gray-600'>
+                <div className="mt-4 text-sm text-gray-600">
                   Clearing server cart...
                 </div>
               )}
             </div>
           </div>
 
-          <div className='lg:col-span-1 order-2 lg:order-1'>
+          <div className="lg:col-span-1 order-2 lg:order-1">
             <OrderSummary
               totals={totals}
               promoCode={promoCode}
@@ -516,9 +516,9 @@ const CheckoutCoordinator: React.FC = () => {
           </div>
         </div>
 
-        <div className='text-center text-sm text-gray-500 space-y-2 mt-4'>
-          <p className='flex justify-center items-center font-bold'>
-            <SafetyOutlined className='text-green-500 mr-2 text-lg' />
+        <div className="text-center text-sm text-gray-500 space-y-2 mt-4">
+          <p className="flex justify-center items-center font-bold">
+            <SafetyOutlined className="text-green-500 mr-2 text-lg" />
             100% Secure Transaction Guaranteed
           </p>
           <p>30-Day Money-Back Guarantee | Encrypted Payment</p>

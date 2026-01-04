@@ -27,12 +27,12 @@ const buildCategoryTree = (categories: Category[]): Category[] => {
   const roots: Category[] = []
 
   // Create map and add children array
-  categories.forEach((cat) => {
+  categories.forEach(cat => {
     categoryMap[cat.id] = { ...cat, children: [] }
   })
 
   // Build tree
-  categories.forEach((cat) => {
+  categories.forEach(cat => {
     if (cat.parentId) {
       const parent = categoryMap[cat.parentId]
       if (parent) {
@@ -57,16 +57,14 @@ const NestedCategoryPanel: React.FC<{
     <Collapse accordion>
       <Panel header={category.nameBangla} key={category.id}>
         {/* Checkbox for this category */}
-        <Checkbox
-          onChange={(e) => onFilterChange(category.id, e.target.checked)}
-        >
+        <Checkbox onChange={e => onFilterChange(category.id, e.target.checked)}>
           {category.nameBangla} (ফিল্টার করুন)
         </Checkbox>
 
         {/* Render children recursively */}
         {hasChildren && (
           <div style={{ marginLeft: 20 }}>
-            {category.children!.map((child) => (
+            {category.children!.map(child => (
               <NestedCategoryPanel
                 key={child.id}
                 category={child}
@@ -83,11 +81,11 @@ const NestedCategoryPanel: React.FC<{
 // Main Component
 const CategoryFilterAccordion: React.FC = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
-  console.log(selectedCategories)
+  // console.log(selectedCategories)
 
   const handleFilterChange = (categoryId: string, checked: boolean) => {
-    setSelectedCategories((prev) =>
-      checked ? [...prev, categoryId] : prev.filter((id) => id !== categoryId)
+    setSelectedCategories(prev =>
+      checked ? [...prev, categoryId] : prev.filter(id => id !== categoryId)
     )
     // Here, trigger product filter logic (e.g., API call with selectedCategories)
     //console.log('Selected Categories:', selectedCategories)
@@ -104,7 +102,7 @@ const CategoryFilterAccordion: React.FC = () => {
       }}
     >
       <h2>ক্যাটাগরি ফিল্টার</h2>
-      {categoryTree.map((root) => (
+      {categoryTree.map(root => (
         <NestedCategoryPanel
           key={root.id}
           category={root}

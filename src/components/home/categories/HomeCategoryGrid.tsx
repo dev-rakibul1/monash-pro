@@ -35,7 +35,7 @@ export interface ProductGroup {
 export default function HomeCategoryGrid() {
   const { data } = useHomeProductGroupQuery({ pollingInerval: 3000 })
 
-  console.log(data)
+  // console.log(data)
 
   // -------------------------------------------
 

@@ -7,11 +7,11 @@ import { Spin } from 'antd'
 const ShopPage = () => {
   const { data, isLoading } = useGetAllProductQuery({})
 
-  console.log('shopping route', data)
+  // console.log('shopping route', data)
 
   return (
     <>
-      <div className='box-container'>
+      <div className="box-container">
         {isLoading ? (
           <div
             style={{
@@ -21,7 +21,7 @@ const ShopPage = () => {
               height: '100vh',
             }}
           >
-            <Spin size='small' className='flex items-center justify-center' />
+            <Spin size="small" className="flex items-center justify-center" />
           </div>
         ) : (
           <h1>Hello shoping page</h1>

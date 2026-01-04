@@ -44,7 +44,7 @@ const ProductContent = ({ data }: IProps) => {
   const totalSavings = discountAmountPerUnit * quantity
   const finalSubTotal = finalPricePerUnit * quantity
 
-  console.log('color and si', colors, sizes)
+  // console.log('color and si', colors, sizes)
 
   const p = {
     name: data?.name || 'New Relaxed Fit Sweatshirt Vol. III',
@@ -77,7 +77,7 @@ const ProductContent = ({ data }: IProps) => {
       savings: totalSavings,
       totalPrice: finalSubTotal,
     }
-    console.log('Order Submitted:', orderPayload)
+    // console.log('Order Submitted:', orderPayload)
     message.success(
       `Order Success! You saved $${totalSavings.toLocaleString()}`
     )

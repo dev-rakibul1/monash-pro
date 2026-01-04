@@ -3,7 +3,8 @@ import { useDebounced } from '@/redux/hooks'
 import { IProduct } from '@/types/type.product'
 import { Spin } from 'antd'
 import { useState } from 'react'
-import ProductCard from '../Cart'
+// import ProductCard from '../Cart'
+import ProductCard from '../cards/ProductCard'
 import SearchFilter from './Search'
 import SearchBox from './SearchBox'
 
@@ -99,10 +100,10 @@ const MainContent = ({ product, productType }: IProps) => {
         />
       </div>
 
-      <div className='cart-small-grid'>
+      <div className="cart-small-grid">
         {isLoading ? (
           <div style={{ textAlign: 'center', padding: '20px' }}>
-            <Spin size='small' className='flex items-center justify-center' />
+            <Spin size="small" className="flex items-center justify-center" />
           </div>
         ) : (
           products.map((product: IProduct) => (

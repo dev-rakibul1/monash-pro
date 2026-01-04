@@ -33,11 +33,11 @@ const ForgotPassword = () => {
   const { openNotification } = useNotification()
 
   const onFinish = async (values: { email: string }) => {
-    console.log(values)
+    // console.log(values)
     setLoading(true)
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      await new Promise(resolve => setTimeout(resolve, 1500))
 
       // In a real app, you would call your API here
       // const res = await fetch('/api/auth/forgot-password', {
@@ -247,7 +247,7 @@ const ForgotPassword = () => {
           {/* Back Button */}
           <Button
             icon={<ArrowLeftOutlined />}
-            type='text'
+            type="text"
             onClick={() => setShowLogin(true)}
             style={{
               color: '#1a2a6c',
@@ -285,9 +285,9 @@ const ForgotPassword = () => {
             /* Success State */
             <div style={{ textAlign: 'center' }}>
               <Alert
-                message='Email Sent Successfully'
+                message="Email Sent Successfully"
                 description="We've sent password reset instructions to your email address. Please check your inbox and spam folder."
-                type='success'
+                type="success"
                 showIcon
                 style={{ marginBottom: 24, borderRadius: 8, textAlign: 'left' }}
               />
@@ -298,7 +298,7 @@ const ForgotPassword = () => {
                   Did not receive the email?
                 </Text>
                 <Button
-                  type='primary'
+                  type="primary"
                   onClick={() => setEmailSent(false)}
                   style={{
                     background:
@@ -316,18 +316,18 @@ const ForgotPassword = () => {
             </div>
           ) : (
             /* Form State */
-            <Form layout='vertical' onFinish={onFinish}>
+            <Form layout="vertical" onFinish={onFinish}>
               <Alert
-                message='Password Reset'
+                message="Password Reset"
                 description="Enter your email address and we'll send you instructions to reset your password."
-                type='info'
+                type="info"
                 showIcon
                 style={{ marginBottom: 24, borderRadius: 8, textAlign: 'left' }}
               />
 
               <Form.Item
-                name='email'
-                label='Email Address'
+                name="email"
+                label="Email Address"
                 rules={[
                   { required: true, message: 'Email is required' },
                   {
@@ -339,18 +339,18 @@ const ForgotPassword = () => {
               >
                 <Input
                   prefix={<MailOutlined style={{ color: '#aaa' }} />}
-                  placeholder='your.email@example.com'
+                  placeholder="your.email@example.com"
                   style={{ borderRadius: 8 }}
-                  size='large'
+                  size="large"
                 />
               </Form.Item>
 
               <Form.Item>
                 <Button
-                  type='primary'
-                  htmlType='submit'
+                  type="primary"
+                  htmlType="submit"
                   loading={loading}
-                  size='large'
+                  size="large"
                   block
                   style={{
                     background:
@@ -370,7 +370,7 @@ const ForgotPassword = () => {
               Remember your password?{' '}
               <Button
                 onClick={() => setShowLogin(true)}
-                type='text'
+                type="text"
                 style={{
                   color: '#1a2a6c',
                   fontWeight: 600,
@@ -385,7 +385,7 @@ const ForgotPassword = () => {
           <div style={{ textAlign: 'center', marginTop: 16 }}>
             <Text style={{ color: '#999', fontSize: 12 }}>
               Need help?{' '}
-              <Link href='/support' style={{ color: '#1a2a6c' }}>
+              <Link href="/support" style={{ color: '#1a2a6c' }}>
                 Contact Support
               </Link>
             </Text>

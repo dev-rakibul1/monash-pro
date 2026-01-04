@@ -6,7 +6,8 @@ import { IProduct } from '@/types/type.product'
 import { Checkbox, Divider, Drawer, Select, Slider, Spin } from 'antd'
 import { ChevronDown, Filter, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import ProductCard from '../products/Cart'
+import ProductCard from '../products/cards/ProductCard'
+// import ProductCard from '../products/Cart'
 
 type Props = {
   categorySlug?: string

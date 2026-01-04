@@ -42,7 +42,7 @@ const ProductSlider = ({ data }: { data?: IProduct }) => {
   if (isLoading)
     return (
       <div className="flex gap-2 p-4 overflow-hidden">
-        {[...Array(7)].map((_, i) => (
+        {[...Array(7)]?.map((_, i) => (
           <Skeleton.Button
             key={i}
             active
@@ -87,7 +87,7 @@ const ProductSlider = ({ data }: { data?: IProduct }) => {
         }}
         className="!static" // Needed for absolute arrows to work correctly
       >
-        {products.map(item => {
+        {products?.map(item => {
           const sPrice = item?.sellingPrice ?? 0
           const bPrice = item?.basePrice ?? 0
           const discount =

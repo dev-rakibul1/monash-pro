@@ -24,7 +24,7 @@ const ProductCard = ({ product }: IProps) => {
   const [wishlistLoading, setWishlistLoading] = useState<boolean>(false)
   const router = useRouter()
 
-  console.log(isHovered)
+  // console.log(isHovered)
 
   // add to cart and wishlist async
   useCartSync()

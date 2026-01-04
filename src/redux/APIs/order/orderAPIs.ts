@@ -4,9 +4,9 @@ import { baseApi } from '../BaseAPIs'
 const ORDER_URL = '/sell'
 
 export const orderApis = baseApi.injectEndpoints({
-  endpoints: (build) => ({
+  endpoints: build => ({
     PlaceOrder: build.mutation({
-      query: (payload) => ({
+      query: payload => ({
         url: `${ORDER_URL}/create-sell`,
         method: 'POST',
         body: payload,
@@ -16,8 +16,8 @@ export const orderApis = baseApi.injectEndpoints({
 
     getOrderGroup: build.query({
       query: (id: string) => {
-        console.log('Fetching order group for ID:', id)
-        console.log('Final URL:', `/sell-group/${id}`)
+        // console.log('Fetching order group for ID:', id)
+        // console.log('Final URL:', `/sell-group/${id}`)
 
         return {
           url: `/sell-group/get-order-group/${id}`,
