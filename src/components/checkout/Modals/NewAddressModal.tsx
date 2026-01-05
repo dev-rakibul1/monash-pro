@@ -30,20 +30,18 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
 }) => {
   const [form] = Form.useForm()
 
-
-
   const handleSave = () => {
     form
       .validateFields()
-      .then((values) => {
+      .then(values => {
         onSave(values)
-        form.resetFields()
+        // form.resetFields()
       })
-      .catch((info) => console.log('Validate Failed:', info))
+      .catch(info => console.log('Validate Failed:', info))
   }
 
   const handleClose = () => {
-    form.resetFields()
+    // form.resetFields()
     onClose()
   }
 
@@ -109,9 +107,9 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
   }
 
   const SleekModalTitle = () => (
-    <div className='flex items-center text-center justify-center py-3 border-b border-gray-100'>
-      <EnvironmentOutlined className='text-xl text-green-500 mr-2' />
-      <span className='text-lg font-semibold text-gray-800 tracking-wide'>
+    <div className="flex items-center text-center justify-center py-3 border-b border-gray-100">
+      <EnvironmentOutlined className="text-xl text-green-500 mr-2" />
+      <span className="text-lg font-semibold text-gray-800 tracking-wide">
         Add New Delivery Address
       </span>
     </div>
@@ -119,18 +117,18 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
 
   const ModernModalFooter = [
     <Button
-      key='back'
+      key="back"
       onClick={handleClose}
       icon={<CloseOutlined />}
-      className='border-gray-300 text-gray-500 hover:text-gray-700 transition-colors duration-200 rounded-sm'
+      className="border-gray-300 text-gray-500 hover:text-gray-700 transition-colors duration-200 rounded-sm"
       disabled={isLoading}
     >
       Cancel
     </Button>,
     <Button
-      key='submit'
-      type='primary'
-      className='bg-green-600 hover:!bg-green-700 active:!bg-green-800 transition-all duration-200 shadow-lg shadow-green-200/50 transform hover:scale-[1.02] rounded-sm'
+      key="submit"
+      type="primary"
+      className="bg-green-600 hover:!bg-green-700 active:!bg-green-800 transition-all duration-200 shadow-lg shadow-green-200/50 transform hover:scale-[1.02] rounded-sm"
       onClick={handleSave}
       icon={<SaveOutlined />}
       loading={isLoading}
@@ -151,29 +149,29 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
       centered
       width={'90%'}
       style={{ maxWidth: 600 }}
-      className='[&_.ant-modal-content]:!rounded-sm [&_.ant-modal-content]:!shadow-xl'
+      className="[&_.ant-modal-content]:!rounded-sm [&_.ant-modal-content]:!shadow-xl"
     >
-      <div className='p-0'>
+      <div className="p-0">
         <Form
           form={form}
-          layout='vertical'
-          name='new_address_form_compact'
-          className='space-y-3'
+          layout="vertical"
+          name="new_address_form_compact"
+          className="space-y-3"
           initialValues={{
             country: 'bd',
             isDefault: false,
           }}
         >
           {/* Section 1: Contact Information */}
-          <h4 className='text-base font-bold text-gray-700 pt-1 flex items-center'>
-            <UserOutlined className='mr-2 text-green-500' /> Contact Details
+          <h4 className="text-base font-bold text-gray-700 pt-1 flex items-center">
+            <UserOutlined className="mr-2 text-green-500" /> Contact Details
           </h4>
 
           <Form.Item
-            name='name'
-            className='mb-3'
+            name="name"
+            className="mb-3"
             label={
-              <span className='font-medium text-gray-600 text-sm'>
+              <span className="font-medium text-gray-600 text-sm">
                 Full Name (Recipient)
               </span>
             }
@@ -193,19 +191,19 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
             ]}
           >
             <Input
-              placeholder='John Doe'
+              placeholder="John Doe"
               prefix={
-                <UserOutlined className='site-form-item-icon text-gray-400' />
+                <UserOutlined className="site-form-item-icon text-gray-400" />
               }
-              className='hover:border-green-300 focus:border-green-500 rounded-sm'
+              className="hover:border-green-300 focus:border-green-500 rounded-sm"
             />
           </Form.Item>
 
           <Form.Item
-            name='phone'
-            className='mb-3'
+            name="phone"
+            className="mb-3"
             label={
-              <span className='font-medium text-gray-600 text-sm'>
+              <span className="font-medium text-gray-600 text-sm">
                 Phone Number
               </span>
             }
@@ -218,19 +216,19 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
             ]}
           >
             <Input
-              placeholder='+1 (555) 123-4567 or 01712345678'
+              placeholder="+1 (555) 123-4567 or 01712345678"
               prefix={
-                <PhoneOutlined className='site-form-item-icon text-gray-400' />
+                <PhoneOutlined className="site-form-item-icon text-gray-400" />
               }
-              className='hover:border-green-300 focus:border-green-500 rounded-sm'
+              className="hover:border-green-300 focus:border-green-500 rounded-sm"
             />
           </Form.Item>
 
           <Form.Item
-            name='email'
-            className='mb-3'
+            name="email"
+            className="mb-3"
             label={
-              <span className='font-medium text-gray-600 text-sm'>
+              <span className="font-medium text-gray-600 text-sm">
                 Email Address
               </span>
             }
@@ -242,26 +240,26 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
             ]}
           >
             <Input
-              placeholder='john.doe@example.com'
+              placeholder="john.doe@example.com"
               prefix={
-                <MailOutlined className='site-form-item-icon text-gray-400' />
+                <MailOutlined className="site-form-item-icon text-gray-400" />
               }
-              className='hover:border-green-300 focus:border-green-500 rounded-sm'
+              className="hover:border-green-300 focus:border-green-500 rounded-sm"
             />
           </Form.Item>
 
-          <div className='border-t border-gray-100 mt-4 pt-4'></div>
+          <div className="border-t border-gray-100 mt-4 pt-4"></div>
 
           {/* Section 2: Address Details */}
-          <h4 className='text-base font-bold text-gray-700 flex items-center'>
-            <HomeOutlined className='mr-2 text-green-500' /> Shipping Location
+          <h4 className="text-base font-bold text-gray-700 flex items-center">
+            <HomeOutlined className="mr-2 text-green-500" /> Shipping Location
           </h4>
 
           <Form.Item
-            name='street'
-            className='mb-3'
+            name="street"
+            className="mb-3"
             label={
-              <span className='font-medium text-gray-600 text-sm'>
+              <span className="font-medium text-gray-600 text-sm">
                 Street Address
               </span>
             }
@@ -281,39 +279,39 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
             ]}
           >
             <Input.TextArea
-              placeholder='House/Building number, Street name, Area'
+              placeholder="House/Building number, Street name, Area"
               rows={2}
-              className='hover:border-green-300 focus:border-green-500 rounded-sm'
+              className="hover:border-green-300 focus:border-green-500 rounded-sm"
               showCount
               maxLength={255}
             />
           </Form.Item>
 
           <Form.Item
-            name='company'
-            className='mb-3'
+            name="company"
+            className="mb-3"
             label={
-              <span className='font-medium text-gray-600 text-sm'>
+              <span className="font-medium text-gray-600 text-sm">
                 Company (Optional)
               </span>
             }
           >
             <Input
-              placeholder='Company name'
+              placeholder="Company name"
               prefix={
-                <BankOutlined className='site-form-item-icon text-gray-400' />
+                <BankOutlined className="site-form-item-icon text-gray-400" />
               }
-              className='hover:border-green-300 focus:border-green-500 rounded-sm'
+              className="hover:border-green-300 focus:border-green-500 rounded-sm"
             />
           </Form.Item>
 
           {/* Responsive Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Form.Item
-              name='city'
-              className='mb-3'
+              name="city"
+              className="mb-3"
               label={
-                <span className='font-medium text-gray-600 text-sm'>City</span>
+                <span className="font-medium text-gray-600 text-sm">City</span>
               }
               rules={[
                 { required: true, message: 'Please input your city!' },
@@ -324,16 +322,16 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
               ]}
             >
               <Input
-                placeholder='e.g., Dhaka'
-                className='hover:border-green-300 focus:border-green-500 rounded-sm'
+                placeholder="e.g., Dhaka"
+                className="hover:border-green-300 focus:border-green-500 rounded-sm"
               />
             </Form.Item>
 
             <Form.Item
-              name='zip'
-              className='mb-3'
+              name="zip"
+              className="mb-3"
               label={
-                <span className='font-medium text-gray-600 text-sm'>
+                <span className="font-medium text-gray-600 text-sm">
                   Zip / Postal Code
                 </span>
               }
@@ -346,28 +344,28 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
               ]}
             >
               <Input
-                placeholder='e.g., 1200'
-                className='hover:border-green-300 focus:border-green-500 rounded-sm'
+                placeholder="e.g., 1200"
+                className="hover:border-green-300 focus:border-green-500 rounded-sm"
               />
             </Form.Item>
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-3'>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Form.Item
-              name='country'
-              className='mb-3'
+              name="country"
+              className="mb-3"
               label={
-                <span className='font-medium text-gray-600 text-sm'>
+                <span className="font-medium text-gray-600 text-sm">
                   Country
                 </span>
               }
             >
               <Select
-                placeholder='Select country'
-                className='hover:border-green-300 focus:border-green-500 rounded-sm'
-                suffixIcon={<GlobalOutlined className='text-gray-400' />}
+                placeholder="Select country"
+                className="hover:border-green-300 focus:border-green-500 rounded-sm"
+                suffixIcon={<GlobalOutlined className="text-gray-400" />}
               >
-                {countries.map((country) => (
+                {countries.map(country => (
                   <Option key={country.code} value={country.code}>
                     {country.name}
                   </Option>
@@ -376,10 +374,10 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
             </Form.Item>
 
             <Form.Item
-              name='state'
-              className='mb-3'
+              name="state"
+              className="mb-3"
               label={
-                <span className='font-medium text-gray-600 text-sm'>
+                <span className="font-medium text-gray-600 text-sm">
                   State / Province
                 </span>
               }
@@ -391,14 +389,14 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
               ]}
             >
               <Select
-                placeholder='Select state'
-                className='hover:border-green-300 focus:border-green-500 rounded-sm'
+                placeholder="Select state"
+                className="hover:border-green-300 focus:border-green-500 rounded-sm"
               >
-                <Option value=''>Select state</Option>
+                <Option value="">Select state</Option>
                 {(() => {
                   const country = form.getFieldValue('country') || 'bd'
                   const states = statesByCountry[country] || []
-                  return states.map((state) => (
+                  return states.map(state => (
                     <Option key={state} value={state}>
                       {state}
                     </Option>
@@ -409,29 +407,29 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
           </div>
 
           {/* Section 3: Address Preferences */}
-          <div className='border-t border-gray-100 mt-4 pt-4'>
-            <h4 className='text-base font-bold text-gray-700 flex items-center mb-3'>
-              <SaveOutlined className='mr-2 text-green-500' /> Address
+          <div className="border-t border-gray-100 mt-4 pt-4">
+            <h4 className="text-base font-bold text-gray-700 flex items-center mb-3">
+              <SaveOutlined className="mr-2 text-green-500" /> Address
               Preferences
             </h4>
 
             <Form.Item
-              name='isDefault'
-              className='mb-0'
-              valuePropName='checked'
+              name="isDefault"
+              className="mb-0"
+              valuePropName="checked"
               label={
-                <span className='font-medium text-gray-600 text-sm'>
+                <span className="font-medium text-gray-600 text-sm">
                   Set as default shipping address
                 </span>
               }
             >
               <Switch
-                checkedChildren='Yes'
-                unCheckedChildren='No'
-                className='bg-gray-300 hover:bg-gray-400 [&.ant-switch-checked]:bg-green-500'
+                checkedChildren="Yes"
+                unCheckedChildren="No"
+                className="bg-gray-300 hover:bg-gray-400 [&.ant-switch-checked]:bg-green-500"
               />
             </Form.Item>
-            <p className='text-xs text-gray-500 mt-1'>
+            <p className="text-xs text-gray-500 mt-1">
               When enabled, this address will be used as your primary shipping
               address for all orders.
             </p>

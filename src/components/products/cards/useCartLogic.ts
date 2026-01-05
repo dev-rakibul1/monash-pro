@@ -26,7 +26,6 @@ export const useProductLogic = (product: IProduct) => {
             quantity: item.quantity || 1,
           })),
           status: type,
-          // অন্যান্য প্রয়োজনীয় ফিল্ড...
         }
         await setVisitorCart(payload).unwrap()
       } catch (err) {

@@ -196,6 +196,9 @@ const CheckoutCoordinator: React.FC = () => {
         customerId: payloadCustomerId,
         visitorId: payloadVisitorId,
       }
+
+      console.log(payload)
+
       const response = await createAddress(payload).unwrap()
 
       const newAddress: NewAddressFormValues = {
@@ -302,6 +305,10 @@ const CheckoutCoordinator: React.FC = () => {
       priceAtPurchase: product?.sellingPrice,
     }))
 
+    const expectedDeliveryDate: string = new Date(
+      Date.now() + 2 * 24 * 60 * 60 * 1000
+    ).toISOString()
+
     const orderPayload = {
       customerId: profile?.id ?? null,
       visitorId: !profile?.id ? currentAddressId : null,
@@ -331,10 +338,10 @@ const CheckoutCoordinator: React.FC = () => {
         : null,
       deliveryOption: 'standard',
       orderDate: new Date().toISOString(),
-      expectedDeliveryDate: new Date(
-        Date.now() + 2 * 24 * 60 * 60 * 1000
-      ).toISOString(),
+      expectedDeliveryDate: expectedDeliveryDate,
     }
+
+    console.log(orderPayload)
 
     try {
       const res = await PlaceOrder(orderPayload).unwrap()
@@ -454,54 +461,48 @@ const CheckoutCoordinator: React.FC = () => {
           Secure Checkout
         </h1>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-3 order-1 lg:order-2">
+        {/* Order checkout page */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+          {/* Left Side: Product List & Forms (Occupies 2/3 on large screens) */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Header Section */}
             <div
-              className=" border-b"
-              style={{ borderColor: 'rgba(0,0,0,0.04)' }}
+              className="border-b pb-4"
+              style={{ borderColor: 'rgba(0,0,0,0.08)' }}
             >
-              <h2 className="text-base font-semibold text-gray-900">
+              <h2 className="text-xl font-bold text-gray-900 tracking-tight">
                 Order summary
               </h2>
-              <p className="text-xs text-gray-500 mt-1">
-                {productCount} items in Cart
+              <p className="text-sm text-gray-500 mt-1">
+                You have{' '}
+                <span className="font-medium text-gray-800">
+                  {productCount} items
+                </span>{' '}
+                in your cart
               </p>
             </div>
 
-            <div className="max-h-56 overflow-y-auto pr-1">
+            {/* Scrollable Cart Items */}
+            <div className="max-h-64 overflow-y-auto pr-2 custom-scrollbar">
               <CartItems products={productsInfo} />
             </div>
 
-            {/* <div className='md:hidden'>
-              <Steps
-                current={currentStep}
-                direction='horizontal'
-                size='small'
-                items={[
-                  {
-                    title: 'Shipping',
-                    status: currentStep === 0 ? 'process' : 'finish',
-                  },
-                  {
-                    title: 'Payment',
-                    status: currentStep === 1 ? 'process' : 'wait',
-                  },
-                ]}
-                className='mb-6'
-              />
-            </div> */}
-
-            <div className="shadow-sm rounded-sm p-4 sm:p-6 bg-white">
+            {/* Checkout Stepper Content (Shipping/Payment) */}
+            <div className="bg-white rounded-sm  border border-gray-100 p-6 sm:p-8">
               {renderContent()}
+
+              {/* Loading Overlay or Message */}
               {clearServerCartInProgress && (
-                <div className="mt-4 text-sm text-gray-600">
+                <div className="mt-6 flex items-center gap-2 text-sm text-blue-600 animate-pulse">
+                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
                   Clearing server cart...
                 </div>
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-1 order-2 lg:order-1">
+          {/* Right Side: Totals & Summary (Sticky Sidebar) */}
+          <div className="lg:sticky lg:top-8">
             <OrderSummary
               totals={totals}
               promoCode={promoCode}
@@ -509,14 +510,12 @@ const CheckoutCoordinator: React.FC = () => {
               currentStep={currentStep}
               nextStep={nextStep}
               prevStep={prevStep}
-              // isTermsAccepted={isTermsAccepted}
-              // setIsTermsAccepted={setIsTermsAccepted}
               handlePlaceOrder={handlePlaceOrder}
             />
           </div>
         </div>
 
-        <div className="text-center text-sm text-gray-500 space-y-2 mt-4">
+        <div className="text-center text-sm text-gray-500 space-y-2 mt-4 w-full">
           <p className="flex justify-center items-center font-bold">
             <SafetyOutlined className="text-green-500 mr-2 text-lg" />
             100% Secure Transaction Guaranteed
