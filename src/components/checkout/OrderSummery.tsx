@@ -1,226 +1,146 @@
-import { useAppSelector } from '@/redux/hooks'
-import { Button, Divider, message } from 'antd'
-import React from 'react'
+import { Button, Divider } from 'antd'
 import CouponInput from './CuponInput'
-
-type TotalsShape = {
-  subtotal?: number
-  sale?: number
-  shipping?: number
-  total?: number
-  totalNet?: number
-  itemDiscounts?: number
-  orderDiscount?: number
-  totalDiscount?: number
-  paid?: number
-  due?: number
-}
+import { useCartTotals } from './summeryCalculation/useCartTotals'
 
 interface OrderSummaryProps {
-  totals?: TotalsShape
-  promoCode?: string
-  setPromoCode?: (code: string) => void
   currentStep: number
   nextStep: () => void
   prevStep: () => void
-  disableNext?: boolean
-  // isTermsAccepted: boolean
-  // setIsTermsAccepted: (v: boolean) => void
-  handlePlaceOrder: () => Promise<void> | void
+  handlePlaceOrder: () => void
 }
 
-const fmt = (value?: number, label = 'TK') =>
-  (Number.isFinite(Number(value)) ? Number(value) : 0).toLocaleString(
-    undefined,
-    {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }
-  ) + ` ${label}`
+const formatCurrency = (v: number) =>
+  new Intl.NumberFormat('en-BD', {
+    style: 'currency',
+    currency: 'BDT',
+    minimumFractionDigits: 0,
+  })
+    .format(v)
+    .replace('BDT', 'TK')
 
 const OrderSummary: React.FC<OrderSummaryProps> = ({
-  totals: totalsProp,
-  // promoCode,
-  setPromoCode,
   currentStep,
   nextStep,
   prevStep,
-  disableNext = false,
-  // isTermsAccepted,
-  // setIsTermsAccepted,
   handlePlaceOrder,
 }) => {
-  const totalAmount = useAppSelector((s) => s?.cart?.totalAmount ?? 0)
-  // @ts-ignore
-  const totalsFromState = useAppSelector((s) => s?.cart?.totals)
+  const {
+    totalSelling,
+    totalSaved,
+    shipping,
+    couponDiscount,
+    netPayable,
+    subtotal,
+  } = useCartTotals()
 
-  const totals = {
-    subtotal:
-      totalsProp?.subtotal ?? totalsFromState?.subtotal ?? totalAmount ?? 0,
-    sale: totalsProp?.sale ?? totalsFromState?.sale ?? 0,
-    shipping: totalsProp?.shipping ?? totalsFromState?.shipping ?? 0,
-    total: totalsProp?.total ?? totalsFromState?.total ?? totalAmount ?? 0,
-    totalNet:
-      totalsProp?.totalNet ??
-      totalsFromState?.totalNet ??
-      totalsFromState?.subtotal ??
-      totalAmount ??
-      0,
-    itemDiscounts:
-      totalsProp?.itemDiscounts ?? totalsFromState?.itemDiscounts ?? 0,
-    orderDiscount:
-      totalsProp?.orderDiscount ?? totalsFromState?.orderDiscount ?? 0,
-    totalDiscount:
-      totalsProp?.totalDiscount ?? totalsFromState?.totalDiscount ?? 0,
-    paid: totalsProp?.paid ?? totalsFromState?.paid ?? 0,
-    due: totalsProp?.due ?? totalsFromState?.due ?? 0,
-  }
-
-  const isFirstStep = currentStep === 0
-  const isLastStep = currentStep === 1
-
-  const onPrimaryClick = async () => {
-    if (!isLastStep) {
-      nextStep()
-      return
-    }
-    // if (!isTermsAccepted) {
-    //   message.warning(
-    //     'Please accept the Terms & Conditions before placing the order.'
-    //   )
-    //   return
-    // }
-    try {
-      await Promise.resolve(handlePlaceOrder())
-    } catch (err) {
-      console.error('handlePlaceOrder failed:', err)
-      message.error('Failed to place order. Please try again.')
-    }
-  }
+  const isPaymentStep = currentStep === 1
 
   return (
-    <aside className='sticky top-4 space-y-4'>
-      <div className='shadow-sm rounded-sm bg-white border border-gray-100'>
-        <div className='p-4'>
-          <CouponInput
-            onApply={(code) => {
-              setPromoCode?.(code)
-            }}
-          />
+    <aside className="lg:sticky lg:top-8">
+      <div className="bg-white border border-gray-200 rounded-sm p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-sm font-medium text-gray-800 uppercase tracking-tight">
+            Checkout Summary
+          </h2>
+          <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-1 rounded font-bold">
+            {isPaymentStep ? 'STEP 2/2' : 'STEP 1/2'}
+          </span>
+        </div>
 
-          <Divider className='my-2' />
-
-          <div className='space-y-2 text-gray-700 text-sm'>
-            <div className='flex justify-between'>
-              <span>Total Net:</span>
-              <span>{fmt(totals.totalNet)}</span>
-            </div>
-
-            <div className='flex justify-between'>
-              <span>Item Discounts:</span>
-              <span className='text-red-600'>
-                - {fmt(totals.itemDiscounts)}
-              </span>
-            </div>
-
-            <div className='flex justify-between'>
-              <span>Order Discount:</span>
-              <span className='text-red-600'>
-                - {fmt(totals.orderDiscount)}
-              </span>
-            </div>
-
-            <div className='flex justify-between'>
-              <span>Total Discount:</span>
-              <span className='text-red-600'>
-                - {fmt(totals.totalDiscount)}
-              </span>
-            </div>
-
-            <div className='flex justify-between'>
-              <span>Shipping:</span>
-              <span className='text-gray-600'>
-                {totals.shipping && totals.shipping > 0
-                  ? fmt(totals.shipping)
-                  : '0.00 TK'}
-              </span>
-            </div>
+        <div className="space-y-4">
+          {/* Selling Amount */}
+          <div className="flex justify-between">
+            <span className="text-sm text-gray-500 font-medium">
+              Total Amount
+            </span>
+            <span className="text-sm font-semibold">
+              {formatCurrency(totalSelling)}
+            </span>
           </div>
 
-          <Divider className='my-2' />
+          {/* You Saved */}
+          {totalSaved > 0 && (
+            <div className="flex justify-between">
+              <span className="text-sm text-gray-500 font-medium">
+                You Saved
+              </span>
+              <span className="text-sm text-emerald-600 font-bold">
+                -{formatCurrency(totalSaved)}
+              </span>
+            </div>
+          )}
 
-          <div className='flex justify-between items-center pt-2 pb-2 font-extrabold text-lg text-gray-900'>
-            <span>Grand Total:</span>
-            <span className='text-blue-600'>{fmt(totals.total)}</span>
+          <Divider className="my-2 border-gray-50" />
+
+          {/* Total After Save */}
+          <div className="flex justify-between">
+            <span className="text-sm text-gray-500 font-medium">Total</span>
+            <span className="text-sm font-semibold">
+              {formatCurrency(subtotal)}
+            </span>
           </div>
 
-          <div className='mt-2 text-sm text-gray-600'>
-            <div className='flex justify-between'>
-              <span>Paid:</span>
-              <span>{fmt(totals.paid)}</span>
-            </div>
-            <div className='flex justify-between'>
-              <span>Due:</span>
-              <span>{fmt(totals.totalNet)}</span>
-            </div>
-          </div>
-
-          {/* <div className='mt-4'>
-            <Checkbox
-              checked={isTermsAccepted}
-              onChange={(e) => setIsTermsAccepted(e.target.checked)}
-            >
-              I accept the{' '}
-              <a href='/terms' target='_blank' rel='noreferrer'>
-                Terms & Conditions
-              </a>
-            </Checkbox>
-          </div> */}
-
-          <div className='mt-4 flex gap-3'>
-            <div className='flex-1'>
-              {!isFirstStep ? (
-                <Button
-                  block
-                  onClick={prevStep}
-                  className='!rounded!'
-                  type='default'
-                >
-                  ← Back
-                </Button>
+          {/* Shipping */}
+          <div className="flex justify-between">
+            <span className="text-sm text-gray-500 font-medium">Shipping</span>
+            <span className="text-sm font-semibold">
+              {shipping > 0 ? (
+                formatCurrency(shipping)
               ) : (
-                <div />
+                <span className="text-green-600">Free</span>
               )}
-            </div>
-
-            <div className='flex-1'>
-              <Button
-                block
-                type='primary'
-                onClick={onPrimaryClick}
-                disabled={disableNext}
-                className='!rounded!'
-              >
-                {isFirstStep
-                  ? 'Continue to Payment →'
-                  : isLastStep
-                  ? 'Place order'
-                  : 'Continue'}
-              </Button>
-            </div>
+            </span>
           </div>
 
+          {/* Coupon Discount (Now Above Net Payable) */}
+          {couponDiscount > 0 && (
+            <div className="flex justify-between">
+              <span className="text-sm text-gray-500 font-medium">
+                Coupon Discount
+              </span>
+              <span className="text-sm text-rose-600 font-bold">
+                -{formatCurrency(couponDiscount)}
+              </span>
+            </div>
+          )}
+
+          {/* Coupon Input field (just below shipping) */}
+          <div className="pt-2">
+            <CouponInput onApply={code => console.log(code)} />
+          </div>
+
+          <Divider className="my-4 border-gray-100" />
+
+          {/* Final Payable */}
+          <div className="flex justify-between py-2">
+            <span className="text-sm font-bold text-gray-900 uppercase">
+              Net Payable
+            </span>
+            <span className="text-xl font-bold text-gray-900">
+              {formatCurrency(netPayable)}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-8 space-y-4">
           <Button
-            type='link'
-            className='mt-3 p-0 text-gray-500 text-sm hover:!text-gray-700! w-full text-center'
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                // optionally navigate to cart
-              }
-            }}
+            type="primary"
+            block
+            size="large"
+            onClick={isPaymentStep ? handlePlaceOrder : nextStep}
+            className="h-12 font-bold"
           >
-            View / Edit Shopping Cart
+            {isPaymentStep ? 'Confirm & Place Order' : 'Continue to Payment'}
           </Button>
+
+          {currentStep > 0 && (
+            <button
+              onClick={prevStep}
+              className="w-full text-xs text-gray-400 hover:text-gray-600 font-semibold uppercase tracking-widest"
+            >
+              ← Back to Details
+            </button>
+          )}
         </div>
       </div>
     </aside>

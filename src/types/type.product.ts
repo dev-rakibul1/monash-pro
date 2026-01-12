@@ -38,8 +38,8 @@ export interface IProduct {
   hasFaqs?: boolean
 
   sellingPrice: number
-  basePrice?: number
-  purchasePrice?: number
+  basePrice: number
+  purchasePrice: number
 
   discount?: number
   vats?: number
@@ -73,7 +73,7 @@ export interface IProduct {
   logisticsType: LogisticsType
   shippingCharge: number
 
-  quantity?: number
+  quantity: number
   productId: string
 
   message?: string
