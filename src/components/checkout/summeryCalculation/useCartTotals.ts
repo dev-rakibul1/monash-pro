@@ -40,7 +40,8 @@ export const useCartTotals = () => {
 
     const totalSelling = items.reduce((sum, i) => sum + i.lineTotal, 0)
     const totalSaved = items.reduce((sum, i) => sum + i.saved, 0)
-    const couponDiscount = products.reduce((sum, p) => sum + (p.cupon ?? 0), 0)
+    // @ts-ignore
+    const couponDiscount = products.reduce((sum, p) => sum + (p?.cupon ?? 0), 0)
 
     const subtotal = totalSelling - totalSaved - couponDiscount
     const shipping = subtotal > 0 ? 120 : 0
