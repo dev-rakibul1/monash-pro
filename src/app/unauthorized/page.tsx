@@ -16,8 +16,8 @@ const UnauthorizedPage = () => {
     <div className="flex justify-center items-center min-h-screen bg-[#fcfcfc] px-6 selection:bg-blue-100">
       {/* Soft Ambient Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-50 rounded-full blur-[120px] opacity-60" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-slate-100 rounded-full blur-[120px] opacity-60" />
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-50 rounded-sm blur-[120px] opacity-60" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-slate-100 rounded-sm blur-[120px] opacity-60" />
       </div>
 
       <motion.div

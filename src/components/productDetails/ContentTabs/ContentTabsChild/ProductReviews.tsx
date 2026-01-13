@@ -140,7 +140,7 @@ export default function ProductReviewsFull() {
               {[5, 4, 3, 2, 1].map(star => (
                 <div key={star} className="flex items-center gap-3 text-[11px]">
                   <span className="w-2 font-bold text-gray-600">{star}</span>
-                  <div className="flex-1 h-1.5 bg-gray-50 rounded-full overflow-hidden">
+                  <div className="flex-1 h-1.5 bg-gray-50 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-yellow-500"
                       style={{ width: star === 5 ? '70%' : '15%' }}
@@ -174,7 +174,7 @@ export default function ProductReviewsFull() {
             {reviews.map(review => (
               <div key={review.id} className="py-6 first:pt-0">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold border border-gray-200">
+                  <div className="w-6 h-6 rounded-sm bg-gray-100 flex items-center justify-center text-[10px] font-bold border border-gray-200">
                     {review.name[0]}
                   </div>
                   <span className="text-xs font-bold">{review.name}</span>

@@ -77,9 +77,9 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
                 <p className="text-sm text-gray-500">Visa, MasterCard, AMEX</p>
               </div>
             </div>
-            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+            <div className="w-5 h-5 rounded-sm border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'card' && (
-                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
+                <div className="w-3 h-3 rounded-sm bg-blue-600"></div>
               )}
             </div>
           </div>
@@ -115,9 +115,9 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
                 </p>
               </div>
             </div>
-            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+            <div className="w-5 h-5 rounded-sm border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'paypal' && (
-                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
+                <div className="w-3 h-3 rounded-sm bg-blue-600"></div>
               )}
             </div>
           </div>
@@ -150,9 +150,9 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
                 <p className="text-sm text-gray-500">Pay when you receive</p>
               </div>
             </div>
-            <div className="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+            <div className="w-5 h-5 rounded-sm border-2 border-gray-300 flex items-center justify-center">
               {selectedPaymentMethod === 'cod' && (
-                <div className="w-3 h-3 rounded-full bg-blue-600"></div>
+                <div className="w-3 h-3 rounded-sm bg-blue-600"></div>
               )}
             </div>
           </div>

@@ -178,7 +178,7 @@ export default function MainPathClient({ categorySlug }: Props) {
               selectedFilters.map(filter => (
                 <span
                   key={filter}
-                  className=" flex-wrap items-center bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium"
+                  className=" flex-wrap items-center bg-blue-100 text-blue-800 px-2 py-1 rounded-sm text-xs font-medium"
                 >
                   {filter}
                   <button

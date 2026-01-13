@@ -494,7 +494,7 @@ const CheckoutCoordinator: React.FC = () => {
               {/* Loading Overlay or Message */}
               {clearServerCartInProgress && (
                 <div className="mt-6 flex items-center gap-2 text-sm text-blue-600 animate-pulse">
-                  <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                  <div className="w-2 h-2 bg-blue-600 rounded-sm"></div>
                   Clearing server cart...
                 </div>
               )}

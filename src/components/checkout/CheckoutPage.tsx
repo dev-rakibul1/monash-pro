@@ -12,7 +12,7 @@
 //     </div>
 
 //     <div className="lg:col-span-2 order-2">
-//       <div className="bg-white rounded-2xl border border-gray-100 p-8 min-h-[500px]">
+//       <div className="bg-white rounded-sm border border-gray-100 p-8 min-h-[500px]">
 //         {renderStepContent()}
 //       </div>
 //     </div>

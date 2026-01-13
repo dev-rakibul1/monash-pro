@@ -105,7 +105,7 @@ const ProductDetails = ({ id }: { id: string }) => {
                   <div className="lg:sticky lg:top-24 space-y-6">
                     {/* Sidebar Header */}
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="h-6 w-1 bg-blue-600 rounded-full"></div>
+                      <div className="h-6 w-1 bg-blue-600 rounded-sm"></div>
                       <h3 className="text-lg font-bold text-gray-800 tracking-tight">
                         Recently Viewed
                       </h3>
@@ -114,7 +114,7 @@ const ProductDetails = ({ id }: { id: string }) => {
                     {/* Sidebar Content Card */}
                     <div className="bg-gray-50 rounded-sm border border-gray-100 p-6 relative overflow-hidden group">
                       {/* Subtle Background Decoration */}
-                      <div className="absolute -right-4 -top-4 w-24 h-24 bg-blue-50 rounded-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+                      <div className="absolute -right-4 -top-4 w-24 h-24 bg-blue-50 rounded-sm opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
 
                       <div className="relative z-10">
                         <p className="text-sm leading-relaxed text-gray-600 font-medium italic">

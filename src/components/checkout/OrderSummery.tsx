@@ -39,7 +39,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
     <aside className="lg:sticky lg:top-8">
       <div className="bg-white border border-gray-200 rounded-sm p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-sm font-medium text-gray-800 uppercase tracking-tight">
+          <h2 className="text-sm font-medium text-gray-800 tracking-tight">
             Checkout Summary
           </h2>
           <span className="text-[10px] bg-gray-100 text-gray-500 px-2 py-1 rounded font-bold">
@@ -112,11 +112,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           <Divider className="my-4 border-gray-100" />
 
           {/* Final Payable */}
-          <div className="flex justify-between py-2">
-            <span className="text-sm font-bold text-gray-900 uppercase">
+          <div className="flex justify-between items-center py-2">
+            <span className="text-sm font-semibold text-gray-900">
               Net Payable
             </span>
-            <span className="text-xl font-bold text-gray-900">
+            <span className="text-sm font-semibold text-gray-900">
               {formatCurrency(netPayable)}
             </span>
           </div>

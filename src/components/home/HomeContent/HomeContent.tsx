@@ -69,8 +69,8 @@ const HomeContent = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"></div>
           </div>
           <div className="space-y-3">
-            <div className="h-3 w-2/3 bg-gray-100 rounded-full animate-pulse"></div>
-            <div className="h-3 w-full bg-gray-100 rounded-full animate-pulse"></div>
+            <div className="h-3 w-2/3 bg-gray-100 rounded-sm animate-pulse"></div>
+            <div className="h-3 w-full bg-gray-100 rounded-sm animate-pulse"></div>
           </div>
         </div>
       ))}
@@ -139,10 +139,10 @@ const HomeContent = () => {
               <span className="text-[9px] font-bold text-gray-300 uppercase tracking-[0.2em]">
                 Live Feed
               </span>
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-100 rounded-full shadow-sm">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-100 rounded-sm shadow-sm">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  <span className="animate-ping absolute h-full w-full rounded-sm bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-sm h-2 w-2 bg-green-500"></span>
                 </span>
                 <span className="text-[10px] font-black text-gray-800 uppercase tracking-widest">
                   Active Store
@@ -177,7 +177,7 @@ const HomeContent = () => {
         >
           {hasNextPage ? (
             <div className="flex flex-col items-center gap-8">
-              <div className="relative h-20 w-[2.5px] bg-gray-100 overflow-hidden rounded-full">
+              <div className="relative h-20 w-[2.5px] bg-gray-100 overflow-hidden rounded-sm">
                 <div
                   className="absolute inset-0 bg-gradient-to-b from-blue-600 to-blue-300"
                   style={{ animation: 'liquid 2s infinite ease-in-out' }}
@@ -196,7 +196,7 @@ const HomeContent = () => {
             <div className="flex flex-col items-center gap-6">
               <div className="flex items-center gap-4">
                 <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-gray-200"></div>
-                <div className="w-1.5 h-1.5 rounded-full border border-gray-300"></div>
+                <div className="w-1.5 h-1.5 rounded-sm border border-gray-300"></div>
                 <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-gray-200"></div>
               </div>
               <div className="text-center">
@@ -207,7 +207,7 @@ const HomeContent = () => {
                   onClick={() =>
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }
-                  className="group relative px-8 py-3 overflow-hidden rounded-full border border-gray-200 bg-white transition-all hover:border-blue-600"
+                  className="group relative px-8 py-3 overflow-hidden rounded-sm border border-gray-200 bg-white transition-all hover:border-blue-600"
                 >
                   <div className="absolute inset-0 w-0 bg-blue-600 transition-all duration-300 ease-out group-hover:w-full"></div>
                   <span className="relative z-10 text-[9px] font-black uppercase tracking-widest text-gray-600 transition-colors duration-300 group-hover:text-white flex items-center gap-2">

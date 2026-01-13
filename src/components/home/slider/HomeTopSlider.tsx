@@ -168,7 +168,7 @@ const HomeTopSlider = () => {
             className="relative h-10 w-1 group/dot"
           >
             <div
-              className={`absolute bottom-0 w-full transition-all duration-500 rounded-full ${
+              className={`absolute bottom-0 w-full transition-all duration-500 rounded-sm ${
                 currentIndex === index
                   ? 'h-full bg-blue-600'
                   : 'h-2 bg-white/20'

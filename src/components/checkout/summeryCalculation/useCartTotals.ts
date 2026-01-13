@@ -6,6 +6,20 @@ import { useMemo } from 'react'
 export const useCartTotals = () => {
   const { products } = useAppSelector(state => state.cart)
 
+  const logistricPrice = 80
+  let getShipping = 0
+
+  if (products.length > 1) {
+    const productShippingValues = products.map(p => p.shippingCharge ?? 0)
+
+    const maxProductShipping = Math.max(...productShippingValues)
+
+    getShipping = Math.max(maxProductShipping, logistricPrice)
+  } else if (products.length === 1) {
+    const singleShipping = products[0]?.shippingCharge
+    getShipping = singleShipping ? singleShipping : logistricPrice
+  }
+
   return useMemo(() => {
     if (!products?.length) {
       return {
@@ -44,7 +58,7 @@ export const useCartTotals = () => {
     const couponDiscount = products.reduce((sum, p) => sum + (p?.cupon ?? 0), 0)
 
     const subtotal = totalSelling - totalSaved - couponDiscount
-    const shipping = subtotal > 0 ? 120 : 0
+    const shipping = subtotal > 0 ? getShipping : 0
     const netPayable = subtotal + shipping
 
     return {

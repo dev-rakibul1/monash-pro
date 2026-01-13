@@ -37,11 +37,11 @@ const CartItems = ({ products }: { products: any[] }) => {
         return (
           <div
             key={i.id}
-            className="w-full p-3 mt-3 border border-gray-200 rounded-md bg-white"
+            className="w-full p-3 mt-3 border border-gray-200 rounded-sm bg-white"
           >
             <div className="flex gap-4 items-start">
               {/* IMAGE */}
-              <div className="w-20 h-20 flex-shrink-0 rounded-md overflow-hidden border bg-gray-50">
+              <div className="w-20 h-20 flex-shrink-0 rounded-sm overflow-hidden border bg-gray-50">
                 <Image
                   src={p.images?.[0] || DEFAULT_IMG}
                   width={300}
@@ -78,12 +78,12 @@ const CartItems = ({ products }: { products: any[] }) => {
 
                 {/* QTY */}
                 <div className="flex items-center justify-between mt-3">
-                  <div className="flex items-center gap-2 bg-gray-100 rounded-full px-2 py-1">
+                  <div className="flex items-center gap-2 bg-gray-100 rounded-sm px-2 py-1">
                     <Button
                       size="small"
                       type="text"
                       onClick={() => dispatch(removeOneFromCart(p))}
-                      className="w-6 h-6 rounded-full"
+                      className="w-6 h-6 rounded-sm"
                     >
                       <MinusOutlined className="text-xs" />
                     </Button>
@@ -96,7 +96,7 @@ const CartItems = ({ products }: { products: any[] }) => {
                       size="small"
                       type="text"
                       onClick={() => dispatch(addToCart(p))}
-                      className="w-6 h-6 rounded-full"
+                      className="w-6 h-6 rounded-sm"
                     >
                       <PlusOutlined className="text-xs" />
                     </Button>
@@ -113,7 +113,7 @@ const CartItems = ({ products }: { products: any[] }) => {
                 danger
                 size="small"
                 onClick={() => dispatch(deleteFromCart(p))}
-                className="w-8 h-8 rounded-full hover:bg-red-50"
+                className="w-8 h-8 rounded-sm hover:bg-red-50"
               >
                 <DeleteOutlined />
               </Button>

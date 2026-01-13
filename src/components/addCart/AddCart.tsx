@@ -54,6 +54,8 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
     }, 2000)
   }
 
+  console.log(products)
+
   const features = [
     { icon: <RocketOutlined />, text: 'Free shipping over $50' },
     { icon: <SafetyCertificateOutlined />, text: 'Secure checkout' },
@@ -141,7 +143,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                       {product.quantity! > 1 && (
                         <Tag
                           color="blue"
-                          className="absolute -top-2 -right-2 m-0 rounded-full font-bold"
+                          className="absolute -top-2 -right-2 m-0 rounded-sm font-bold"
                         >
                           ×{product.quantity}
                         </Tag>
@@ -160,7 +162,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                             danger
                             icon={<DeleteOutlined />}
                             size="small"
-                            className="ml-2 rounded-full hover:bg-red-50"
+                            className="ml-2 rounded-sm hover:bg-red-50"
                             onClick={() => dispatch(deleteFromCart(product))}
                           />
                         </div>
@@ -179,12 +181,12 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
 
                       <div className="flex items-center justify-between mt-2">
                         {/* Quantity Controls */}
-                        <div className="flex items-center gap-3 bg-gray-100 rounded-full px-2 py-1">
+                        <div className="flex items-center gap-3 bg-gray-100 rounded-sm px-2 py-1">
                           <Button
                             size="small"
                             type="text"
                             icon={<MinusOutlined className="text-[10px]" />}
-                            className="flex items-center justify-center w-6 h-6 rounded-full bg-white shadow-sm"
+                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white shadow-sm"
                             onClick={() => dispatch(removeOneFromCart(product))}
                           />
                           <span className="text-xs font-bold text-gray-700">
@@ -194,13 +196,13 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                             size="small"
                             type="text"
                             icon={<PlusOutlined className="text-[10px]" />}
-                            className="flex items-center justify-center w-6 h-6 rounded-full bg-white shadow-sm"
+                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white shadow-sm"
                             onClick={() => dispatch(addToCart(product))}
                           />
                         </div>
 
                         {cartItem?.saved && cartItem.saved > 0 && (
-                          <span className="text-[11px] font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+                          <span className="text-[11px] font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-sm">
                             Saved TK {cartItem.saved.toFixed(2)}
                           </span>
                         )}
