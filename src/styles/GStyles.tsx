@@ -70,7 +70,7 @@ export const TriggerMenuSignShape: CSSProperties = {
 // -----------------TRIGGER MENU ITEMS STYLE---------------
 export const TriggerSiderStyle: CSSProperties = {
   backgroundColor: ThemeColors.primaryLight,
-  color: ThemeColors.colorTextPrimary,
+  color: ThemeColors.textPrimary,
   overflow: 'auto',
   // height: "100%",
   position: 'fixed',
@@ -79,7 +79,7 @@ export const TriggerSiderStyle: CSSProperties = {
   zIndex: 1001,
   transition: '1s',
   opacity: '1',
-  borderRight: `1px solid ${ThemeColors.colorBorder}`,
+  borderRight: `1px solid ${ThemeColors.borderColor}`,
   height: '150vh',
 }
 
@@ -89,7 +89,7 @@ export const TriggerMenuCloseIcon: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  border: `1px solid ${ThemeColors?.colorBorder}`,
+  border: `1px solid ${ThemeColors?.borderColor}`,
   cursor: 'pointer',
 }
 export const TriggerMenuLogoParent: CSSProperties = {
@@ -108,18 +108,18 @@ export const TriggerMenuCloseIconParent: CSSProperties = {
 
 export const MainMenu: CSSProperties = {
   backgroundColor: ThemeColors.primaryLight,
-  color: ThemeColors.colorTextPrimary,
+  color: ThemeColors.textPrimary,
   // flex: 1,
   minWidth: 0,
   justifyContent: 'end',
   alignItems: 'center',
   // display: "flex",
-  borderBottom: `1px solid ${ThemeColors?.colorBorder}`,
+  borderBottom: `1px solid ${ThemeColors?.borderColor}`,
 }
 
 export const MainMenuTriggerIcon: CSSProperties = {
   cursor: 'pointer',
   marginLeft: 'auto',
   backgroundColor: ThemeColors.primaryLight,
-  color: ThemeColors.colorTextPrimary,
+  color: ThemeColors.textPrimary,
 }

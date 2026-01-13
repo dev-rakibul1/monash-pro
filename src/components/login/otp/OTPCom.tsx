@@ -61,7 +61,7 @@ const OtpVerificationCom = () => {
     setResendLoading(true)
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+      await new Promise(resolve => setTimeout(resolve, 1000))
 
       // In real app: await fetch('/api/auth/resend-otp', { method: 'POST', body: JSON.stringify({ email }) })
 
@@ -84,7 +84,7 @@ const OtpVerificationCom = () => {
     setLoading(true)
     try {
       // Simulate API verification
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      await new Promise(resolve => setTimeout(resolve, 1500))
 
       // In real app:
       // const res = await fetch('/api/auth/verify-otp', {
@@ -288,7 +288,7 @@ const OtpVerificationCom = () => {
           {/* Back Button */}
           <Button
             icon={<ArrowLeftOutlined />}
-            type='text'
+            type="text"
             onClick={() => router.back()}
             style={{
               color: '#1a2a6c',
@@ -326,11 +326,11 @@ const OtpVerificationCom = () => {
                     Code sent to: <strong>{email}</strong>
                   </span>
                 }
-                type='info'
+                type="info"
                 showIcon={false}
                 style={{
                   marginTop: 16,
-                   ,
+
                   background: '#f0f8ff',
                   border: '1px solid #91d5ff',
                 }}
@@ -339,18 +339,18 @@ const OtpVerificationCom = () => {
           </div>
 
           {/* OTP Form */}
-          <Form layout='vertical' onFinish={() => onSubmit()}>
-            <Form.Item label='Verification Code' style={{ marginBottom: 24 }}>
+          <Form layout="vertical" onFinish={() => onSubmit()}>
+            <Form.Item label="Verification Code" style={{ marginBottom: 24 }}>
               <Input.OTP
                 length={6}
                 value={otp}
                 onChange={handleOtpChange}
-                size='large'
+                size="large"
                 style={{
                   gap: 8,
                   justifyContent: 'center',
                 }}
-                className='w-[50px] h-[50px] text-lg font-bold rounded-sm border-gray-200'
+                className="w-[50px] h-[50px] text-lg font-bold rounded-sm border-gray-200"
                 // inputStyle={{
                 //   width: 50,
                 //   height: 50,
@@ -361,7 +361,7 @@ const OtpVerificationCom = () => {
                 // }}
               />
               <Text
-                type='secondary'
+                type="secondary"
                 style={{
                   display: 'block',
                   marginTop: 8,
@@ -375,10 +375,10 @@ const OtpVerificationCom = () => {
 
             <Form.Item style={{ marginBottom: 16 }}>
               <Button
-                type='primary'
-                htmlType='submit'
+                type="primary"
+                htmlType="submit"
                 loading={loading}
-                size='large'
+                size="large"
                 block
                 disabled={otp.length !== 6}
                 style={{
@@ -403,12 +403,12 @@ const OtpVerificationCom = () => {
           >
             {timeLeft > 0 ? (
               <div>
-                <Text type='secondary' style={{ marginRight: 8 }}>
+                <Text type="secondary" style={{ marginRight: 8 }}>
                   Resend code in
                 </Text>
                 <Statistic.Countdown
                   value={Date.now() + timeLeft * 1000}
-                  format='mm:ss'
+                  format="mm:ss"
                   valueStyle={{
                     fontSize: 14,
                     fontWeight: 600,
@@ -418,7 +418,7 @@ const OtpVerificationCom = () => {
               </div>
             ) : (
               <Button
-                type='link'
+                type="link"
                 icon={<ReloadOutlined />}
                 loading={resendLoading}
                 onClick={handleResendOtp}
@@ -436,9 +436,9 @@ const OtpVerificationCom = () => {
 
           {/* Support Link */}
           <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Text type='secondary' style={{ fontSize: 12 }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>
               Having trouble?{' '}
-              <Link href='/support' style={{ color: '#1a2a6c' }}>
+              <Link href="/support" style={{ color: '#1a2a6c' }}>
                 Contact Support
               </Link>
             </Text>

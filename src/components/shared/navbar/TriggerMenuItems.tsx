@@ -104,7 +104,7 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
           mode="inline"
           style={{
             background: ThemeColors.primaryLight,
-            color: ThemeColors.colorTextSecondary,
+            color: ThemeColors.textSecondary,
             height: '100%',
             borderRight: 0,
           }}

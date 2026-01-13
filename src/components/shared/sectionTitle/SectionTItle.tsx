@@ -21,7 +21,7 @@ const SectionTItle = ({ title, btn, titleColor }: Props) => {
           alignItems: 'center',
           justifyContent: 'space-between',
           marginBottom: '30px',
-          borderBottom: `1px solid ${ThemeColors.colorBorder}`,
+          borderBottom: `1px solid ${ThemeColors.borderColor}`,
         }}
       >
         <div

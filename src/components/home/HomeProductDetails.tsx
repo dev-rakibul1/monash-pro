@@ -147,7 +147,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
               disabled={product?.stock <= 0}
               style={{
                 background: ThemeColors.primary,
-                borderColor: ThemeColors.colorBorder,
+                borderColor: ThemeColors.borderColor,
                 marginTop: '10px',
               }}
             >

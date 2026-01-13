@@ -25,14 +25,14 @@ const MainMenu = () => {
 
   if (isLoading)
     return (
-      <div className='flex items-center justify-center'>
-        <Spin size='small' className='flex items-center justify-center' />
+      <div className="flex items-center justify-center">
+        <Spin size="small" className="flex items-center justify-center" />
       </div>
     )
   if (error)
     return (
-      <div className='flex items-center justify-center'>
-        <Spin size='small' className='flex items-center justify-center' />
+      <div className="flex items-center justify-center">
+        <Spin size="small" className="flex items-center justify-center" />
       </div>
     )
 
@@ -44,9 +44,9 @@ const MainMenu = () => {
     <div
       className={`main-menu-sticky ${isMobile ? 'hidden' : 'app-menu-trigger'}`}
       style={{
-        background: ThemeColors.bgWhite,
-        borderBottom: `1px solid ${ThemeColors?.colorBorder}`,
-        borderTop: `1px solid ${ThemeColors?.colorBorder}`,
+        background: ThemeColors.bgBase,
+        borderBottom: `1px solid ${ThemeColors?.borderColor}`,
+        borderTop: `1px solid ${ThemeColors?.borderColor}`,
       }}
     >
       <div className={`box-container`}>
@@ -54,7 +54,7 @@ const MainMenu = () => {
           <Header
             style={{
               backgroundColor: 'transparent',
-              color: ThemeColors.colorTextPrimary,
+              color: ThemeColors.textPrimary,
               alignItems: 'center',
               width: '100%',
               zIndex: 999,
@@ -65,8 +65,8 @@ const MainMenu = () => {
             }}
           >
             <Menu
-              className='box-container'
-              mode='horizontal'
+              className="box-container"
+              mode="horizontal"
               defaultSelectedKeys={['2']}
               items={items} // ডাইনামিক items
               style={{

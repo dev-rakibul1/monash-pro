@@ -237,7 +237,7 @@ const ResetPasswordCom = () => {
           {/* Back Button */}
           <Button
             icon={<ArrowLeftOutlined />}
-            type='text'
+            type="text"
             onClick={() => router.back()}
             style={{
               color: '#1a2a6c',
@@ -274,21 +274,20 @@ const ResetPasswordCom = () => {
                     Resetting password for: <strong>{email}</strong>
                   </span>
                 }
-                type='info'
+                type="info"
                 showIcon
                 style={{
                   marginTop: 16,
-                   ,
                 }}
               />
             )}
           </div>
 
           {/* Password Form */}
-          <Form layout='vertical' onFinish={onFinish}>
+          <Form layout="vertical" onFinish={onFinish}>
             <Form.Item
-              name='password'
-              label='New Password'
+              name="password"
+              label="New Password"
               rules={[
                 { required: true, message: 'Please enter your new password' },
                 { min: 6, message: 'Password must be at least 6 characters' },
@@ -296,15 +295,15 @@ const ResetPasswordCom = () => {
               style={{ marginBottom: 24 }}
             >
               <Input.Password
-                placeholder='Enter new password'
-                size='large'
+                placeholder="Enter new password"
+                size="large"
                 prefix={<LockOutlined />}
               />
             </Form.Item>
 
             <Form.Item
-              name='confirmPassword'
-              label='Confirm Password'
+              name="confirmPassword"
+              label="Confirm Password"
               rules={[
                 { required: true, message: 'Please confirm your password' },
                 { min: 6, message: 'Password must be at least 6 characters' },
@@ -320,24 +319,24 @@ const ResetPasswordCom = () => {
               style={{ marginBottom: 24 }}
             >
               <Input.Password
-                placeholder='Re-enter new password'
-                size='large'
+                placeholder="Re-enter new password"
+                size="large"
                 prefix={<LockOutlined />}
               />
             </Form.Item>
 
             <Form.Item style={{ marginBottom: 16 }}>
               <Button
-                type='primary'
-                htmlType='submit'
+                type="primary"
+                htmlType="submit"
                 loading={isLoading}
-                size='large'
+                size="large"
                 block
                 style={{
                   background:
                     'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
                   border: 'none',
-                   ,
+
                   height: 44,
                   fontWeight: 600,
                 }}
@@ -349,9 +348,9 @@ const ResetPasswordCom = () => {
 
           {/* Support Link */}
           <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Text type='secondary' style={{ fontSize: 12 }}>
+            <Text type="secondary" style={{ fontSize: 12 }}>
               Having trouble?{' '}
-              <Link href='/support' style={{ color: '#1a2a6c' }}>
+              <Link href="/support" style={{ color: '#1a2a6c' }}>
                 Contact Support
               </Link>
             </Text>

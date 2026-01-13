@@ -504,9 +504,6 @@ const CheckoutCoordinator: React.FC = () => {
           {/* Right Side: Totals & Summary (Sticky Sidebar) */}
           <div className="lg:sticky lg:top-8">
             <OrderSummary
-              totals={totals}
-              promoCode={promoCode}
-              setPromoCode={setPromoCode}
               currentStep={currentStep}
               nextStep={nextStep}
               prevStep={prevStep}

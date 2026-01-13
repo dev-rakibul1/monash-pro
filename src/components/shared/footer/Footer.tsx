@@ -15,7 +15,7 @@ const Footer = () => {
       className="mt-50"
       style={{
         background: ThemeColors.primary,
-        color: ThemeColors.bgWhite,
+        color: ThemeColors.bgBase,
         padding: '20px 0',
         position: 'relative',
         overflow: 'hidden',
@@ -31,7 +31,7 @@ const Footer = () => {
           <Col xs={24} sm={12} lg={8}>
             <Link href={`/`}>
               {' '}
-              <Title level={2} style={{ color: ThemeColors.bgWhite }}>
+              <Title level={2} style={{ color: ThemeColors.bgBase }}>
                 monash
               </Title>
             </Link>
@@ -40,7 +40,7 @@ const Footer = () => {
                 style={{
                   fontSize: '18px',
                   fontWeight: '500',
-                  color: ThemeColors.bgWhite,
+                  color: ThemeColors.bgBase,
                 }}
               >
                 Contact Us
@@ -55,7 +55,7 @@ const Footer = () => {
                 }}
               >
                 <WhatsAppOutlined
-                  style={{ fontSize: '20px', color: ThemeColors.bgWhite }}
+                  style={{ fontSize: '20px', color: ThemeColors.bgBase }}
                 />
                 <div
                   style={{
@@ -69,7 +69,7 @@ const Footer = () => {
                     style={{
                       fontSize: '15px',
                       fontWeight: '400',
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                     }}
                   >
                     {` What's App`}
@@ -78,7 +78,7 @@ const Footer = () => {
                     style={{
                       fontSize: '15px',
                       fontWeight: '400',
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                     }}
                   >
                     +1 202-918-2132
@@ -95,7 +95,7 @@ const Footer = () => {
                 }}
               >
                 <PhoneOutlined
-                  style={{ fontSize: '20px', color: ThemeColors.bgWhite }}
+                  style={{ fontSize: '20px', color: ThemeColors.bgBase }}
                 />
                 <div
                   style={{
@@ -109,7 +109,7 @@ const Footer = () => {
                     style={{
                       fontSize: '15px',
                       fontWeight: '400',
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                     }}
                   >
                     Call Us
@@ -118,7 +118,7 @@ const Footer = () => {
                     style={{
                       fontSize: '15px',
                       fontWeight: '400',
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                     }}
                   >
                     +1 202-918-2132
@@ -132,7 +132,7 @@ const Footer = () => {
                   style={{
                     fontSize: '18px',
                     fontWeight: '500',
-                    color: ThemeColors.bgWhite,
+                    color: ThemeColors.bgBase,
                   }}
                 >
                   Download app
@@ -168,21 +168,21 @@ const Footer = () => {
               style={{
                 fontSize: '19px',
                 fontWeight: '400',
-                color: ThemeColors.bgWhite,
-                borderBottom: `2px solid ${ThemeColors.bgWhite}`,
+                color: ThemeColors.bgBase,
+                borderBottom: `2px solid ${ThemeColors.bgBase}`,
                 paddingBottom: '10px',
               }}
             >
               Most Popular Categories
             </Text>
 
-            <div style={{ color: ThemeColors.bgWhite, marginTop: '25px' }}>
+            <div style={{ color: ThemeColors.bgBase, marginTop: '25px' }}>
               <List
                 dataSource={footer01}
                 renderItem={item => (
                   <List.Item
                     style={{
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                       border: 'none',
                       listStyleType: 'unset',
                       marginTop: '-10px',
@@ -202,21 +202,21 @@ const Footer = () => {
               style={{
                 fontSize: '19px',
                 fontWeight: '400',
-                color: ThemeColors.bgWhite,
-                borderBottom: `2px solid ${ThemeColors.bgWhite}`,
+                color: ThemeColors.bgBase,
+                borderBottom: `2px solid ${ThemeColors.bgBase}`,
                 paddingBottom: '10px',
               }}
             >
               Customer Service
             </Text>
 
-            <div style={{ color: ThemeColors.bgWhite, marginTop: '25px' }}>
+            <div style={{ color: ThemeColors.bgBase, marginTop: '25px' }}>
               <List
                 dataSource={footer02}
                 renderItem={item => (
                   <List.Item
                     style={{
-                      color: ThemeColors.bgWhite,
+                      color: ThemeColors.bgBase,
                       border: 'none',
                       listStyleType: 'unset',
                       marginTop: '-10px',
@@ -236,13 +236,13 @@ const Footer = () => {
           <Col span={24}>
             <div
               style={{
-                borderTop: `1px solid ${ThemeColors.bgWhite}`,
+                borderTop: `1px solid ${ThemeColors.bgBase}`,
                 marginTop: '20px',
                 paddingTop: '10px',
                 textAlign: 'center',
               }}
             >
-              <Text style={{ color: ThemeColors.bgWhite }}>
+              <Text style={{ color: ThemeColors.bgBase }}>
                 &copy; {new Date().getFullYear()} All rights reserved. Reliance
                 Retail Ltd.
               </Text>

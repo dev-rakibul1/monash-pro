@@ -161,7 +161,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
                     </Button>
 
                     <Button
-                      style={{ color: ThemeColors.colorError }}
+                      style={{ color: ThemeColors.error }}
                       size="small"
                       shape="circle"
                       onClick={() => dispatch(deleteFromCart(product))}
