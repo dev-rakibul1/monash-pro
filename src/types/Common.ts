@@ -1,24 +1,46 @@
-export type IThemeColors = {
-  colorPrimary: string
-  colorPrimaryLight: string
-  colorPrimaryDark: string
-  colorSecondary: string
-  colorTextPrimary: string
-  colorTextSecondary: string
-  colorTextLight: string
-  colorBorder: string
-  colorShadow: string
-  colorSuccess: string
-  colorWarning: string
-  colorError: string
-  colorInfo: string
-  colorText: string
-  colorHighlight: string
-  colorAccent: string
-  colorOverlay: string
-  colorDeep: string
-  colorCustom: string
-  bgWhite: string
+export interface IThemeColors {
+  // BRAND COLORS
+  primary: string
+  primaryLight: string
+  primaryDark: string
+
+  // SEMANTIC COLORS
+  success: string
+  warning: string
+  error: string
+  info: string
+
+  // TEXT COLORS
+  textPrimary: string
+  textSecondary: string
+  textMuted: string
+  textOnPrimary: string
+
+  // BACKGROUND COLORS
+  bgBase: string
+  bgSurface: string
+  bgElevated: string
+
+  // BORDERS + SHADOWS
+  borderColor: string
+  borderRadiusSm: number
+  borderRadiusMd: number
+  borderRadiusLg: number
+  shadowSm: string
+  shadowMd: string
+  shadowLg: string
+
+  // ECOMMERCE SPECIAL TOKENS
+  priceColor: string
+  discountColor: string
+  ratingColor: string
+  badgeNew: string
+  badgeSale: string
+
+  // CONTROL SIZES
+  controlHeightSm: number
+  controlHeightMd: number
+  controlHeightLg: number
 }
 
 export const role = 'customer'

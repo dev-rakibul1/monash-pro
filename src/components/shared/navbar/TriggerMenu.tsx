@@ -128,14 +128,14 @@ const TriggerMenu = () => {
                 onClick={handleToggle}
                 style={{
                   marginRight: '15px',
-                  color: ThemeColors.colorPrimary,
+                  color: ThemeColors.primary,
                   cursor: 'pointer',
                 }}
               />
 
               <Link
                 href={`/home`}
-                style={{ fontSize: '22px', color: ThemeColors.colorPrimary }}
+                style={{ fontSize: '22px', color: ThemeColors.primary }}
               >
                 <Image
                   src="https://res.cloudinary.com/do8gv54da/image/upload/v1767423764/watches/monash_light_so4fnb.png"
@@ -204,7 +204,7 @@ const TriggerMenu = () => {
                       <ShoppingCartOutlined
                         style={{
                           marginRight: '8px',
-                          color: ThemeColors.colorPrimary,
+                          color: ThemeColors.primary,
                           fontSize: '17px',
                         }}
                       />
@@ -234,7 +234,7 @@ const TriggerMenu = () => {
                         <HeartOutlined
                           style={{
                             marginRight: '8px',
-                            color: ThemeColors.colorPrimary,
+                            color: ThemeColors.primary,
                             fontSize: '17px',
                           }}
                         />

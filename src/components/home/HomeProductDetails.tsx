@@ -30,7 +30,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
 
   const handleIncrement = () => {
     if (quantity < (product?.stock || 0)) {
-      setQuantity((prev) => prev + 1)
+      setQuantity(prev => prev + 1)
     } else {
       message.warning('Cannot exceed available stock.')
     }
@@ -38,7 +38,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
 
   const handleDecrement = () => {
     if (quantity > 1) {
-      setQuantity((prev) => prev - 1)
+      setQuantity(prev => prev - 1)
     } else {
       message.warning('Quantity cannot be less than 1.')
     }
@@ -51,7 +51,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
   }
 
   return (
-    <div className=''>
+    <div className="">
       <Row gutter={[16, 16]} style={{ marginTop: '20px' }}>
         {/* Image Column */}
         <Col
@@ -79,7 +79,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
 
         {/* Information Column */}
         <Col xs={24} sm={24} md={12} lg={14}>
-          <Space direction='vertical' size='middle' style={{ width: '100%' }}>
+          <Space direction="vertical" size="middle" style={{ width: '100%' }}>
             {/* Title */}
             <Title level={3}>{product?.name}</Title>
 
@@ -92,7 +92,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
             {/* Price */}
             <Text
               strong
-              style={{ fontSize: '20px', color: ThemeColors.colorPrimary }}
+              style={{ fontSize: '20px', color: ThemeColors.primary }}
             >
               ₹{product?.sellingPrice.toFixed(2)}
             </Text>
@@ -114,16 +114,16 @@ const HomeProductDetailsPage = ({ product }: Props) => {
             <div>
               <Text strong>Status:</Text>{' '}
               {product?.stock > 0 ? (
-                <Tag color='green'>In Stock</Tag>
+                <Tag color="green">In Stock</Tag>
               ) : (
-                <Tag color='red'>Out of Stock</Tag>
+                <Tag color="red">Out of Stock</Tag>
               )}
             </div>
 
             {/* Quantity Selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Button
-                type='default'
+                type="default"
                 icon={<MinusOutlined />}
                 onClick={handleDecrement}
                 disabled={quantity <= 1}
@@ -131,7 +131,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
               />
               <Text>{quantity}</Text>
               <Button
-                type='default'
+                type="default"
                 icon={<PlusOutlined />}
                 onClick={handleIncrement}
                 disabled={quantity >= (product?.stock || 0)}
@@ -142,11 +142,11 @@ const HomeProductDetailsPage = ({ product }: Props) => {
             {/* Add to Cart Button */}
             <Button
               onClick={() => handleProductToCart(product)}
-              type='primary'
-              size='large'
+              type="primary"
+              size="large"
               disabled={product?.stock <= 0}
               style={{
-                background: ThemeColors.colorPrimary,
+                background: ThemeColors.primary,
                 borderColor: ThemeColors.colorBorder,
                 marginTop: '10px',
               }}

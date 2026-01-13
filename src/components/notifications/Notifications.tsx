@@ -30,7 +30,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
   }
 
   // Product information
-  const { products, totalAmount } = useAppSelector((state) => state.cart)
+  const { products, totalAmount } = useAppSelector(state => state.cart)
   const dispatch = useAppDispatch()
 
   // Handle adding to cart
@@ -45,7 +45,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
 
   return (
     <Drawer
-      title='Notificaitons'
+      title="Notificaitons"
       placement={placement}
       width={500}
       onClose={onClose}
@@ -53,7 +53,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
       extra={
         <Space>
           <Button onClick={onClose}>Cancel</Button>
-          <Button type='primary' onClick={onClose}>
+          <Button type="primary" onClick={onClose}>
             OK
           </Button>
         </Space>
@@ -87,7 +87,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
             key={product.id}
             style={{ width: '100%', marginBottom: '16px' }}
           >
-            <Row align='middle' gutter={[16, 16]}>
+            <Row align="middle" gutter={[16, 16]}>
               {/* Product Image */}
               <Col xs={8} sm={8} lg={8}>
                 <Image
@@ -105,8 +105,8 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
               {/* Product Info */}
               <Col xs={16} sm={16} lg={16}>
                 <Space
-                  direction='vertical'
-                  size='small'
+                  direction="vertical"
+                  size="small"
                   style={{ width: '100%' }}
                 >
                   {/* Title */}
@@ -115,7 +115,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
                     style={{
                       margin: 0,
                       fontSize: '19px',
-                      color: ThemeColors.colorPrimary,
+                      color: ThemeColors.primary,
                     }}
                   >
                     {product.name}
@@ -143,18 +143,18 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
                   </Text>
 
                   {/* Quantity Controls */}
-                  <Space align='center'>
+                  <Space align="center">
                     <Button
-                      size='small'
-                      shape='circle'
+                      size="small"
+                      shape="circle"
                       onClick={() => handleToCartDecrement(product)}
                     >
                       <MinusOutlined />
                     </Button>
 
                     <Button
-                      size='small'
-                      shape='circle'
+                      size="small"
+                      shape="circle"
                       onClick={() => handleToCartIncrement(product)}
                     >
                       <PlusOutlined />
@@ -162,8 +162,8 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
 
                     <Button
                       style={{ color: ThemeColors.colorError }}
-                      size='small'
-                      shape='circle'
+                      size="small"
+                      shape="circle"
                       onClick={() => dispatch(deleteFromCart(product))}
                     >
                       <DeleteOutlined />

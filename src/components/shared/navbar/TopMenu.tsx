@@ -25,11 +25,11 @@ const TopMenu = () => {
   }, [])
 
   return (
-    <div className='box-container  py-1'>
-      <div className='flex justify-between items-center'>
+    <div className="box-container  py-1">
+      <div className="flex justify-between items-center">
         {/* Left part */}
         <div>
-          <p className='text-gray-600 m-0 text-sm'>
+          <p className="text-gray-600 m-0 text-sm">
             Welcome to worldwide Megamart!
           </p>
         </div>
@@ -38,24 +38,24 @@ const TopMenu = () => {
         <div
           className={`flex items-center space-x-6 ${isMobile ? 'hidden' : ''}`}
         >
-          <p className='flex items-center text-gray-600 m-0 text-sm mr-2'>
+          <p className="flex items-center text-gray-600 m-0 text-sm mr-2">
             <EnvironmentOutlined
-              style={{ color: ThemeColors.colorPrimary }}
-              className='mr-1'
+              style={{ color: ThemeColors.primary }}
+              className="mr-1"
             />
             Deliver to 423651
           </p>
-          <p className='flex items-center text-gray-600 m-0 text-sm mr-2'>
+          <p className="flex items-center text-gray-600 m-0 text-sm mr-2">
             <CarOutlined
-              style={{ color: ThemeColors.colorPrimary }}
-              className='mr-1'
+              style={{ color: ThemeColors.primary }}
+              className="mr-1"
             />
             Track your order
           </p>
-          <p className='flex items-center text-gray-600 m-0 text-sm'>
+          <p className="flex items-center text-gray-600 m-0 text-sm">
             <FieldTimeOutlined
-              style={{ color: ThemeColors.colorPrimary }}
-              className='mr-1'
+              style={{ color: ThemeColors.primary }}
+              className="mr-1"
             />
             All Offers
           </p>

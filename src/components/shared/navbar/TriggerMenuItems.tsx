@@ -103,7 +103,7 @@ const TriggerMenuItems: React.FC<TriggerMenuProps> = ({
           defaultSelectedKeys={['1']}
           mode="inline"
           style={{
-            background: ThemeColors.colorPrimaryLight,
+            background: ThemeColors.primaryLight,
             color: ThemeColors.colorTextSecondary,
             height: '100%',
             borderRight: 0,

@@ -238,8 +238,7 @@ const ForgotPassword = () => {
             width: '100%',
             maxWidth: 450,
             padding: '40px 32px',
-            boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-            borderRadius: 16,
+
             border: 'none',
           }}
           bodyStyle={{ padding: 0 }}
@@ -289,7 +288,7 @@ const ForgotPassword = () => {
                 description="We've sent password reset instructions to your email address. Please check your inbox and spam folder."
                 type="success"
                 showIcon
-                style={{ marginBottom: 24, borderRadius: 8, textAlign: 'left' }}
+                style={{ marginBottom: 24, textAlign: 'left' }}
               />
               <div style={{ marginTop: 32 }}>
                 <Text
@@ -304,7 +303,7 @@ const ForgotPassword = () => {
                     background:
                       'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
                     border: 'none',
-                    borderRadius: 8,
+
                     height: 44,
                     fontWeight: 600,
                     padding: '0 24px',
@@ -322,7 +321,7 @@ const ForgotPassword = () => {
                 description="Enter your email address and we'll send you instructions to reset your password."
                 type="info"
                 showIcon
-                style={{ marginBottom: 24, borderRadius: 8, textAlign: 'left' }}
+                style={{ marginBottom: 24, textAlign: 'left' }}
               />
 
               <Form.Item
@@ -340,7 +339,6 @@ const ForgotPassword = () => {
                 <Input
                   prefix={<MailOutlined style={{ color: '#aaa' }} />}
                   placeholder="your.email@example.com"
-                  style={{ borderRadius: 8 }}
                   size="large"
                 />
               </Form.Item>

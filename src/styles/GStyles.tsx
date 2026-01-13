@@ -32,7 +32,7 @@ export const TriggerMenuSearchInput: CSSProperties = {
   height: '40px',
   padding: '10px',
   borderRadius: '5px',
-  background: ThemeColors.colorPrimaryLight,
+  background: ThemeColors.primaryLight,
   border: 'none',
   paddingLeft: '50px',
 }
@@ -42,8 +42,8 @@ export const TriggerMenuSearchIcon: CSSProperties = {
   left: '24px',
   transform: 'translate(-50%, -50%)',
   fontSize: '22px',
-  color: ThemeColors.colorPrimary,
-  background: ThemeColors.colorPrimaryLight,
+  color: ThemeColors.primary,
+  background: ThemeColors.primaryLight,
   cursor: 'pointer',
   padding: '3px',
 }
@@ -53,14 +53,14 @@ export const TriggerMenuFilterIcon: CSSProperties = {
   right: '0%',
   transform: 'translate(-50%, -50%)',
   fontSize: '22px',
-  color: ThemeColors.colorPrimary,
-  background: ThemeColors.colorPrimaryLight,
+  color: ThemeColors.primary,
+  background: ThemeColors.primaryLight,
   cursor: 'pointer',
   padding: '3px',
 }
 
 export const TriggerMenuSignShape: CSSProperties = {
-  background: ThemeColors.colorPrimaryLight,
+  background: ThemeColors.primaryLight,
   width: '1px',
   height: '30px',
   display: 'inline-block',
@@ -69,7 +69,7 @@ export const TriggerMenuSignShape: CSSProperties = {
 
 // -----------------TRIGGER MENU ITEMS STYLE---------------
 export const TriggerSiderStyle: CSSProperties = {
-  backgroundColor: ThemeColors.colorPrimaryLight,
+  backgroundColor: ThemeColors.primaryLight,
   color: ThemeColors.colorTextPrimary,
   overflow: 'auto',
   // height: "100%",
@@ -107,7 +107,7 @@ export const TriggerMenuCloseIconParent: CSSProperties = {
 // -----------------MAIN MENU STYLE---------------
 
 export const MainMenu: CSSProperties = {
-  backgroundColor: ThemeColors.colorPrimaryLight,
+  backgroundColor: ThemeColors.primaryLight,
   color: ThemeColors.colorTextPrimary,
   // flex: 1,
   minWidth: 0,
@@ -120,6 +120,6 @@ export const MainMenu: CSSProperties = {
 export const MainMenuTriggerIcon: CSSProperties = {
   cursor: 'pointer',
   marginLeft: 'auto',
-  backgroundColor: ThemeColors.colorPrimaryLight,
+  backgroundColor: ThemeColors.primaryLight,
   color: ThemeColors.colorTextPrimary,
 }

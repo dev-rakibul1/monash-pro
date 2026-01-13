@@ -39,7 +39,7 @@ const MessageAndNotifications = () => {
         <MessageOutlined
           style={{
             marginRight: '8px',
-            color: ThemeColors.colorPrimary,
+            color: ThemeColors.primary,
             fontSize: '17px',
           }}
         />
@@ -59,7 +59,7 @@ const MessageAndNotifications = () => {
         <BellOutlined
           style={{
             marginRight: '8px',
-            color: ThemeColors.colorPrimary,
+            color: ThemeColors.primary,
             fontSize: '17px',
           }}
         />

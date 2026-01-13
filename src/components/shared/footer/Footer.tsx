@@ -12,9 +12,9 @@ const { Title, Text } = Typography
 const Footer = () => {
   return (
     <div
-      className='mt-50'
+      className="mt-50"
       style={{
-        background: ThemeColors.colorPrimary,
+        background: ThemeColors.primary,
         color: ThemeColors.bgWhite,
         padding: '20px 0',
         position: 'relative',
@@ -22,7 +22,7 @@ const Footer = () => {
       }}
     >
       <div
-        className='box-container'
+        className="box-container"
         style={{ position: 'relative', zIndex: '5' }}
       >
         {/* Columns */}
@@ -142,16 +142,16 @@ const Footer = () => {
                   style={{ marginTop: '15px', display: 'flex', gap: '10px' }}
                 >
                   <Image
-                    src='https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/astore_h00if2.png'
-                    alt='store'
+                    src="https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/astore_h00if2.png"
+                    alt="store"
                     width={300}
                     height={150}
                     style={{ maxWidth: '120px', cursor: 'pointer' }}
                     priority
                   />
                   <Image
-                    src='https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/gplay_n4ccvl.png'
-                    alt='store'
+                    src="https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/gplay_n4ccvl.png"
+                    alt="store"
                     width={300}
                     height={150}
                     style={{ maxWidth: '120px', cursor: 'pointer' }}
@@ -179,7 +179,7 @@ const Footer = () => {
             <div style={{ color: ThemeColors.bgWhite, marginTop: '25px' }}>
               <List
                 dataSource={footer01}
-                renderItem={(item) => (
+                renderItem={item => (
                   <List.Item
                     style={{
                       color: ThemeColors.bgWhite,
@@ -213,7 +213,7 @@ const Footer = () => {
             <div style={{ color: ThemeColors.bgWhite, marginTop: '25px' }}>
               <List
                 dataSource={footer02}
-                renderItem={(item) => (
+                renderItem={item => (
                   <List.Item
                     style={{
                       color: ThemeColors.bgWhite,
@@ -253,7 +253,7 @@ const Footer = () => {
 
       {/* shape */}
       <div
-        className='footer-shape'
+        className="footer-shape"
         style={{ position: 'absolute', top: '-20%', right: '-15%' }}
       >
         <div

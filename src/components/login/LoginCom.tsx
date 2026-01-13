@@ -301,7 +301,7 @@ const LoginCom = () => {
             maxWidth: '450px',
             padding: isMobile ? '24px' : '32px',
             // boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-            borderRadius: '12px',
+
             border: 'none',
           }}
         >
@@ -317,10 +317,10 @@ const LoginCom = () => {
             </Text>
           </div>
 
-          <Form layout='vertical' onFinish={onFinish}>
+          <Form layout="vertical" onFinish={onFinish}>
             <Form.Item
-              name='email'
-              label='Email Address'
+              name="email"
+              label="Email Address"
               rules={[
                 { required: true, message: 'Email address is required' },
                 {
@@ -331,15 +331,15 @@ const LoginCom = () => {
             >
               <Input
                 prefix={<MailOutlined style={{ color: '#aaa' }} />}
-                placeholder='your.email@example.com'
-                style={{ padding: '8px 12px', borderRadius: 6 }}
-                size='small'
+                placeholder="your.email@example.com"
+                style={{ padding: '8px 12px' }}
+                size="small"
               />
             </Form.Item>
 
             <Form.Item
-              name='password'
-              label='Password'
+              name="password"
+              label="Password"
               rules={[
                 { required: true, message: 'Password is required' },
                 { min: 6, message: 'Password must be at least 6 characters' },
@@ -347,9 +347,9 @@ const LoginCom = () => {
             >
               <Input.Password
                 prefix={<LockOutlined style={{ color: '#aaa' }} />}
-                placeholder='Enter your password'
-                style={{ padding: '8px 12px', borderRadius: 6 }}
-                size='small'
+                placeholder="Enter your password"
+                style={{ padding: '8px 12px' }}
+                size="small"
               />
             </Form.Item>
 
@@ -362,15 +362,15 @@ const LoginCom = () => {
               }}
             >
               <Form.Item
-                name='remember'
-                valuePropName='checked'
+                name="remember"
+                valuePropName="checked"
                 style={{ marginBottom: 0 }}
               >
                 <Checkbox>Remember me</Checkbox>
               </Form.Item>
 
               <Button
-                type='text'
+                type="text"
                 onClick={() => setShowForgotPassword(true)}
                 style={{ color: '#1a2a6c', fontWeight: 500 }}
               >
@@ -380,8 +380,8 @@ const LoginCom = () => {
 
             <Form.Item>
               <Button
-                type='primary'
-                htmlType='submit'
+                type="primary"
+                htmlType="submit"
                 loading={isLoading}
                 block
                 style={{
@@ -411,7 +411,7 @@ const LoginCom = () => {
             {/* Back Button */}
             <Button
               icon={<ArrowLeftOutlined />}
-              type='default'
+              type="default"
               onClick={handleBack}
               style={{
                 color: '#1a2a6c',
@@ -423,7 +423,7 @@ const LoginCom = () => {
               Back
             </Button>
 
-            <Button type='default' onClick={() => setShowRegister(true)}>
+            <Button type="default" onClick={() => setShowRegister(true)}>
               Create Account
             </Button>
           </div>
@@ -431,12 +431,12 @@ const LoginCom = () => {
           <div style={{ textAlign: 'center', marginTop: '24px' }}>
             <Text style={{ color: '#666', fontSize: '14px' }}>
               By signing in, you agree to our{' '}
-              <Link href='/terms' style={{ color: '#1a2a6c', fontWeight: 500 }}>
+              <Link href="/terms" style={{ color: '#1a2a6c', fontWeight: 500 }}>
                 Terms of Service
               </Link>{' '}
               and{' '}
               <Link
-                href='/privacy'
+                href="/privacy"
                 style={{ color: '#1a2a6c', fontWeight: 500 }}
               >
                 Privacy Policy

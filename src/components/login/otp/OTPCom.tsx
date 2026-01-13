@@ -330,7 +330,7 @@ const OtpVerificationCom = () => {
                 showIcon={false}
                 style={{
                   marginTop: 16,
-                  borderRadius: 8,
+                   ,
                   background: '#f0f8ff',
                   border: '1px solid #91d5ff',
                 }}
@@ -356,7 +356,7 @@ const OtpVerificationCom = () => {
                 //   height: 50,
                 //   fontSize: 18,
                 //   fontWeight: 600,
-                //   borderRadius: 8,
+                //    ,
                 //   border: '2px solid #d9d9d9',
                 // }}
               />

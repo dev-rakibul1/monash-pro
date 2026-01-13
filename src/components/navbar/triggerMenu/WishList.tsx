@@ -21,7 +21,7 @@ const WishList = () => {
         <HeartOutlined
           style={{
             marginRight: '8px',
-            color: ThemeColors.colorPrimary,
+            color: ThemeColors.primary,
             fontSize: '17px',
           }}
         />

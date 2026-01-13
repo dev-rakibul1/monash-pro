@@ -278,7 +278,7 @@ const ResetPasswordCom = () => {
                 showIcon
                 style={{
                   marginTop: 16,
-                  borderRadius: 8,
+                   ,
                 }}
               />
             )}
@@ -337,7 +337,7 @@ const ResetPasswordCom = () => {
                   background:
                     'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
                   border: 'none',
-                  borderRadius: 8,
+                   ,
                   height: 44,
                   fontWeight: 600,
                 }}

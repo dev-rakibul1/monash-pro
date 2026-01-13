@@ -1,24 +1,46 @@
-import { IThemeColors } from "@/types/Common";
+import { IThemeColors } from '@/types/Common'
 
 export const ThemeColors: IThemeColors = {
-  colorPrimary: "#0077b5", // LinkedIn blue
-  colorPrimaryLight: "#e8f4f9", // Very light blue background
-  colorPrimaryDark: "#003c71", // Darker blue for hover or accents
-  colorSecondary: "#f3f6f8", // Light gray background
-  colorTextPrimary: "#000000", // Main text color
-  colorTextSecondary: "#434649", // Secondary text color
-  colorTextLight: "#b0b6b8", // Light gray for secondary text
-  colorBorder: "#d3d3d3", // Light gray for borders
-  colorShadow: "rgba(0, 0, 0, 0.1)", // Light shadow for depth
-  colorSuccess: "#28a745", // Success color
-  colorWarning: "#ffc107", // Warning color
-  colorError: "#dc3545", // Error color
-  colorInfo: "#17a2b8", // Informational color
-  colorText: "#434649",
-  colorHighlight: "#0077b5", // Highlight color (same as primary)
-  colorAccent: "#f3f4f6", // Accent color
-  colorOverlay: "rgba(0, 0, 0, 0.2)", // Overlay color for modals
-  colorDeep: "#003c71", // Deep blue for accents
-  colorCustom: "#ddd",
-  bgWhite: "#ffffff",
-};
+  // BRAND
+  primary: '#0077b5',
+  primaryLight: '#e8f4f9',
+  primaryDark: '#003c71',
+
+  // SEMANTIC
+  success: '#28a745',
+  warning: '#ffc107',
+  error: '#dc3545',
+  info: '#17a2b8',
+
+  // TEXT
+  textPrimary: '#111111',
+  textSecondary: '#434649',
+  textMuted: '#9ca3af',
+  textOnPrimary: '#ffffff',
+
+  // BACKGROUND
+  bgBase: '#ffffff',
+  bgSurface: '#f3f6f8',
+  bgElevated: '#ffffff',
+
+  // BORDER & RADIUS & SHADOW
+  borderColor: '#d3d3d3',
+  borderRadiusSm: 4,
+  borderRadiusMd: 6,
+  borderRadiusLg: 10,
+  shadowSm: '0 1px 2px rgba(0,0,0,0.05)',
+  shadowMd: '0 3px 6px rgba(0,0,0,0.08)',
+  shadowLg: '0 8px 16px rgba(0,0,0,0.1)',
+
+  // ECOMMERCE SPECIAL
+  priceColor: '#111827',
+  discountColor: '#dc2626',
+  ratingColor: '#f59e0b',
+  badgeNew: '#22c55e',
+  badgeSale: '#ef4444',
+
+  // CONTROL SIZES
+  controlHeightSm: 28,
+  controlHeightMd: 36,
+  controlHeightLg: 44,
+}

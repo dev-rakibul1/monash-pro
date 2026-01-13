@@ -1,51 +1,48 @@
-"use client";
+'use client'
 
-import { ThemeColors } from "@/theme/color";
-import { RightOutlined } from "@ant-design/icons";
-import { Typography } from "antd";
+import { ThemeColors } from '@/theme/color'
+import { RightOutlined } from '@ant-design/icons'
+import { Typography } from 'antd'
 
-const { Text } = Typography;
+const { Text } = Typography
 
 type Props = {
-  title: string;
-  btn: string;
-  titleColor: string;
-};
+  title: string
+  btn: string
+  titleColor: string
+}
 
 const SectionTItle = ({ title, btn, titleColor }: Props) => {
   return (
     <>
       <div
         style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: "30px",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '30px',
           borderBottom: `1px solid ${ThemeColors.colorBorder}`,
         }}
       >
         <div
           style={{
-            borderBottom: `2px solid ${ThemeColors.colorPrimary}`,
-            paddingBottom: "5px",
+            borderBottom: `2px solid ${ThemeColors.primary}`,
+            paddingBottom: '5px',
           }}
         >
-          <Text style={{ fontSize: "18px", fontWeight: "500" }}>
-            {title}{" "}
-            <span style={{ color: ThemeColors.colorPrimary }}>
-              {" "}
-              {titleColor}
-            </span>
+          <Text style={{ fontSize: '18px', fontWeight: '500' }}>
+            {title}{' '}
+            <span style={{ color: ThemeColors.primary }}> {titleColor}</span>
           </Text>
         </div>
-        <div style={{ cursor: "pointer" }}>
+        <div style={{ cursor: 'pointer' }}>
           <Text>
-            {btn} <RightOutlined style={{ color: ThemeColors.colorPrimary }} />
+            {btn} <RightOutlined style={{ color: ThemeColors.primary }} />
           </Text>
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-export default SectionTItle;
+export default SectionTItle

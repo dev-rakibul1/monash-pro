@@ -104,8 +104,8 @@ const RegisterCom = () => {
           <Row gutter={16}>
             <Col xs={24} sm={12}>
               <Form.Item
-                name='firstName'
-                label='First Name'
+                name="firstName"
+                label="First Name"
                 rules={[
                   { required: true, message: 'First name is required' },
                   {
@@ -125,15 +125,14 @@ const RegisterCom = () => {
               >
                 <Input
                   prefix={<UserOutlined style={{ color: '#aaa' }} />}
-                  placeholder='John'
-                  style={{ borderRadius: 8 }}
+                  placeholder="John"
                 />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
               <Form.Item
-                name='lastName'
-                label='Last Name'
+                name="lastName"
+                label="Last Name"
                 rules={[
                   { required: true, message: 'Last name is required' },
                   {
@@ -153,16 +152,15 @@ const RegisterCom = () => {
               >
                 <Input
                   prefix={<UserOutlined style={{ color: '#aaa' }} />}
-                  placeholder='Doe'
-                  style={{ borderRadius: 8 }}
+                  placeholder="Doe"
                 />
               </Form.Item>
             </Col>
           </Row>
 
           <Form.Item
-            name='email'
-            label='Email Address'
+            name="email"
+            label="Email Address"
             rules={[
               { required: true, message: 'Email is required' },
               {
@@ -178,8 +176,7 @@ const RegisterCom = () => {
           >
             <Input
               prefix={<MailOutlined style={{ color: '#aaa' }} />}
-              placeholder='your.email@example.com'
-              style={{ borderRadius: 8 }}
+              placeholder="your.email@example.com"
             />
           </Form.Item>
         </>
@@ -191,8 +188,8 @@ const RegisterCom = () => {
       content: (
         <>
           <Form.Item
-            name='phone'
-            label='Phone Number'
+            name="phone"
+            label="Phone Number"
             rules={[
               { required: true, message: 'Phone number is required' },
               {
@@ -204,14 +201,13 @@ const RegisterCom = () => {
           >
             <Input
               prefix={<PhoneOutlined style={{ color: '#aaa' }} />}
-              placeholder='+1234567890'
-              style={{ borderRadius: 8 }}
+              placeholder="+1234567890"
             />
           </Form.Item>
 
           <Form.Item
-            name='company'
-            label='Company Name'
+            name="company"
+            label="Company Name"
             rules={[
               {
                 max: 100,
@@ -221,8 +217,7 @@ const RegisterCom = () => {
           >
             <Input
               prefix={<TeamOutlined style={{ color: '#aaa' }} />}
-              placeholder='Your Company (Optional)'
-              style={{ borderRadius: 8 }}
+              placeholder="Your Company (Optional)"
             />
           </Form.Item>
         </>
@@ -234,16 +229,16 @@ const RegisterCom = () => {
       content: (
         <>
           <Alert
-            message='Password Requirements'
-            description='Must include uppercase, lowercase, number, and be at least 8 characters long'
-            type='info'
+            message="Password Requirements"
+            description="Must include uppercase, lowercase, number, and be at least 8 characters long"
+            type="info"
             showIcon
-            style={{ marginBottom: 24, borderRadius: 8 }}
+            style={{ marginBottom: 24 }}
           />
 
           <Form.Item
-            name='password'
-            label='Password'
+            name="password"
+            label="Password"
             rules={[
               { required: true, message: 'Password is required' },
               { min: 8, message: 'Password must be at least 8 characters' },
@@ -256,14 +251,13 @@ const RegisterCom = () => {
           >
             <Input.Password
               prefix={<LockOutlined style={{ color: '#aaa' }} />}
-              placeholder='Create a strong password'
-              style={{ borderRadius: 8 }}
+              placeholder="Create a strong password"
             />
           </Form.Item>
 
           <Form.Item
-            name='confirm'
-            label='Confirm Password'
+            name="confirm"
+            label="Confirm Password"
             dependencies={['password']}
             rules={[
               { required: true, message: 'Please confirm your password' },
@@ -280,14 +274,13 @@ const RegisterCom = () => {
           >
             <Input.Password
               prefix={<SafetyOutlined style={{ color: '#aaa' }} />}
-              placeholder='Confirm your password'
-              style={{ borderRadius: 8 }}
+              placeholder="Confirm your password"
             />
           </Form.Item>
 
           <Form.Item
-            name='terms'
-            valuePropName='checked'
+            name="terms"
+            valuePropName="checked"
             rules={[
               {
                 validator: (_, value) =>
@@ -301,13 +294,13 @@ const RegisterCom = () => {
           >
             <Checkbox style={{ lineHeight: '1.6' }}>
               I agree to the{' '}
-              <Link href='/terms' target='_blank' style={{ color: '#1890ff' }}>
+              <Link href="/terms" target="_blank" style={{ color: '#1890ff' }}>
                 Terms and Conditions
               </Link>{' '}
               and{' '}
               <Link
-                href='/privacy'
-                target='_blank'
+                href="/privacy"
+                target="_blank"
                 style={{ color: '#1890ff' }}
               >
                 Privacy Policy
@@ -512,14 +505,14 @@ const RegisterCom = () => {
 
           <Steps
             current={currentStep}
-            items={steps.map((step) => ({ title: step.title }))}
+            items={steps.map(step => ({ title: step.title }))}
             style={{ marginBottom: 32 }}
-            size='small'
+            size="small"
           />
 
           <Form
             form={form}
-            layout='vertical'
+            layout="vertical"
             onFinish={onFinish}
             requiredMark={false}
             scrollToFirstError
@@ -543,7 +536,7 @@ const RegisterCom = () => {
 
               {currentStep < steps.length - 1 ? (
                 <Button
-                  type='primary'
+                  type="primary"
                   onClick={nextStep}
                   style={{
                     width: '100%',
@@ -557,8 +550,8 @@ const RegisterCom = () => {
                 </Button>
               ) : (
                 <Button
-                  type='primary'
-                  htmlType='submit'
+                  type="primary"
+                  htmlType="submit"
                   loading={loading}
                   style={{
                     background:
@@ -584,7 +577,7 @@ const RegisterCom = () => {
             {/* Back Button */}
             <Button
               icon={<ArrowLeftOutlined />}
-              type='default'
+              type="default"
               onClick={() => setShowLogin(true)}
               style={{
                 color: '#1a2a6c',
@@ -600,7 +593,7 @@ const RegisterCom = () => {
               <Text style={{ color: '#666', fontSize: 14 }}>
                 Already have an account?{' '}
                 <Button
-                  type='text'
+                  type="text"
                   onClick={() => setShowLogin(true)}
                   style={{
                     color: '#1a2a6c',
@@ -619,12 +612,12 @@ const RegisterCom = () => {
           <div style={{ textAlign: 'center', marginTop: '24px' }}>
             <Text style={{ color: '#666', fontSize: '14px' }}>
               By signing in, you agree to our{' '}
-              <Link href='/terms' style={{ color: '#1a2a6c', fontWeight: 500 }}>
+              <Link href="/terms" style={{ color: '#1a2a6c', fontWeight: 500 }}>
                 Terms of Service
               </Link>{' '}
               and{' '}
               <Link
-                href='/privacy'
+                href="/privacy"
                 style={{ color: '#1a2a6c', fontWeight: 500 }}
               >
                 Privacy Policy
