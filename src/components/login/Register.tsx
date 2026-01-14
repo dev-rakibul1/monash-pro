@@ -1,5 +1,4 @@
 'use client'
-
 import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   ArrowLeftOutlined,
@@ -30,24 +29,17 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import LoginCom from './LoginCom'
-
 const { Title, Text } = Typography
-
 const RegisterCom = () => {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [form] = Form.useForm()
   const [showLogin, setShowLogin] = useState<boolean>(false)
-
-  const onFinish = async (values: {
-    firstName: string
-    lastName: string
-    email: string
-    phone: string
-    password: string
-    terms: boolean
-  }) => {
+  // এটি আপনার কাঙ্ক্ষিত ফাংশন যা সব ডাটা কনসোল করবে
+  const onFinish = async (values: any) => {
+    // এখানে আপনার সব ডাটা (FirstName থেকে Terms পর্যন্ত) একসাথে কনসোল হবে
+    console.log('Final All Form Data:', values)
     setLoading(true)
     try {
       const res = await fetch('/api/auth/register', {
@@ -55,13 +47,10 @@ const RegisterCom = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
       })
-
       const data = await res.json()
-
       if (!res.ok) {
         throw new Error(data.message || 'Registration failed')
       }
-
       message.success('Registration successful! Welcome to our platform.')
       router.push('/login')
     } catch (error) {
@@ -70,31 +59,21 @@ const RegisterCom = () => {
       setLoading(false)
     }
   }
-
   const nextStep = async () => {
     try {
-      // Validate current step fields before proceeding
       const fields = steps[currentStep].fields
       await form.validateFields(fields)
       setCurrentStep(currentStep + 1)
     } catch (error) {
-      message.error(getRTKErrorMessage(error!))
+      // Validation error handles manually
     }
   }
-
   const prevStep = () => {
     setCurrentStep(currentStep - 1)
   }
-
-  // const handleBack = () => {
-  //   router.back()
-  // }
-
   if (showLogin) {
     return <LoginCom />
   }
-
-  // Steps for the registration process
   const steps = [
     {
       title: 'Account',
@@ -108,24 +87,14 @@ const RegisterCom = () => {
                 label="First Name"
                 rules={[
                   { required: true, message: 'First name is required' },
-                  {
-                    min: 2,
-                    message: 'First name must be at least 2 characters',
-                  },
-                  {
-                    max: 50,
-                    message: 'First name must be 50 characters or fewer',
-                  },
-                  {
-                    pattern: /^[a-zA-Z]+$/,
-                    message: 'First name should contain only letters',
-                  },
+                  { min: 2, message: 'Min 2 characters' },
+                  { pattern: /^[a-zA-Z]+$/, message: 'Letters only' },
                 ]}
                 hasFeedback
               >
                 <Input
-                  prefix={<UserOutlined style={{ color: '#aaa' }} />}
-                  placeholder="John"
+                  prefix={<UserOutlined className="text-gray-400" />}
+                  placeholder="First Name"
                 />
               </Form.Item>
             </Col>
@@ -135,47 +104,26 @@ const RegisterCom = () => {
                 label="Last Name"
                 rules={[
                   { required: true, message: 'Last name is required' },
-                  {
-                    min: 2,
-                    message: 'Last name must be at least 2 characters',
-                  },
-                  {
-                    max: 50,
-                    message: 'Last name must be 50 characters or fewer',
-                  },
-                  {
-                    pattern: /^[a-zA-Z]+$/,
-                    message: 'Last name should contain only letters',
-                  },
+                  { min: 2, message: 'Min 2 characters' },
+                  { pattern: /^[a-zA-Z]+$/, message: 'Letters only' },
                 ]}
                 hasFeedback
               >
                 <Input
-                  prefix={<UserOutlined style={{ color: '#aaa' }} />}
-                  placeholder="Doe"
+                  prefix={<UserOutlined className="text-gray-400" />}
+                  placeholder="Last Name"
                 />
               </Form.Item>
             </Col>
           </Row>
-
           <Form.Item
             name="email"
             label="Email Address"
-            rules={[
-              { required: true, message: 'Email is required' },
-              {
-                type: 'email',
-                message: 'Please enter a valid email address',
-              },
-              {
-                max: 100,
-                message: 'Email must be 100 characters or fewer',
-              },
-            ]}
+            rules={[{ required: true, type: 'email' }, { max: 100 }]}
             hasFeedback
           >
             <Input
-              prefix={<MailOutlined style={{ color: '#aaa' }} />}
+              prefix={<MailOutlined className="text-gray-400" />}
               placeholder="your.email@example.com"
             />
           </Form.Item>
@@ -191,32 +139,19 @@ const RegisterCom = () => {
             name="phone"
             label="Phone Number"
             rules={[
-              { required: true, message: 'Phone number is required' },
-              {
-                pattern: /^\+?[0-9]{10,15}$/,
-                message: 'Please enter a valid phone number (10-15 digits)',
-              },
+              { required: true },
+              { pattern: /^\+?[0-9]{10,15}$/, message: 'Invalid phone number' },
             ]}
             hasFeedback
           >
             <Input
-              prefix={<PhoneOutlined style={{ color: '#aaa' }} />}
+              prefix={<PhoneOutlined className="text-gray-400" />}
               placeholder="+1234567890"
             />
           </Form.Item>
-
-          <Form.Item
-            name="company"
-            label="Company Name"
-            rules={[
-              {
-                max: 100,
-                message: 'Company name must be 100 characters or fewer',
-              },
-            ]}
-          >
+          <Form.Item name="company" label="Company Name">
             <Input
-              prefix={<TeamOutlined style={{ color: '#aaa' }} />}
+              prefix={<TeamOutlined className="text-gray-400" />}
               placeholder="Your Company (Optional)"
             />
           </Form.Item>
@@ -230,31 +165,26 @@ const RegisterCom = () => {
         <>
           <Alert
             message="Password Requirements"
-            description="Must include uppercase, lowercase, number, and be at least 8 characters long"
+            description="Uppercase, lowercase, number, and min 8 characters"
             type="info"
             showIcon
-            style={{ marginBottom: 24 }}
+            className="mb-6"
           />
-
           <Form.Item
             name="password"
             label="Password"
             rules={[
-              { required: true, message: 'Password is required' },
-              { min: 8, message: 'Password must be at least 8 characters' },
-              {
-                pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-                message: 'Must include uppercase, lowercase and numbers',
-              },
+              { required: true },
+              { min: 8 },
+              { pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/ },
             ]}
             hasFeedback
           >
             <Input.Password
-              prefix={<LockOutlined style={{ color: '#aaa' }} />}
+              prefix={<LockOutlined className="text-gray-400" />}
               placeholder="Create a strong password"
             />
           </Form.Item>
-
           <Form.Item
             name="confirm"
             label="Confirm Password"
@@ -273,36 +203,27 @@ const RegisterCom = () => {
             hasFeedback
           >
             <Input.Password
-              prefix={<SafetyOutlined style={{ color: '#aaa' }} />}
+              prefix={<SafetyOutlined className="text-gray-400" />}
               placeholder="Confirm your password"
             />
           </Form.Item>
-
           <Form.Item
             name="terms"
             valuePropName="checked"
             rules={[
               {
                 validator: (_, value) =>
-                  value
-                    ? Promise.resolve()
-                    : Promise.reject(
-                        new Error('You must accept the terms and conditions')
-                      ),
+                  value ? Promise.resolve() : Promise.reject('Accept terms'),
               },
             ]}
           >
-            <Checkbox style={{ lineHeight: '1.6' }}>
+            <Checkbox className="leading-relaxed">
               I agree to the{' '}
-              <Link href="/terms" target="_blank" style={{ color: '#1890ff' }}>
+              <Link href="/terms" target="_blank" className="text-blue-500">
                 Terms and Conditions
               </Link>{' '}
               and{' '}
-              <Link
-                href="/privacy"
-                target="_blank"
-                style={{ color: '#1890ff' }}
-              >
+              <Link href="/privacy" target="_blank" className="text-blue-500">
                 Privacy Policy
               </Link>
             </Checkbox>
@@ -311,321 +232,155 @@ const RegisterCom = () => {
       ),
     },
   ]
-
   return (
-    <div
-      style={{
-        display: 'flex',
-        minHeight: '100vh',
-      }}
-      className="auth-layout"
-    >
-      <div className="lg:flex items-center justify-between box-container">
-        {/* Left Panel - Branding & Benefits */}
-        <div
-          style={{
-            flex: 1,
-            // background: 'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-            color: 'white',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-          className="hidden lg:!block"
-        >
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-            }}
-          />
-
-          <div style={{ position: 'relative', zIndex: 1 }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                marginBottom: 24,
-              }}
-            >
-              <GlobalOutlined style={{ fontSize: 32, marginRight: 12 }} />
-              <Title
-                level={2}
-                style={{ color: 'white', margin: 0, fontWeight: 600 }}
-              >
-                Customer Portal
-              </Title>
-            </div>
-
-            <Title
-              level={1}
-              style={{
-                color: 'white',
-                fontSize: '2.5rem',
-                marginBottom: 20,
-                fontWeight: 700,
-              }}
-            >
-              Create Your Account
-            </Title>
-
-            <Text
-              style={{
-                color: 'rgba(255,255,255,0.9)',
-                fontSize: '1.1rem',
-                lineHeight: 1.6,
-                display: 'block',
-                marginBottom: 32,
-              }}
-            >
-              Join thousands of satisfied customers who enjoy our premium
-              services and exclusive benefits.
-            </Text>
-
-            <Divider
-              style={{ borderColor: 'rgba(255,255,255,0.2)', margin: '30px 0' }}
-            />
-
-            <div style={{ marginTop: 40 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  marginBottom: 25,
-                }}
-              >
-                <CheckCircleOutlined
-                  style={{
-                    fontSize: 20,
-                    marginRight: 15,
-                    color: '#36cfc9',
-                    marginTop: 4,
-                  }}
-                />
-                <div>
-                  <Title
-                    level={4}
-                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                  >
-                    Fast & Secure Access
-                  </Title>
-                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                    Quick registration with bank-level security
-                  </Text>
-                </div>
+    <div className="auth-layout flex min-h-screen">
+      <div className="box-container flex items-center justify-center  ">
+        {/* Left Panel - Branding & Benefits (Design exactly same as yours) */}
+        <div className="hidden lg:!block bg-green-300">
+          <div className="relative flex-1 flex-col justify-center overflow-hidden text-white ">
+            <div className="absolute inset-0 pointer-events-none" />
+            <div className="relative z-10">
+              <div className="mb-2 flex items-center">
+                <GlobalOutlined className="mr-3 text-xl" />
+                <h4 className="m-0 font-semibold text-white">
+                  Customer Portal
+                </h4>
               </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  marginBottom: 25,
-                }}
-              >
-                <CheckCircleOutlined
-                  style={{
-                    fontSize: 20,
-                    marginRight: 15,
-                    color: '#36cfc9',
-                    marginTop: 4,
-                  }}
-                />
-                <div>
-                  <Title
-                    level={4}
-                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                  >
-                    Personalized Experience
-                  </Title>
-                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                    Customized services tailored to your preferences
-                  </Text>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-                <CheckCircleOutlined
-                  style={{
-                    fontSize: 20,
-                    marginRight: 15,
-                    color: '#36cfc9',
-                    marginTop: 4,
-                  }}
-                />
-                <div>
-                  <Title
-                    level={4}
-                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                  >
-                    24/7 Support
-                  </Title>
-                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                    Our team is always ready to assist you
-                  </Text>
-                </div>
+              <h2 className="mr-3 text-2xl lg:text-3xl text-white">
+                Create Your Account
+              </h2>
+              <p className="mb- leading-relaxed text-white">
+                Join thousands of satisfied customers who enjoy our premium
+                services and exclusive benefits.
+              </p>
+              <Divider className="!my-8 !border-white/20" />
+              <div className="mt-10 space-y-6">
+                {[
+                  {
+                    title: 'Fast & Secure Access',
+                    desc: 'Quick registration with bank-level security',
+                  },
+                  {
+                    title: 'Personalized Experience',
+                    desc: 'Customized services tailored to your preferences',
+                  },
+                  {
+                    title: '24/7 Support',
+                    desc: 'Our team is always ready to assist you',
+                  },
+                ].map((benefit, idx) => (
+                  <div key={idx} className="flex items-start">
+                    <CheckCircleOutlined className="mr-4 mt-1 text-xl text-[#36cfc9]" />
+                    <div>
+                      <Title
+                        level={4}
+                        className="!m-0 !font-semibold !text-white"
+                      >
+                        {benefit.title}
+                      </Title>
+                      <Text className="!text-white/80">{benefit.desc}</Text>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-
-        {/* Right Panel - Registration Form */}
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-          }}
-        >
+        {/* Right Panel - Registration Form (Design exactly same as yours) */}
+        <div className="bg-red-300">
           <Card
-            style={{
-              width: '100%',
-              maxWidth: '450px',
-              padding: '40px 32px',
-              boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-
-              border: 'none',
-            }}
-            bodyStyle={{ padding: 0 }}
+            className="w-full max-w-[450px] !border-none shadow-2xl"
+            styles={{ body: { padding: '40px 32px' } }}
           >
-            <div style={{ textAlign: 'center', marginBottom: 32 }}>
-              <Title
-                level={2}
-                style={{ color: '#1a2a6c', marginBottom: 8, fontWeight: 700 }}
-              >
+            <div className="mb-8 text-center">
+              <Title level={2} className="!mb-2 !font-bold !text-[#1a2a6c]">
                 Create Account
               </Title>
-              <Text style={{ color: '#666', fontSize: 15 }}>
+              <Text className="text-base text-gray-500">
                 Complete these quick steps to join our community
               </Text>
             </div>
-
             <Steps
               current={currentStep}
               items={steps.map(step => ({ title: step.title }))}
-              style={{ marginBottom: 32 }}
+              className="mb-8"
               size="small"
             />
-
             <Form
               form={form}
               layout="vertical"
               onFinish={onFinish}
+              preserve={true} // এটি সাহায্য করে, কিন্তু hidden div-এর সাথে পুরোপুরি কাজ করে
               requiredMark={false}
               scrollToFirstError
+              className="pt-12"
             >
-              {steps[currentStep].content}
-
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  marginTop: 32,
-                }}
-              >
+              {steps.map((step, index) => (
+                <div
+                  key={index}
+                  style={{ display: currentStep === index ? 'block' : 'none' }}
+                >
+                  {step.content}
+                </div>
+              ))}
+              <div className="mt-8 flex justify-between gap-4">
                 {currentStep > 0 ? (
-                  <Button onClick={prevStep} style={{ border: 'none' }}>
+                  <Button
+                    onClick={prevStep}
+                    className="!border-none !shadow-none"
+                  >
                     Previous
                   </Button>
                 ) : (
                   <div />
                 )}
-
-                {currentStep < steps.length - 1 ? (
-                  <Button
-                    type="primary"
-                    onClick={nextStep}
-                    style={{
-                      width: '100%',
-
-                      background:
-                        'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                      border: 'none',
-                    }}
-                  >
-                    Next
-                  </Button>
-                ) : (
-                  <Button
-                    type="primary"
-                    htmlType="submit"
-                    loading={loading}
-                    style={{
-                      background:
-                        'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                      border: 'none',
-                    }}
-                  >
-                    Complete Registration
-                  </Button>
-                )}
+                <Button
+                  type="primary"
+                  onClick={
+                    currentStep < steps.length - 1 ? nextStep : undefined
+                  }
+                  htmlType={
+                    currentStep === steps.length - 1 ? 'submit' : 'button'
+                  }
+                  loading={loading}
+                  className="flex-1 !border-none bg-linear-to-r from-[#1a2a6c] to-[#2b5876] hover:opacity-90"
+                >
+                  {currentStep < steps.length - 1
+                    ? 'Next'
+                    : 'Complete Registration'}
+                </Button>
               </div>
             </Form>
-
-            <div
-              style={{
-                textAlign: 'center',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginTop: '25px',
-              }}
-            >
-              {/* Back Button */}
+            <div className="mt-6 flex items-center justify-between">
               <Button
                 icon={<ArrowLeftOutlined />}
                 type="default"
                 onClick={() => setShowLogin(true)}
-                style={{
-                  color: '#1a2a6c',
-                  fontWeight: 500,
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
+                className="flex items-center font-medium !text-[#1a2a6c]"
               >
                 Back
               </Button>
-
-              <div style={{ textAlign: 'center' }}>
-                <Text style={{ color: '#666', fontSize: 14 }}>
+              <div className="text-center">
+                <Text className="text-sm text-gray-500">
                   Already have an account?{' '}
                   <Button
                     type="text"
                     onClick={() => setShowLogin(true)}
-                    style={{
-                      color: '#1a2a6c',
-                      fontWeight: 600,
-                      textDecoration: 'underline',
-                    }}
+                    className="!p-0 font-semibold !text-[#1a2a6c] underline"
                   >
                     Sign In
                   </Button>
                 </Text>
               </div>
             </div>
-
-            {/* <Divider style={{ margin: '32px 0 24px' }} /> */}
-
-            <div style={{ textAlign: 'center', marginTop: '24px' }}>
-              <Text style={{ color: '#666', fontSize: '14px' }}>
+            <div className="mt-6 text-center">
+              <Text className="text-sm text-gray-500">
                 By signing in, you agree to our{' '}
-                <Link
-                  href="/terms"
-                  style={{ color: '#1a2a6c', fontWeight: 500 }}
-                >
+                <Link href="/terms" className="font-medium !text-[#1a2a6c]">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link
-                  href="/privacy"
-                  style={{ color: '#1a2a6c', fontWeight: 500 }}
-                >
+                <Link href="/privacy" className="font-medium !text-[#1a2a6c]">
                   Privacy Policy
                 </Link>
               </Text>
@@ -636,5 +391,4 @@ const RegisterCom = () => {
     </div>
   )
 }
-
 export default RegisterCom

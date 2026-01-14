@@ -90,29 +90,24 @@ const LoginCom = () => {
 
   return (
     <div className="auth-layout flex min-h-screen">
-      <div className="box-container flex w-full items-center justify-between flex-col lg:flex-row">
+      <div className="box-container flex w-full items-center justify-center">
         {/* Left Panel - Branding & Welcome Message */}
-        <div className="hidden lg:!block">
+        <div className="hidden lg:!block bg-orange-300">
           <div className="relative flex-1 flex-col justify-center overflow-hidden text-white lg:flex ">
             {/* Background Overlay */}
             <div className="absolute inset-0 opacity-10 bg-cover bg-center" />
 
             <div className="relative z-10">
-              <div className="mb-6 flex items-center justify-center lg:justify-start">
+              <div className="mb-3 flex items-center justify-center lg:justify-start">
                 <UserOutlined className="mr-3 text-2xl lg:text-3xl" />
-                <Title level={isMobile ? 3 : 2} className="!m-0 !text-white">
-                  Customer Portal
-                </Title>
+                <h4 className="m-0 text-white">Customer Portal</h4>
               </div>
 
-              <Title
-                level={isMobile ? 4 : 1}
-                className="!mb-4 !text-white text-center lg:text-left"
-              >
+              <h2 className="mb-2 text-white text-center lg:text-left">
                 Welcome Back
-              </Title>
+              </h2>
 
-              <p className="mb-6 block text-center text-sm leading-relaxed text-white lg:text-left lg:text-lg">
+              <p className="mb-6 block text-center text-sm leading-relaxed text-white lg:text-left ">
                 Sign in to access your account, track orders, and manage your
                 preferences.
               </p>
@@ -161,7 +156,7 @@ const LoginCom = () => {
         </div>
 
         {/* Right Panel - Login Form */}
-        <div className="flex flex-1 items-start justify-center overflow-y-auto px-4 py-5 lg:items-center lg:px-5 lg:max-h-screen">
+        <div className="bg-pink-300">
           <Card className="w-full max-w-[450px] !border-none p-6 lg:p-8 shadow-2xl">
             <div className="mb-8 text-center">
               <Title level={isMobile ? 3 : 2} className="!mb-2 !text-[#1a2a6c]">
