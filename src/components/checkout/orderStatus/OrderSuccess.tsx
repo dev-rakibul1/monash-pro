@@ -394,7 +394,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
           style={{
             border: '1px solid #e6e6e6',
             padding: 20,
-            borderRadius: 4,
+
             background: '#fff',
           }}
         >
@@ -464,7 +464,6 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
                 width: 300,
                 border: '1px solid #eee',
                 padding: 15,
-                borderRadius: 4,
               }}
             >
               <div

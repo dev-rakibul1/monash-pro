@@ -1,9 +1,8 @@
 'use client'
 
 import { useLoginCustomerMutation } from '@/redux/APIs/customers/customerAPIs'
-import { useNotification } from '@/utils/Notify'
-
 import { IProduct } from '@/types/type.product'
+import { useNotification } from '@/utils/Notify'
 import {
   ArrowLeftOutlined,
   LockOutlined,
@@ -33,21 +32,13 @@ const LoginCom = () => {
   const [showForgotPassword, setShowForgotPassword] = useState<boolean>(false)
   const [loginCustomer, { isLoading }] = useLoginCustomerMutation()
 
-  //console.log(data)
-  //console.log(error)
-
-  // Check screen size for responsiveness
   useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 768)
     }
-
     checkIsMobile()
     window.addEventListener('resize', checkIsMobile)
-
-    return () => {
-      window.removeEventListener('resize', checkIsMobile)
-    }
+    return () => window.removeEventListener('resize', checkIsMobile)
   }, [])
 
   const onFinish = async (values: ILogin) => {
@@ -62,18 +53,13 @@ const LoginCom = () => {
         title: 'Login Successful',
         message: 'Welcome back!',
       })
-
-      // //console.log(result)
       router.push('/')
     } catch (err) {
-      // RTK Query error typing
       const rtkError = err as {
         status?: number
         data?: IProduct
         error?: string
       }
-
-      //console.log('RTK Query error:', rtkError)
 
       if (rtkError.status === 404) {
         openNotification({
@@ -81,7 +67,7 @@ const LoginCom = () => {
           title: 'User not found',
           message: 'Account does not exist. Please register.',
         })
-        setShowRegister(true) // show register form
+        setShowRegister(true)
       } else if (rtkError.status === 401) {
         openNotification({
           type: 'error',
@@ -99,351 +85,193 @@ const LoginCom = () => {
     }
   }
 
-  const handleBack = () => {
-    router.back() // Go back to previous page
-  }
-
-  if (showRegister) {
-    return <RegisterCom />
-  }
-
-  if (showForgotPassword) {
-    return <ForgotPassword />
-  }
+  if (showRegister) return <RegisterCom />
+  if (showForgotPassword) return <ForgotPassword />
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: isMobile ? 'column' : 'row',
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
-      }}
-    >
-      {/* Left Panel - Branding & Welcome Message */}
-      <div
-        style={{
-          flex: isMobile ? '0 0 auto' : 1,
-          background: 'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-          color: 'white',
-          padding: isMobile ? '40px 20px' : '60px 40px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundImage: 'url("/api/placeholder/800/600")',
-            backgroundSize: 'cover',
-            opacity: 0.1,
-          }}
-        />
+    <div className="auth-layout flex min-h-screen">
+      <div className="box-container flex w-full items-center justify-between flex-col lg:flex-row">
+        {/* Left Panel - Branding & Welcome Message */}
+        <div className="hidden lg:!block">
+          <div className="relative flex-1 flex-col justify-center overflow-hidden text-white lg:flex ">
+            {/* Background Overlay */}
+            <div className="absolute inset-0 opacity-10 bg-cover bg-center" />
 
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              marginBottom: '24px',
-              justifyContent: isMobile ? 'center' : 'flex-start',
-            }}
-          >
-            <UserOutlined
-              style={{
-                fontSize: isMobile ? '24px' : '32px',
-                marginRight: '12px',
-              }}
-            />
-            <Title
-              level={isMobile ? 3 : 2}
-              style={{ color: 'white', margin: 0 }}
-            >
-              Customer Portal
-            </Title>
-          </div>
-          <Title
-            level={isMobile ? 4 : 1}
-            style={{
-              color: 'white',
-              marginBottom: '16px',
-              textAlign: isMobile ? 'center' : 'left',
-            }}
-          >
-            Welcome Back
-          </Title>
-
-          <Text
-            style={{
-              color: 'rgba(255,255,255,0.8)',
-              fontSize: isMobile ? '0.9rem' : '1.1rem',
-              lineHeight: 1.6,
-              textAlign: isMobile ? 'center' : 'left',
-              display: 'block',
-              marginBottom: '24px',
-            }}
-          >
-            Sign in to access your account, track orders, and manage your
-            preferences.
-          </Text>
-
-          <Divider
-            style={{ borderColor: 'rgba(255,255,255,0.2)', margin: '24px 0' }}
-          />
-
-          <div style={{ marginTop: '24px' }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                marginBottom: '20px',
-              }}
-            >
-              <LockOutlined
-                style={{
-                  fontSize: '20px',
-                  marginRight: '15px',
-                  color: '#36cfc9',
-                }}
-              />
-              <div>
-                <Title level={5} style={{ color: 'white', margin: 0 }}>
-                  Secure Access
+            <div className="relative z-10">
+              <div className="mb-6 flex items-center justify-center lg:justify-start">
+                <UserOutlined className="mr-3 text-2xl lg:text-3xl" />
+                <Title level={isMobile ? 3 : 2} className="!m-0 !text-white">
+                  Customer Portal
                 </Title>
-                <Text
-                  style={{
-                    color: 'rgba(255,255,255,0.7)',
-                    fontSize: isMobile ? '0.8rem' : '0.9rem',
-                  }}
-                >
-                  Your data is protected with industry-standard encryption
-                </Text>
               </div>
-            </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                marginBottom: '20px',
-              }}
-            >
-              <UserOutlined
-                style={{
-                  fontSize: '20px',
-                  marginRight: '15px',
-                  color: '#36cfc9',
-                }}
-              />
-              <div>
-                <Title level={5} style={{ color: 'white', margin: 0 }}>
-                  Account Management
-                </Title>
-                <Text
-                  style={{
-                    color: 'rgba(255,255,255,0.7)',
-                    fontSize: isMobile ? '0.8rem' : '0.9rem',
-                  }}
-                >
-                  Manage your orders, addresses, and payment methods
-                </Text>
-              </div>
-            </div>
+              <Title
+                level={isMobile ? 4 : 1}
+                className="!mb-4 !text-white text-center lg:text-left"
+              >
+                Welcome Back
+              </Title>
 
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              <MailOutlined
-                style={{
-                  fontSize: '20px',
-                  marginRight: '15px',
-                  color: '#36cfc9',
-                }}
-              />
-              <div>
-                <Title level={5} style={{ color: 'white', margin: 0 }}>
-                  24/7 Support
-                </Title>
-                <Text
-                  style={{
-                    color: 'rgba(255,255,255,0.7)',
-                    fontSize: isMobile ? '0.8rem' : '0.9rem',
-                  }}
-                >
-                  Get help whenever you need it from our support team
-                </Text>
+              <p className="mb-6 block text-center text-sm leading-relaxed text-white lg:text-left lg:text-lg">
+                Sign in to access your account, track orders, and manage your
+                preferences.
+              </p>
+
+              <Divider className="!my-6 !border-white/20" />
+
+              <div className="mt-6 space-y-5">
+                {[
+                  {
+                    icon: (
+                      <LockOutlined className="mr-4 text-xl text-[#36cfc9]" />
+                    ),
+                    title: 'Secure Access',
+                    desc: 'Your data is protected with industry-standard encryption',
+                  },
+                  {
+                    icon: (
+                      <UserOutlined className="mr-4 text-xl text-[#36cfc9]" />
+                    ),
+                    title: 'Account Management',
+                    desc: 'Manage your orders, addresses, and payment methods',
+                  },
+                  {
+                    icon: (
+                      <MailOutlined className="mr-4 text-xl text-[#36cfc9]" />
+                    ),
+                    title: '24/7 Support',
+                    desc: 'Get help whenever you need it from our support team',
+                  },
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center">
+                    {item.icon}
+                    <div>
+                      <Title level={5} className="!m-0 !text-white">
+                        {item.title}
+                      </Title>
+                      <p className="text-xs text-white lg:text-sm">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Panel - Login Form */}
-      <div
-        style={{
-          flex: isMobile ? '0 0 auto' : 1,
-          display: 'flex',
-          alignItems: isMobile ? 'flex-start' : 'center',
-          justifyContent: 'center',
-          padding: isMobile ? '20px 16px' : '20px',
-          overflowY: 'auto',
-          maxHeight: isMobile ? 'none' : '100vh',
-        }}
-      >
-        <Card
-          style={{
-            width: '100%',
-            maxWidth: '450px',
-            padding: isMobile ? '24px' : '32px',
-            // boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
+        {/* Right Panel - Login Form */}
+        <div className="flex flex-1 items-start justify-center overflow-y-auto px-4 py-5 lg:items-center lg:px-5 lg:max-h-screen">
+          <Card className="w-full max-w-[450px] !border-none p-6 lg:p-8 shadow-2xl">
+            <div className="mb-8 text-center">
+              <Title level={isMobile ? 3 : 2} className="!mb-2 !text-[#1a2a6c]">
+                Customer Login
+              </Title>
+              <Text className="text-gray-500">
+                Sign in to your account to continue
+              </Text>
+            </div>
 
-            border: 'none',
-          }}
-        >
-          <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-            <Title
-              level={isMobile ? 3 : 2}
-              style={{ color: '#1a2a6c', marginBottom: '8px' }}
-            >
-              Customer Login
-            </Title>
-            <Text style={{ color: '#666' }}>
-              Sign in to your account to continue
-            </Text>
-          </div>
-
-          <Form layout="vertical" onFinish={onFinish}>
-            <Form.Item
-              name="email"
-              label="Email Address"
-              rules={[
-                { required: true, message: 'Email address is required' },
-                {
-                  type: 'email',
-                  message: 'Please enter a valid email address',
-                },
-              ]}
-            >
-              <Input
-                prefix={<MailOutlined style={{ color: '#aaa' }} />}
-                placeholder="your.email@example.com"
-                style={{ padding: '8px 12px' }}
-                size="small"
-              />
-            </Form.Item>
-
-            <Form.Item
-              name="password"
-              label="Password"
-              rules={[
-                { required: true, message: 'Password is required' },
-                { min: 6, message: 'Password must be at least 6 characters' },
-              ]}
-            >
-              <Input.Password
-                prefix={<LockOutlined style={{ color: '#aaa' }} />}
-                placeholder="Enter your password"
-                style={{ padding: '8px 12px' }}
-                size="small"
-              />
-            </Form.Item>
-
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                // marginBottom: '24px',
-              }}
-            >
+            <Form layout="vertical" onFinish={onFinish}>
               <Form.Item
-                name="remember"
-                valuePropName="checked"
-                style={{ marginBottom: 0 }}
+                name="email"
+                label="Email Address"
+                rules={[
+                  { required: true, message: 'Email address is required' },
+                  {
+                    type: 'email',
+                    message: 'Please enter a valid email address',
+                  },
+                ]}
               >
-                <Checkbox>Remember me</Checkbox>
+                <Input
+                  prefix={<MailOutlined className="text-gray-400" />}
+                  placeholder="your.email@example.com"
+                  className="px-3 py-2"
+                />
               </Form.Item>
 
-              <Button
-                type="text"
-                onClick={() => setShowForgotPassword(true)}
-                style={{ color: '#1a2a6c', fontWeight: 500 }}
+              <Form.Item
+                name="password"
+                label="Password"
+                rules={[
+                  { required: true, message: 'Password is required' },
+                  { min: 6, message: 'Password must be at least 6 characters' },
+                ]}
               >
-                Forgot Password?
+                <Input.Password
+                  prefix={<LockOutlined className="text-gray-400" />}
+                  placeholder="Enter your password"
+                  className="px-3 py-2"
+                />
+              </Form.Item>
+
+              <div className="flex items-center justify-between mb-4">
+                <Form.Item
+                  name="remember"
+                  valuePropName="checked"
+                  className="!mb-0"
+                >
+                  <Checkbox>Remember me</Checkbox>
+                </Form.Item>
+
+                <Button
+                  type="text"
+                  onClick={() => setShowForgotPassword(true)}
+                  className="!text-[#1a2a6c] font-medium"
+                >
+                  Forgot Password?
+                </Button>
+              </div>
+
+              <Form.Item>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  loading={isLoading}
+                  block
+                  className="!h-10 !border-none bg-linear-to-r from-[#1a2a6c] to-[#2b5876] hover:opacity-90 transition-opacity"
+                >
+                  Sign In
+                </Button>
+              </Form.Item>
+            </Form>
+
+            <div className="flex items-center justify-between mt-6">
+              <Button
+                icon={<ArrowLeftOutlined />}
+                type="default"
+                onClick={() => router.back()}
+                className="flex items-center !text-[#1a2a6c] font-medium"
+              >
+                Back
+              </Button>
+
+              <Button type="default" onClick={() => setShowRegister(true)}>
+                Create Account
               </Button>
             </div>
 
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={isLoading}
-                block
-                style={{
-                  background:
-                    'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                }}
-              >
-                Sign In
-              </Button>
-            </Form.Item>
-          </Form>
-
-          {/* <Divider style={{ margin: '24px 0' }}>
-            <Text style={{ color: '#999', fontSize: '14px' }}>
-              New to our platform?
-            </Text>
-          </Divider> */}
-
-          <div
-            style={{
-              textAlign: 'center',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            {/* Back Button */}
-            <Button
-              icon={<ArrowLeftOutlined />}
-              type="default"
-              onClick={handleBack}
-              style={{
-                color: '#1a2a6c',
-                fontWeight: 500,
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              Back
-            </Button>
-
-            <Button type="default" onClick={() => setShowRegister(true)}>
-              Create Account
-            </Button>
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: '24px' }}>
-            <Text style={{ color: '#666', fontSize: '14px' }}>
-              By signing in, you agree to our{' '}
-              <Link href="/terms" style={{ color: '#1a2a6c', fontWeight: 500 }}>
-                Terms of Service
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/privacy"
-                style={{ color: '#1a2a6c', fontWeight: 500 }}
-              >
-                Privacy Policy
-              </Link>
-            </Text>
-          </div>
-        </Card>
+            <div className="mt-6 text-center">
+              <Text className="text-xs text-gray-500 lg:text-sm">
+                By signing in, you agree to our{' '}
+                <Link
+                  href="/terms"
+                  className="font-medium text-[#1a2a6c] hover:underline"
+                >
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/privacy"
+                  className="font-medium text-[#1a2a6c] hover:underline"
+                >
+                  Privacy Policy
+                </Link>
+              </Text>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   )

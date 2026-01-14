@@ -88,7 +88,8 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
             style={{ width: '100%', marginBottom: '16px' }}
           >
             <Row align="middle" gutter={[16, 16]}>
-              {/* Product Image */}
+              {/* Product Im
+              age */}
               <Col xs={8} sm={8} lg={8}>
                 <Image
                   src={product.images![0]}
@@ -97,7 +98,6 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
                     width: '100%',
                     height: 'auto',
                     objectFit: 'cover',
-                    borderRadius: '8px',
                   }}
                 />
               </Col>

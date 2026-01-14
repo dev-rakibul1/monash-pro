@@ -317,314 +317,321 @@ const RegisterCom = () => {
       style={{
         display: 'flex',
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%)',
       }}
+      className="auth-layout"
     >
-      {/* Left Panel - Branding & Benefits */}
-      <div
-        style={{
-          flex: 1,
-          background: 'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-          color: 'white',
-          padding: '40px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
+      <div className="lg:flex items-center justify-between box-container">
+        {/* Left Panel - Branding & Benefits */}
         <div
           style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background:
-              'linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)',
+            flex: 1,
+            // background: 'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
+            color: 'white',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            position: 'relative',
+            overflow: 'hidden',
           }}
-        />
-
-        <div style={{ position: 'relative', zIndex: 1 }}>
+          className="hidden lg:!block"
+        >
           <div
-            style={{ display: 'flex', alignItems: 'center', marginBottom: 24 }}
-          >
-            <GlobalOutlined style={{ fontSize: 32, marginRight: 12 }} />
-            <Title
-              level={2}
-              style={{ color: 'white', margin: 0, fontWeight: 600 }}
-            >
-              Customer Portal
-            </Title>
-          </div>
-
-          <Title
-            level={1}
             style={{
-              color: 'white',
-              fontSize: '2.5rem',
-              marginBottom: 20,
-              fontWeight: 700,
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
             }}
-          >
-            Create Your Account
-          </Title>
-
-          <Text
-            style={{
-              color: 'rgba(255,255,255,0.9)',
-              fontSize: '1.1rem',
-              lineHeight: 1.6,
-              display: 'block',
-              marginBottom: 32,
-            }}
-          >
-            Join thousands of satisfied customers who enjoy our premium services
-            and exclusive benefits.
-          </Text>
-
-          <Divider
-            style={{ borderColor: 'rgba(255,255,255,0.2)', margin: '30px 0' }}
           />
 
-          <div style={{ marginTop: 40 }}>
+          <div style={{ position: 'relative', zIndex: 1 }}>
             <div
               style={{
                 display: 'flex',
-                alignItems: 'flex-start',
-                marginBottom: 25,
+                alignItems: 'center',
+                marginBottom: 24,
               }}
             >
-              <CheckCircleOutlined
-                style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
-                }}
-              />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  Fast & Secure Access
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  Quick registration with bank-level security
-                </Text>
-              </div>
+              <GlobalOutlined style={{ fontSize: 32, marginRight: 12 }} />
+              <Title
+                level={2}
+                style={{ color: 'white', margin: 0, fontWeight: 600 }}
+              >
+                Customer Portal
+              </Title>
             </div>
 
-            <div
+            <Title
+              level={1}
               style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                marginBottom: 25,
+                color: 'white',
+                fontSize: '2.5rem',
+                marginBottom: 20,
+                fontWeight: 700,
               }}
             >
-              <CheckCircleOutlined
-                style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
-                }}
-              />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  Personalized Experience
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  Customized services tailored to your preferences
-                </Text>
-              </div>
-            </div>
+              Create Your Account
+            </Title>
 
-            <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-              <CheckCircleOutlined
+            <Text
+              style={{
+                color: 'rgba(255,255,255,0.9)',
+                fontSize: '1.1rem',
+                lineHeight: 1.6,
+                display: 'block',
+                marginBottom: 32,
+              }}
+            >
+              Join thousands of satisfied customers who enjoy our premium
+              services and exclusive benefits.
+            </Text>
+
+            <Divider
+              style={{ borderColor: 'rgba(255,255,255,0.2)', margin: '30px 0' }}
+            />
+
+            <div style={{ marginTop: 40 }}>
+              <div
                 style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  marginBottom: 25,
                 }}
-              />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  24/7 Support
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  Our team is always ready to assist you
-                </Text>
+              >
+                <CheckCircleOutlined
+                  style={{
+                    fontSize: 20,
+                    marginRight: 15,
+                    color: '#36cfc9',
+                    marginTop: 4,
+                  }}
+                />
+                <div>
+                  <Title
+                    level={4}
+                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
+                  >
+                    Fast & Secure Access
+                  </Title>
+                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
+                    Quick registration with bank-level security
+                  </Text>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  marginBottom: 25,
+                }}
+              >
+                <CheckCircleOutlined
+                  style={{
+                    fontSize: 20,
+                    marginRight: 15,
+                    color: '#36cfc9',
+                    marginTop: 4,
+                  }}
+                />
+                <div>
+                  <Title
+                    level={4}
+                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
+                  >
+                    Personalized Experience
+                  </Title>
+                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
+                    Customized services tailored to your preferences
+                  </Text>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+                <CheckCircleOutlined
+                  style={{
+                    fontSize: 20,
+                    marginRight: 15,
+                    color: '#36cfc9',
+                    marginTop: 4,
+                  }}
+                />
+                <div>
+                  <Title
+                    level={4}
+                    style={{ color: 'white', margin: 0, fontWeight: 600 }}
+                  >
+                    24/7 Support
+                  </Title>
+                  <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
+                    Our team is always ready to assist you
+                  </Text>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Panel - Registration Form */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-        }}
-      >
-        <Card
+        {/* Right Panel - Registration Form */}
+        <div
           style={{
-            width: '100%',
-            maxWidth: '450px',
-            padding: '40px 32px',
-            boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-            borderRadius: 16,
-            border: 'none',
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
           }}
-          bodyStyle={{ padding: 0 }}
         >
-          <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <Title
-              level={2}
-              style={{ color: '#1a2a6c', marginBottom: 8, fontWeight: 700 }}
-            >
-              Create Account
-            </Title>
-            <Text style={{ color: '#666', fontSize: 15 }}>
-              Complete these quick steps to join our community
-            </Text>
-          </div>
+          <Card
+            style={{
+              width: '100%',
+              maxWidth: '450px',
+              padding: '40px 32px',
+              boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
 
-          <Steps
-            current={currentStep}
-            items={steps.map(step => ({ title: step.title }))}
-            style={{ marginBottom: 32 }}
-            size="small"
-          />
-
-          <Form
-            form={form}
-            layout="vertical"
-            onFinish={onFinish}
-            requiredMark={false}
-            scrollToFirstError
+              border: 'none',
+            }}
+            bodyStyle={{ padding: 0 }}
           >
-            {steps[currentStep].content}
+            <div style={{ textAlign: 'center', marginBottom: 32 }}>
+              <Title
+                level={2}
+                style={{ color: '#1a2a6c', marginBottom: 8, fontWeight: 700 }}
+              >
+                Create Account
+              </Title>
+              <Text style={{ color: '#666', fontSize: 15 }}>
+                Complete these quick steps to join our community
+              </Text>
+            </div>
+
+            <Steps
+              current={currentStep}
+              items={steps.map(step => ({ title: step.title }))}
+              style={{ marginBottom: 32 }}
+              size="small"
+            />
+
+            <Form
+              form={form}
+              layout="vertical"
+              onFinish={onFinish}
+              requiredMark={false}
+              scrollToFirstError
+            >
+              {steps[currentStep].content}
+
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginTop: 32,
+                }}
+              >
+                {currentStep > 0 ? (
+                  <Button onClick={prevStep} style={{ border: 'none' }}>
+                    Previous
+                  </Button>
+                ) : (
+                  <div />
+                )}
+
+                {currentStep < steps.length - 1 ? (
+                  <Button
+                    type="primary"
+                    onClick={nextStep}
+                    style={{
+                      width: '100%',
+
+                      background:
+                        'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
+                      border: 'none',
+                    }}
+                  >
+                    Next
+                  </Button>
+                ) : (
+                  <Button
+                    type="primary"
+                    htmlType="submit"
+                    loading={loading}
+                    style={{
+                      background:
+                        'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
+                      border: 'none',
+                    }}
+                  >
+                    Complete Registration
+                  </Button>
+                )}
+              </div>
+            </Form>
 
             <div
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                marginTop: 32,
-              }}
-            >
-              {currentStep > 0 ? (
-                <Button onClick={prevStep} style={{ border: 'none' }}>
-                  Previous
-                </Button>
-              ) : (
-                <div />
-              )}
-
-              {currentStep < steps.length - 1 ? (
-                <Button
-                  type="primary"
-                  onClick={nextStep}
-                  style={{
-                    width: '100%',
-
-                    background:
-                      'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                    border: 'none',
-                  }}
-                >
-                  Next
-                </Button>
-              ) : (
-                <Button
-                  type="primary"
-                  htmlType="submit"
-                  loading={loading}
-                  style={{
-                    background:
-                      'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                    border: 'none',
-                  }}
-                >
-                  Complete Registration
-                </Button>
-              )}
-            </div>
-          </Form>
-
-          <div
-            style={{
-              textAlign: 'center',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginTop: '25px',
-            }}
-          >
-            {/* Back Button */}
-            <Button
-              icon={<ArrowLeftOutlined />}
-              type="default"
-              onClick={() => setShowLogin(true)}
-              style={{
-                color: '#1a2a6c',
-                fontWeight: 500,
+                textAlign: 'center',
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: 'space-between',
+                marginTop: '25px',
               }}
             >
-              Back
-            </Button>
+              {/* Back Button */}
+              <Button
+                icon={<ArrowLeftOutlined />}
+                type="default"
+                onClick={() => setShowLogin(true)}
+                style={{
+                  color: '#1a2a6c',
+                  fontWeight: 500,
+                  display: 'flex',
+                  alignItems: 'center',
+                }}
+              >
+                Back
+              </Button>
 
-            <div style={{ textAlign: 'center' }}>
-              <Text style={{ color: '#666', fontSize: 14 }}>
-                Already have an account?{' '}
-                <Button
-                  type="text"
-                  onClick={() => setShowLogin(true)}
-                  style={{
-                    color: '#1a2a6c',
-                    fontWeight: 600,
-                    textDecoration: 'underline',
-                  }}
+              <div style={{ textAlign: 'center' }}>
+                <Text style={{ color: '#666', fontSize: 14 }}>
+                  Already have an account?{' '}
+                  <Button
+                    type="text"
+                    onClick={() => setShowLogin(true)}
+                    style={{
+                      color: '#1a2a6c',
+                      fontWeight: 600,
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Sign In
+                  </Button>
+                </Text>
+              </div>
+            </div>
+
+            {/* <Divider style={{ margin: '32px 0 24px' }} /> */}
+
+            <div style={{ textAlign: 'center', marginTop: '24px' }}>
+              <Text style={{ color: '#666', fontSize: '14px' }}>
+                By signing in, you agree to our{' '}
+                <Link
+                  href="/terms"
+                  style={{ color: '#1a2a6c', fontWeight: 500 }}
                 >
-                  Sign In
-                </Button>
+                  Terms of Service
+                </Link>{' '}
+                and{' '}
+                <Link
+                  href="/privacy"
+                  style={{ color: '#1a2a6c', fontWeight: 500 }}
+                >
+                  Privacy Policy
+                </Link>
               </Text>
             </div>
-          </div>
-
-          {/* <Divider style={{ margin: '32px 0 24px' }} /> */}
-
-          <div style={{ textAlign: 'center', marginTop: '24px' }}>
-            <Text style={{ color: '#666', fontSize: '14px' }}>
-              By signing in, you agree to our{' '}
-              <Link href="/terms" style={{ color: '#1a2a6c', fontWeight: 500 }}>
-                Terms of Service
-              </Link>{' '}
-              and{' '}
-              <Link
-                href="/privacy"
-                style={{ color: '#1a2a6c', fontWeight: 500 }}
-              >
-                Privacy Policy
-              </Link>
-            </Text>
-          </div>
-        </Card>
+          </Card>
+        </div>
       </div>
     </div>
   )

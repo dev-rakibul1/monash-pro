@@ -97,7 +97,6 @@ const MesageInfo = ({ open, setOpen }: Props) => {
                     width: '100%',
                     height: 'auto',
                     objectFit: 'cover',
-                    borderRadius: '8px',
                   }}
                 />
               </Col>

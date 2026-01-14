@@ -72,7 +72,6 @@ const HomeProductDetailsPage = ({ product }: Props) => {
               width: '100%',
               maxWidth: '400px',
               height: 'auto',
-              borderRadius: '8px',
             }}
           />
         </Col>

@@ -229,7 +229,7 @@ const ResetPasswordCom = () => {
             maxWidth: 500,
             padding: '40px 32px',
             boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-            borderRadius: 16,
+
             border: 'none',
           }}
           bodyStyle={{ padding: 0 }}
