@@ -15,9 +15,9 @@ interface LoginPayload {
 }
 
 export const customerApi = baseApi.injectEndpoints({
-  endpoints: (build) => ({
+  endpoints: build => ({
     registerCustomer: build.mutation<void, RegisterPayload>({
-      query: (payload) => ({
+      query: payload => ({
         url: `${CUSTOMER_URL}/create-web-customer`,
         method: 'POST',
         body: payload,
@@ -26,7 +26,7 @@ export const customerApi = baseApi.injectEndpoints({
     }),
 
     loginCustomer: build.mutation<void, LoginPayload>({
-      query: (payload) => {
+      query: payload => {
         //console.log('from customer apis slice', payload)
         return {
           url: `${CUSTOMER_URL}/customer-login`,

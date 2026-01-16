@@ -1,5 +1,7 @@
 'use client'
-import { getRTKErrorMessage } from '@/utils/rtkError'
+import { useRegisterCustomerMutation } from '@/redux/APIs/customers/customerAPIs'
+import { IRegister } from '@/types/type.customer'
+import { useNotification } from '@/utils/Notify'
 import {
   ArrowLeftOutlined,
   CheckCircleOutlined,
@@ -20,7 +22,6 @@ import {
   Divider,
   Form,
   Input,
-  message,
   Row,
   Steps,
   Typography,
@@ -31,34 +32,60 @@ import { useState } from 'react'
 import LoginCom from './LoginCom'
 const { Title, Text } = Typography
 const RegisterCom = () => {
+  const { openNotification } = useNotification()
   const router = useRouter()
-  const [loading, setLoading] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [form] = Form.useForm()
   const [showLogin, setShowLogin] = useState<boolean>(false)
-  // এটি আপনার কাঙ্ক্ষিত ফাংশন যা সব ডাটা কনসোল করবে
-  const onFinish = async (values: any) => {
-    // এখানে আপনার সব ডাটা (FirstName থেকে Terms পর্যন্ত) একসাথে কনসোল হবে
-    console.log('Final All Form Data:', values)
-    setLoading(true)
+  const [registerCustomer, { isLoading }] = useRegisterCustomerMutation()
+
+  const onFinish = async (values: IRegister) => {
+    const { confirm, terms, file, ...payload } = values
+    const formData = new FormData()
+
+    // send file ONLY if present
+    if (file) {
+      formData.append('file', file)
+    }
+    formData.append('data', JSON.stringify(payload))
+
+    // console.log([...formData.entries()]) // debugging
+
     try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        throw new Error(data.message || 'Registration failed')
+      // @ts-ignore
+      const res = await registerCustomer(formData)
+
+      console.log('response', res)
+
+      if (res?.data) {
+        openNotification({
+          type: 'success',
+          title: 'Registration successful!',
+          message: 'Welcome to our platform.',
+        })
       }
-      message.success('Registration successful! Welcome to our platform.')
-      router.push('/login')
-    } catch (error) {
-      message.error(getRTKErrorMessage(error!))
-    } finally {
-      setLoading(false)
+
+      router.push('/')
+    } catch (err) {
+      const rtkError = err as {
+        status?: number
+        data?: { message?: string }
+        error?: string
+      }
+
+      const errorMessage =
+        rtkError.data?.message ||
+        rtkError.error ||
+        'Something went wrong. Please try again.'
+
+      openNotification({
+        type: 'error',
+        title: 'Registration failed!',
+        message: errorMessage,
+      })
     }
   }
+
   const nextStep = async () => {
     try {
       const fields = steps[currentStep].fields
@@ -132,11 +159,11 @@ const RegisterCom = () => {
     },
     {
       title: 'Contact',
-      fields: ['phone', 'company'],
+      fields: ['phoneNo', 'company'],
       content: (
         <>
           <Form.Item
-            name="phone"
+            name="phoneNo"
             label="Phone Number"
             rules={[
               { required: true },
@@ -165,7 +192,7 @@ const RegisterCom = () => {
         <>
           <Alert
             message="Password Requirements"
-            description="Uppercase, lowercase, number, and min 8 characters"
+            description="Password min 8 characters"
             type="info"
             showIcon
             className="mb-6"
@@ -173,11 +200,7 @@ const RegisterCom = () => {
           <Form.Item
             name="password"
             label="Password"
-            rules={[
-              { required: true },
-              { min: 8 },
-              { pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/ },
-            ]}
+            rules={[{ required: true }, { min: 8 }]}
             hasFeedback
           >
             <Input.Password
@@ -234,9 +257,9 @@ const RegisterCom = () => {
   ]
   return (
     <div className="auth-layout flex min-h-screen">
-      <div className="box-container flex items-center justify-center  ">
+      <div className="box-container flex items-center justify-center  space-x-5  ">
         {/* Left Panel - Branding & Benefits (Design exactly same as yours) */}
-        <div className="hidden lg:!block bg-green-300">
+        <div className="hidden lg:!block w-full max-w-[450px]">
           <div className="relative flex-1 flex-col justify-center overflow-hidden text-white ">
             <div className="absolute inset-0 pointer-events-none" />
             <div className="relative z-10">
@@ -287,7 +310,7 @@ const RegisterCom = () => {
           </div>
         </div>
         {/* Right Panel - Registration Form (Design exactly same as yours) */}
-        <div className="bg-red-300">
+        <div className="">
           <Card
             className="w-full max-w-[450px] !border-none shadow-2xl"
             styles={{ body: { padding: '40px 32px' } }}
@@ -303,9 +326,10 @@ const RegisterCom = () => {
             <Steps
               current={currentStep}
               items={steps.map(step => ({ title: step.title }))}
-              className="mb-8"
               size="small"
             />
+            <br />
+            <br />
             <Form
               form={form}
               layout="vertical"
@@ -342,7 +366,7 @@ const RegisterCom = () => {
                   htmlType={
                     currentStep === steps.length - 1 ? 'submit' : 'button'
                   }
-                  loading={loading}
+                  loading={isLoading}
                   className="flex-1 !border-none bg-linear-to-r from-[#1a2a6c] to-[#2b5876] hover:opacity-90"
                 >
                   {currentStep < steps.length - 1

@@ -90,24 +90,26 @@ const LoginCom = () => {
 
   return (
     <div className="auth-layout flex min-h-screen">
-      <div className="box-container flex w-full items-center justify-center">
+      <div className="box-container flex w-full items-center justify-center space-x-5">
         {/* Left Panel - Branding & Welcome Message */}
-        <div className="hidden lg:!block bg-orange-300">
+        <div className="hidden lg:!block w-full max-w-[450px]">
           <div className="relative flex-1 flex-col justify-center overflow-hidden text-white lg:flex ">
             {/* Background Overlay */}
             <div className="absolute inset-0 opacity-10 bg-cover bg-center" />
 
             <div className="relative z-10">
               <div className="mb-3 flex items-center justify-center lg:justify-start">
-                <UserOutlined className="mr-3 text-2xl lg:text-3xl" />
-                <h4 className="m-0 text-white">Customer Portal</h4>
+                <UserOutlined className="mr-3 text-xl" />
+                <h4 className="m-0 font-semibold text-white">
+                  Customer Portal
+                </h4>
               </div>
 
-              <h2 className="mb-2 text-white text-center lg:text-left">
+              <h2 className="mr-3 text-2xl lg:text-3xl text-white">
                 Welcome Back
               </h2>
 
-              <p className="mb-6 block text-center text-sm leading-relaxed text-white lg:text-left ">
+              <p className="mb- leading-relaxed text-white">
                 Sign in to access your account, track orders, and manage your
                 preferences.
               </p>
@@ -156,8 +158,8 @@ const LoginCom = () => {
         </div>
 
         {/* Right Panel - Login Form */}
-        <div className="bg-pink-300">
-          <Card className="w-full max-w-[450px] !border-none p-6 lg:p-8 shadow-2xl">
+        <div className="">
+          <Card className="w-full max-w-[450px] !border-none shadow-2xl">
             <div className="mb-8 text-center">
               <Title level={isMobile ? 3 : 2} className="!mb-2 !text-[#1a2a6c]">
                 Customer Login

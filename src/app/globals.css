@@ -192,6 +192,7 @@ a {
 /* register-layout */
 .auth-layout {
   position: relative;
+  z-index: 1;
 }
 
 .auth-layout::before {
@@ -200,4 +201,6 @@ a {
   width: 50%;
   height: 100%;
   background: linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%);
+  /* opacity: 0.5; */
+  z-index: -1;
 }

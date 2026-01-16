@@ -54,7 +54,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
     }, 2000)
   }
 
-  console.log(products)
+  // console.log(products)
 
   const features = [
     { icon: <RocketOutlined />, text: 'Free shipping over $50' },
