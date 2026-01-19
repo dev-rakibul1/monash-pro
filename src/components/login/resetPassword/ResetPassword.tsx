@@ -8,16 +8,7 @@ import {
   SecurityScanOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import {
-  Alert,
-  Button,
-  Card,
-  Divider,
-  Form,
-  Input,
-  Typography,
-  message,
-} from 'antd'
+import { Alert, Button, Card, Form, Input, Typography, message } from 'antd'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
@@ -26,11 +17,8 @@ const { Title, Text } = Typography
 const ResetPasswordCom = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-  // const token = searchParams.get('token')
-  const email = searchParams!.get('email')
+  const email = searchParams?.get('email')
   const isLoading = false
-
-  //  const [resetPassword, { isLoading }] = useResetPasswordMutation()
 
   const onFinish = async (values: {
     password: string
@@ -41,11 +29,7 @@ const ResetPasswordCom = () => {
     }
 
     try {
-      // await resetPassword({
-      //   token: searchParams.get('token')!,
-      //   password: values.password,
-      // }).unwrap()   // 🔥 এইটা সবচেয়ে গুরুত্বপূর্ণ
-
+      // Simulate API call or use your mutation here
       message.success('Password reset successful')
       router.push('/login')
     } catch (error) {
@@ -54,311 +38,182 @@ const ResetPasswordCom = () => {
   }
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%)',
-      }}
-    >
-      {/* Left Panel - Branding & Information */}
-      <div
-        style={{
-          flex: 1,
-          background: 'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-          color: 'white',
-          padding: '60px 40px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background:
-              'linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%)',
-          }}
-        />
+    <div className="auth-layout flex min-h-screen">
+      <div className="box-container flex w-full items-center justify-center space-x-5">
+        {/* Left Panel - Branding & Information */}
+        <div className="hidden lg:!block w-full max-w-[450px]">
+          {/* Decorative Overlay */}
+          <div className="absolute inset-0 bg-[linear-gradient(45deg,rgba(255,255,255,0.1)_0%,rgba(255,255,255,0.05)_100%)]" />
 
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div
-            style={{ display: 'flex', alignItems: 'center', marginBottom: 30 }}
-          >
-            <GlobalOutlined style={{ fontSize: 32, marginRight: 12 }} />
-            <Title
-              level={2}
-              style={{ color: 'white', margin: 0, fontWeight: 600 }}
-            >
-              Secure Reset
-            </Title>
-          </div>
-
-          <Title
-            level={1}
-            style={{
-              color: 'white',
-              fontSize: '2.5rem',
-              marginBottom: 20,
-              fontWeight: 700,
-            }}
-          >
-            Reset Your Password
-          </Title>
-
-          <Text
-            style={{
-              color: 'rgba(255,255,255,0.9)',
-              fontSize: '1.1rem',
-              lineHeight: 1.6,
-              display: 'block',
-              marginBottom: 32,
-            }}
-          >
-            Create a new strong password to secure your account. Make sure its
-            unique and not used elsewhere.
-          </Text>
-
-          <Divider
-            style={{ borderColor: 'rgba(255,255,255,0.2)', margin: '30px 0' }}
-          />
-
-          <div style={{ marginTop: 40 }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                marginBottom: 25,
-              }}
-            >
-              <UserOutlined
-                style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
-                }}
-              />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  Strong Password Requirements
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  Use at least 8 characters with a mix of letters, numbers, and
-                  symbols
-                </Text>
-              </div>
+          <div className="relative z-10 max-w-lg mx-auto">
+            <div className="mb-2 flex items-center">
+              <GlobalOutlined className="mr-3 text-xl text-white" />
+              <h4 className="m-0 font-semibold text-white">Secure Reset</h4>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                marginBottom: 25,
-              }}
-            >
-              <LockOutlined
-                style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
-                }}
-              />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  Account Security
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  Your new password will be encrypted and stored securely
-                </Text>
-              </div>
-            </div>
+            <h2 className="mr-3 text-2xl lg:text-3xl text-white">
+              Reset Your Password
+            </h2>
 
-            <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-              <UserOutlined
-                style={{
-                  fontSize: 20,
-                  marginRight: 15,
-                  color: '#36cfc9',
-                  marginTop: 4,
-                }}
+            <p className="mb- leading-relaxed text-white">
+              Create a new strong password to secure your account. Make sure
+              it's unique and not used elsewhere.
+            </p>
+
+            <div className="mt-10 space-y-8">
+              <FeatureItem
+                icon={<UserOutlined className="mt-1 text-xl text-[#36cfc9]" />}
+                title="Strong Password Requirements"
+                desc="Use at least 8 characters with a mix of letters, numbers, and symbols"
               />
-              <div>
-                <Title
-                  level={4}
-                  style={{ color: 'white', margin: 0, fontWeight: 600 }}
-                >
-                  Immediate Access
-                </Title>
-                <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
-                  You will be able to login immediately after resetting your
-                  password
-                </Text>
-              </div>
+
+              <FeatureItem
+                icon={<LockOutlined className="mt-1 text-xl text-[#36cfc9]" />}
+                title="Account Security"
+                desc="Your new password will be encrypted and stored securely"
+              />
+
+              <FeatureItem
+                icon={<UserOutlined className="mt-1 text-xl text-[#36cfc9]" />}
+                title="Immediate Access"
+                desc="You will be able to login immediately after resetting your password"
+              />
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Panel - Reset Password Form */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-        }}
-      >
-        <Card
-          style={{
-            width: '100%',
-            maxWidth: 500,
-            padding: '40px 32px',
-            boxShadow: '0 10px 40px rgba(0,0,0,0.1)',
-
-            border: 'none',
-          }}
-          bodyStyle={{ padding: 0 }}
-        >
-          {/* Back Button */}
-          <Button
-            icon={<ArrowLeftOutlined />}
-            type="text"
-            onClick={() => router.back()}
-            style={{
-              color: '#1a2a6c',
-              fontWeight: 500,
-              marginBottom: 24,
-              padding: 0,
-            }}
+        {/* Right Panel - Reset Password Form */}
+        <div className="">
+          <Card
+            className="w-full max-w-[450px] !border-none shadow-2xl"
+            styles={{ body: { padding: '40px 32px' } }}
           >
-            Back
-          </Button>
-
-          {/* Header */}
-          <div style={{ textAlign: 'center', marginBottom: 32 }}>
-            <SecurityScanOutlined
-              style={{
-                fontSize: 48,
-                color: '#1a2a6c',
-                marginBottom: 16,
-              }}
-            />
-            <Title
-              level={3}
-              style={{ color: '#1a2a6c', marginBottom: 8, fontWeight: 700 }}
+            {/* Back Button */}
+            <Button
+              icon={<ArrowLeftOutlined />}
+              type="text"
+              onClick={() => router.back()}
+              className="!mb-6 !p-0 font-medium !text-[#1a2a6c] hover:!bg-transparent"
             >
-              Reset Your Password
-            </Title>
-            <Text style={{ color: '#666', fontSize: 15 }}>
-              Enter your new password below
-            </Text>
-            {email && (
-              <Alert
-                message={
-                  <span>
-                    Resetting password for: <strong>{email}</strong>
-                  </span>
-                }
-                type="info"
-                showIcon
-                style={{
-                  marginTop: 16,
-                }}
-              />
-            )}
-          </div>
+              Back
+            </Button>
 
-          {/* Password Form */}
-          <Form layout="vertical" onFinish={onFinish}>
-            <Form.Item
-              name="password"
-              label="New Password"
-              rules={[
-                { required: true, message: 'Please enter your new password' },
-                { min: 6, message: 'Password must be at least 6 characters' },
-              ]}
-              style={{ marginBottom: 24 }}
-            >
-              <Input.Password
-                placeholder="Enter new password"
-                size="large"
-                prefix={<LockOutlined />}
-              />
-            </Form.Item>
+            {/* Header */}
+            <div className="mb-8 text-center">
+              <SecurityScanOutlined className="mb-4 text-5xl text-[#1a2a6c]" />
+              <Title level={3} className="!mb-2 !font-bold !text-[#1a2a6c]">
+                Reset Your Password
+              </Title>
+              <Text className="text-[15px] text-gray-500">
+                Create a strong new password below to complete the reset and
+                restore your account access.{' '}
+              </Text>
+              {email && (
+                <Alert
+                  message={
+                    <span>
+                      Resetting password for: <strong>{email}</strong>
+                    </span>
+                  }
+                  type="info"
+                  showIcon
+                  className="mt-4"
+                />
+              )}
+            </div>
 
-            <Form.Item
-              name="confirmPassword"
-              label="Confirm Password"
-              rules={[
-                { required: true, message: 'Please confirm your password' },
-                { min: 6, message: 'Password must be at least 6 characters' },
-                ({ getFieldValue }) => ({
-                  validator(_, value) {
-                    if (!value || getFieldValue('password') === value) {
-                      return Promise.resolve()
-                    }
-                    return Promise.reject(new Error('Passwords do not match'))
-                  },
-                }),
-              ]}
-              style={{ marginBottom: 24 }}
-            >
-              <Input.Password
-                placeholder="Re-enter new password"
-                size="large"
-                prefix={<LockOutlined />}
-              />
-            </Form.Item>
-
-            <Form.Item style={{ marginBottom: 16 }}>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={isLoading}
-                size="large"
-                block
-                style={{
-                  background:
-                    'linear-gradient(135deg, #1a2a6c 0%, #2b5876 100%)',
-                  border: 'none',
-
-                  height: 44,
-                  fontWeight: 600,
-                }}
+            {/* Password Form */}
+            <Form layout="vertical" onFinish={onFinish}>
+              <Form.Item
+                name="password"
+                label="New Password"
+                rules={[
+                  { required: true, message: 'Please enter your new password' },
+                  { min: 6, message: 'Password must be at least 6 characters' },
+                ]}
+                className="mb-6"
               >
-                Reset Password
-              </Button>
-            </Form.Item>
-          </Form>
+                <Input.Password
+                  placeholder="Enter new password"
+                  size="large"
+                  prefix={<LockOutlined className="text-gray-400" />}
+                />
+              </Form.Item>
 
-          {/* Support Link */}
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              Having trouble?{' '}
-              <Link href="/support" style={{ color: '#1a2a6c' }}>
-                Contact Support
-              </Link>
-            </Text>
-          </div>
-        </Card>
+              <Form.Item
+                name="confirmPassword"
+                label="Confirm Password"
+                rules={[
+                  { required: true, message: 'Please confirm your password' },
+                  { min: 6, message: 'Password must be at least 6 characters' },
+                  ({ getFieldValue }) => ({
+                    validator(_, value) {
+                      if (!value || getFieldValue('password') === value) {
+                        return Promise.resolve()
+                      }
+                      return Promise.reject(new Error('Passwords do not match'))
+                    },
+                  }),
+                ]}
+                className="mb-6"
+              >
+                <Input.Password
+                  placeholder="Re-enter new password"
+                  size="large"
+                  prefix={<LockOutlined className="text-gray-400" />}
+                />
+              </Form.Item>
+
+              <Form.Item className="mb-4">
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  loading={isLoading}
+                  size="large"
+                  block
+                  className="h-11 !border-none font-semibold !bg-[linear-gradient(135deg,#1a2a6c_0%,#2b5876_100%)]"
+                >
+                  Reset Password
+                </Button>
+              </Form.Item>
+            </Form>
+
+            {/* Support Link */}
+            <div className="mt-8 text-center">
+              <Text type="secondary" className="text-xs">
+                Having trouble?{' '}
+                <Link
+                  href="/support"
+                  className="font-medium text-[#1a2a6c] hover:underline"
+                >
+                  Contact Support
+                </Link>
+              </Text>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   )
 }
+
+// Internal Helper Component for clean features list
+const FeatureItem = ({
+  icon,
+  title,
+  desc,
+}: {
+  icon: any
+  title: string
+  desc: string
+}) => (
+  <div className="flex items-start gap-4 text-white">
+    {icon}
+    <div>
+      <h2 className="!m-0 !font-semibold !text-white">{title}</h2>
+      <p className="text-white/80">{desc}</p>
+    </div>
+  </div>
+)
 
 export default ResetPasswordCom
