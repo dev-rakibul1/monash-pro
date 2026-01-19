@@ -9,7 +9,7 @@ import {
   MailOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { Button, Card, Checkbox, Divider, Form, Input, Typography } from 'antd'
+import { Button, Card, Checkbox, Form, Input, Typography } from 'antd'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -113,8 +113,6 @@ const LoginCom = () => {
                 Sign in to access your account, track orders, and manage your
                 preferences.
               </p>
-
-              <Divider className="!my-6 !border-white/20" />
 
               <div className="mt-6 space-y-5">
                 {[

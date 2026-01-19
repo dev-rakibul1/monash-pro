@@ -19,7 +19,6 @@ import {
   Card,
   Checkbox,
   Col,
-  Divider,
   Form,
   Input,
   Row,
@@ -255,6 +254,7 @@ const RegisterCom = () => {
       ),
     },
   ]
+
   return (
     <div className="auth-layout flex min-h-screen">
       <div className="box-container flex items-center justify-center  space-x-5  ">
@@ -276,7 +276,6 @@ const RegisterCom = () => {
                 Join thousands of satisfied customers who enjoy our premium
                 services and exclusive benefits.
               </p>
-              <Divider className="!my-8 !border-white/20" />
               <div className="mt-10 space-y-6">
                 {[
                   {
