@@ -42,14 +42,14 @@ export default function OTPStep({
         <Title level={3} className="!mb-2 !font-bold !text-[#1a2a6c]">
           Verification Code
         </Title>
-        <Text className="text-[15px] text-gray-500">
+        <p className="text-[15px] text-gray-500">
           We've sent a code to your email. Please enter it below to continue.{' '}
           <br />
           <Space className="mt-2">
             <MailOutlined className="text-gray-400" />
             <b className="text-[#1a2a6c]">{maskedEmail}</b>
           </Space>
-        </Text>
+        </p>
       </div>
 
       <Form

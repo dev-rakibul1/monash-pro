@@ -134,6 +134,10 @@ const ResetPasswordCom = ({ identifier }: { identifier?: string }) => {
               <Title level={3} className="!mb-2 !font-bold !text-[#1a2a6c]">
                 Reset Your Password
               </Title>
+              <p className="text-[15px] text-gray-500 py-2">
+                Create a strong new password below to complete the reset and
+                restore your account access.
+              </p>
               <Alert
                 message={
                   <span>
