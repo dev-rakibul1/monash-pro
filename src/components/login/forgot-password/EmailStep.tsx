@@ -31,7 +31,7 @@ export default function EmailStep({ onFinish, loading }: any) {
         >
           <Input
             prefix={<MailOutlined className="text-gray-400" />}
-            placeholder="your.email@example.com"
+            placeholder="Email/Phone"
             size="large"
           />
         </Form.Item>
