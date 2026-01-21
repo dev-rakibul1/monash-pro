@@ -9,7 +9,7 @@ const TriggerMenuSignArea = () => {
   const router = useRouter()
 
   const handleRediriectLoginpage = () => {
-    router.push('/login')
+    router.push('/auth')
   }
   // const handleRediriectRegisterPage = () => {
   //   router.push('/register')

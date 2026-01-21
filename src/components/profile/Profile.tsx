@@ -36,7 +36,7 @@ const Profile: React.FC<IProps> = ({ image }) => {
     {
       key: 'logout',
       label: isLoading ? (
-        <Spin size='small' className='flex items-center justify-center' />
+        <Spin size="small" className="flex items-center justify-center" />
       ) : (
         'Logout'
       ),
@@ -44,7 +44,7 @@ const Profile: React.FC<IProps> = ({ image }) => {
     },
   ]
 
-  const handleMenuClick: MenuProps['onClick'] = async (e) => {
+  const handleMenuClick: MenuProps['onClick'] = async e => {
     switch (e.key) {
       case 'logout':
         try {
@@ -57,7 +57,7 @@ const Profile: React.FC<IProps> = ({ image }) => {
             message: 'You have successfully logged out.',
           })
 
-          router.push('/login')
+          router.push('/auth')
         } catch (err) {
           console.error(err)
           openNotification({
@@ -80,7 +80,7 @@ const Profile: React.FC<IProps> = ({ image }) => {
 
   return (
     <Dropdown menu={{ items, onClick: handleMenuClick }}>
-      <a onClick={(e) => e.preventDefault()}>
+      <a onClick={e => e.preventDefault()}>
         {image && !imgError ? (
           <Avatar
             src={
@@ -88,7 +88,7 @@ const Profile: React.FC<IProps> = ({ image }) => {
                 width={300}
                 height={300}
                 src={image}
-                alt='avatar'
+                alt="avatar"
                 onError={() => setImgError(true)}
               />
             }

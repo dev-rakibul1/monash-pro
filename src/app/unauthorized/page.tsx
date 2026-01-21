@@ -50,7 +50,7 @@ const UnauthorizedPage = () => {
         {/* Action Buttons */}
         <div className="flex flex-col gap-3">
           <button
-            onClick={() => router.push('/login')}
+            onClick={() => router.push('/auth')}
             className="group relative w-full py-4 bg-slate-900 text-white text-[10px] font-bold uppercase tracking-[0.3em] rounded-sm overflow-hidden transition-all active:scale-[0.98] shadow-lg shadow-slate-200"
           >
             <span className="relative z-10 flex items-center justify-center gap-2">

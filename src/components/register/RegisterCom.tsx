@@ -62,7 +62,7 @@ const RegisterCom = () => {
       }
 
       message.success('Registration successful! Welcome to our platform.')
-      router.push('/login')
+      router.push('/auth')
     } catch (error) {
       openNotification({
         type: 'error',
@@ -335,7 +335,7 @@ const RegisterCom = () => {
                   value
                     ? Promise.resolve()
                     : Promise.reject(
-                        new Error('You must accept the terms and conditions')
+                        new Error('You must accept the terms and conditions'),
                       ),
               },
             ]}
@@ -636,7 +636,7 @@ const RegisterCom = () => {
             <Text style={{ color: '#666', fontSize: 14 }}>
               Already have an account?{' '}
               <Link
-                href="/login"
+                href="/auth"
                 style={{
                   color: '#1a2a6c',
                   fontWeight: 600,
