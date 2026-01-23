@@ -50,12 +50,10 @@ const CustomerDashboardHome = () => {
         ].map((item, i) => (
           <div
             key={i}
-            className={`rounded-sm p-6 bg-gradient-to-br ${item.color} border border-gray-100 shadow-md hover:shadow-lg transition duration-300 flex flex-col justify-between`}
+            className={`rounded-sm p-6 bg-gradient-to-br ${item.color} border border-gray-100   hover:  transition duration-300 flex flex-col justify-between`}
           >
             <div className="flex justify-between items-center mb-4">
-              <div className="p-3 bg-white rounded-sm shadow-sm">
-                {item.icon}
-              </div>
+              <div className="p-3 bg-white rounded-sm  ">{item.icon}</div>
               <span className="text-gray-500 text-sm font-medium">Now</span>
             </div>
 
@@ -73,7 +71,7 @@ const CustomerDashboardHome = () => {
       </section>
 
       {/* ===== CTA Section ===== */}
-      <section className="mt-14 bg-white rounded-sm shadow-sm border border-gray-100 p-8 sm:p-10 text-center">
+      <section className="mt-14 bg-white rounded-sm   border border-gray-100 p-8 sm:p-10 text-center">
         <h2 className="text-2xl sm:text-3xl font-semibold text-green-700 mb-3">
           Enjoy a Seamless Shopping Experience 🌱
         </h2>

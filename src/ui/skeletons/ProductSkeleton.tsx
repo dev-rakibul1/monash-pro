@@ -1,7 +1,7 @@
 // components/ui/skeletons/ProductSkeleton.tsx
 const ProductSkeleton = () => {
   return (
-    <div className="border border-gray-100 rounded-2xl overflow-hidden shadow-sm animate-pulse">
+    <div className="border border-gray-100 rounded-sm overflow-hidden   animate-pulse">
       {/* Image Placeholder */}
       <div className="aspect-[4/3] bg-gray-200 w-full" />
 

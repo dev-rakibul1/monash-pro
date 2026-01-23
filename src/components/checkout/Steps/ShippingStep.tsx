@@ -89,14 +89,14 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
   const isFormComplete = Boolean(selectedAddressId && selectedTimeSlot)
 
   return (
-    <div className='space-y-3'>
-      <div className='flex justify-between items-center mb-1'>
-        <h2 className='text-base font-semibold text-gray-900'>
+    <div className="space-y-3">
+      <div className="flex justify-between items-center mb-1">
+        <h2 className="text-base font-semibold text-gray-900">
           Select Shipping Address
         </h2>
         <Button
-          size='large'
-          className='hidden md:inline-flex text-gray-600 border-gray-300 shadow-sm'
+          size="large"
+          className="hidden md:inline-flex text-gray-600 border-gray-300  "
           disabled
           icon={<ArrowLeftOutlined />}
         >
@@ -104,8 +104,8 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
         </Button>
       </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        {shippingAddressList?.map((addr) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {shippingAddressList?.map(addr => (
           <AddressSelector
             key={addr.id}
             address={addr}
@@ -116,52 +116,52 @@ const ShippingStep: React.FC<ShippingStepProps> = ({
       </div>
 
       <Button
-        size='large'
-        type='dashed'
-        className='w-full sm:w-auto border-blue-500 text-blue-500 hover:!border-blue-600 hover:!text-blue-600 font-semibold'
+        size="large"
+        type="dashed"
+        className="w-full sm:w-auto border-blue-500 text-blue-500 hover:!border-blue-600 hover:!text-blue-600 font-semibold"
         icon={<HeartOutlined />}
         onClick={() => setIsModalVisible(true)}
       >
         Add New Address
       </Button>
 
-      <h2 className='text-base font-semibold text-gray-900'>Date & Time</h2>
-      <div className='shadow-sm border border-gray-100 rounded-sm p-4'>
-        <div className='flex flex-col sm:flex-row gap-4'>
+      <h2 className="text-base font-semibold text-gray-900">Date & Time</h2>
+      <div className="  border border-gray-100 rounded-sm p-4">
+        <div className="flex flex-col sm:flex-row gap-4">
           <DatePicker
-            size='large'
+            size="large"
             onChange={onDateChange}
-            placeholder='Select Delivery Date'
-            className='!w-full !rounded-sm'
-            suffixIcon={<CalendarOutlined className='text-gray-400' />}
+            placeholder="Select Delivery Date"
+            className="!w-full !rounded-sm"
+            suffixIcon={<CalendarOutlined className="text-gray-400" />}
             // Note: Use value instead of defaultValue for controlled components
             // to stay in sync with the parent state
             defaultValue={dayjs()}
             disabledDate={disabledDate}
-            format='YYYY-MM-DD'
+            format="YYYY-MM-DD"
           />
           <Select
-            size='large'
+            size="large"
             value={selectedTimeSlot || undefined}
-            onChange={(val) => setSelectedTimeSlot(val)}
-            className='!w-full !rounded-sm'
+            onChange={val => setSelectedTimeSlot(val)}
+            className="!w-full !rounded-sm"
             options={shippingTimeSlots}
-            placeholder='Select Time Slot'
-            suffixIcon={<ClockCircleOutlined className='text-gray-400' />}
+            placeholder="Select Time Slot"
+            suffixIcon={<ClockCircleOutlined className="text-gray-400" />}
           />
         </div>
 
-        <p className='text-green-600 font-bold mt-4 flex items-center'>
-          <TruckOutlined className='mr-2' /> Delivery is FREE for this order!
+        <p className="text-green-600 font-bold mt-4 flex items-center">
+          <TruckOutlined className="mr-2" /> Delivery is FREE for this order!
         </p>
 
-        <div className='mt-4 text-sm text-gray-500'>
+        <div className="mt-4 text-sm text-gray-500">
           {!isFormComplete ? (
-            <p className='text-red-600'>
+            <p className="text-red-600">
               Please select a shipping address and time slot to continue.
             </p>
           ) : (
-            <p className='text-gray-600'>
+            <p className="text-gray-600">
               Selected delivery: {dayjs().format('YYYY-MM-DD')} •{' '}
               {selectedTimeSlot}
             </p>

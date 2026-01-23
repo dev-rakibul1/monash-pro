@@ -57,7 +57,7 @@ export default function ForgotPasswordLayout({
         {/* Right Panel Card */}
         <div className="">
           <Card
-            className="w-full max-w-[450px] !border-none shadow-2xl"
+            className="w-full max-w-[450px] !border-none  "
             styles={{ body: { padding: '40px 32px' } }}
           >
             <Button

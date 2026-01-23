@@ -46,8 +46,8 @@ function DesktopCategoryTree({
       </div>
 
       {category.children?.length > 0 && (
-        <ul className='space-y-1'>
-          {category.children.map((child) => (
+        <ul className="space-y-1">
+          {category.children.map(child => (
             <li key={child.id}>
               <DesktopCategoryTree
                 category={child}
@@ -80,9 +80,9 @@ function MegaMenuDropdown({
   return (
     <div
       onMouseLeave={onLeave}
-      className='absolute left-0 top-full w-full bg-white shadow-xl border-t z-50'
+      className="absolute left-0 top-full w-full bg-white   border-t z-50"
     >
-      <div className='container mx-auto px-10 py-8 grid grid-cols-4 gap-8'>
+      <div className="container mx-auto px-10 py-8 grid grid-cols-4 gap-8">
         {/* LEFT IMAGE / INFO */}
         <div>
           {category.image && (
@@ -91,23 +91,23 @@ function MegaMenuDropdown({
               height={300}
               src={category.image}
               alt={category.name}
-              className='rounded mb-4 aspect-video object-cover'
+              className="rounded mb-4 aspect-video object-cover"
             />
           )}
-          <h3 className='text-xl font-bold text-[--primary] mb-3'>
+          <h3 className="text-xl font-bold text-[--primary] mb-3">
             {category.name}
           </h3>
           <button
             onClick={() => navigate(category)}
-            className='bg-[--primary] text-white px-5 py-2 rounded hover:opacity-90'
+            className="bg-[--primary] text-white px-5 py-2 rounded hover:opacity-90"
           >
             Shop All
           </button>
         </div>
 
         {/* RIGHT LINKS */}
-        <div className='col-span-3 grid grid-cols-3 gap-8'>
-          {category.children.map((level2) => (
+        <div className="col-span-3 grid grid-cols-3 gap-8">
+          {category.children.map(level2 => (
             <DesktopCategoryTree
               key={level2.id}
               category={level2}
@@ -132,14 +132,14 @@ function MobileCategoryTree({
   const [open, setOpen] = useState(false)
 
   return (
-    <div className='border-l border-gray-200'>
+    <div className="border-l border-gray-200">
       <div
         onClick={() =>
           category.children.length ? setOpen(!open) : navigate(category)
         }
-        className='pl-4 pr-3 py-2 flex justify-between items-center cursor-pointer hover:bg-gray-50'
+        className="pl-4 pr-3 py-2 flex justify-between items-center cursor-pointer hover:bg-gray-50"
       >
-        <span className='text-sm'>{category.name}</span>
+        <span className="text-sm">{category.name}</span>
         {category.children.length > 0 && (
           <RightOutlined
             className={`text-xs transition-transform ${
@@ -150,7 +150,7 @@ function MobileCategoryTree({
       </div>
 
       {open &&
-        category.children.map((child) => (
+        category.children.map(child => (
           <MobileCategoryTree
             key={child.id}
             category={child}
@@ -187,35 +187,35 @@ export default function CategoryMegaMenu() {
     })
   }
 
-  if (isLoading) return <div className='p-4'>Loading...</div>
-  if (error) return <div className='p-4 text-red-500'>Failed to load</div>
+  if (isLoading) return <div className="p-4">Loading...</div>
+  if (error) return <div className="p-4 text-red-500">Failed to load</div>
 
   return (
-    <nav className='relative bg-white border-b'>
+    <nav className="relative bg-white border-b">
       {/* DESKTOP */}
-      <div className=' lg:flex items-center container mx-auto'>
-        <button onClick={() => scroll('left')} className='p-2'>
+      <div className=" lg:flex items-center container mx-auto">
+        <button onClick={() => scroll('left')} className="p-2">
           <LeftOutlined />
         </button>
 
         <div
           ref={scrollRef}
-          className='flex overflow-x-auto whitespace-nowrap flex-grow'
+          className="flex overflow-x-auto whitespace-nowrap flex-grow"
         >
-          {categories.map((cat) => (
+          {categories.map(cat => (
             <div
               key={cat.id}
               onMouseEnter={() => cat.children.length && setActiveId(cat.id)}
               onMouseLeave={() => setActiveId(null)}
-              className='relative px-4 py-3 font-semibold cursor-pointer'
+              className="relative px-4 py-3 font-semibold cursor-pointer"
             >
               <div
                 onClick={() => !cat.children.length && navigate(cat)}
-                className='flex items-center gap-1 hover:text-[--primary]'
+                className="flex items-center gap-1 hover:text-[--primary]"
               >
                 {cat.name}
                 {cat.children.length > 0 && (
-                  <DownOutlined className='text-xs' />
+                  <DownOutlined className="text-xs" />
                 )}
               </div>
 
@@ -229,26 +229,26 @@ export default function CategoryMegaMenu() {
           ))}
         </div>
 
-        <button onClick={() => scroll('right')} className='p-2'>
+        <button onClick={() => scroll('right')} className="p-2">
           <RightOutlined />
         </button>
       </div>
 
       {/* MOBILE */}
-      <div className='lg:hidden flex justify-between items-center p-3'>
-        <span className='font-bold'>Categories</span>
+      <div className="lg:hidden flex justify-between items-center p-3">
+        <span className="font-bold">Categories</span>
         <MenuOutlined onClick={() => setMobileOpen(true)} />
       </div>
 
       {mobileOpen && (
-        <div className='fixed inset-0 bg-black/50 z-50'>
-          <div className='w-4/5 h-full bg-white p-4 overflow-y-auto'>
-            <div className='flex justify-between mb-4'>
-              <h3 className='text-lg font-bold'>Menu</h3>
+        <div className="fixed inset-0 bg-black/50 z-50">
+          <div className="w-4/5 h-full bg-white p-4 overflow-y-auto">
+            <div className="flex justify-between mb-4">
+              <h3 className="text-lg font-bold">Menu</h3>
               <CloseOutlined onClick={() => setMobileOpen(false)} />
             </div>
 
-            {categories.map((cat) => (
+            {categories.map(cat => (
               <MobileCategoryTree
                 key={cat.id}
                 category={cat}

@@ -24,7 +24,7 @@ const MiniSearch = ({
   setSortOrder,
 }: MiniProductSearchProps) => {
   return (
-    <div className="flex flex-col sm:flex-row gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+    <div className="flex flex-col sm:flex-row gap-4 mb-6 bg-white p-4 rounded-sm   border border-gray-100">
       {/* 1. Search Input */}
       <div className="flex-1 relative">
         <Input
@@ -36,7 +36,7 @@ const MiniSearch = ({
             setSearchTerm(e.target.value)
             setPage(1) // Reset pagination on search
           }}
-          className="rounded-lg border-gray-200 hover:border-blue-400 focus:border-blue-500"
+          className="rounded-sm border-gray-200 hover:border-blue-400 focus:border-blue-500"
         />
       </div>
 
@@ -50,7 +50,7 @@ const MiniSearch = ({
             setSortBy(field)
             setSortOrder(order as 'asc' | 'desc')
           }}
-          className="h-10 px-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 cursor-pointer"
+          className="h-10 px-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-sm focus:outline-none focus:border-blue-500 cursor-pointer"
         >
           <option value="createdAt-desc">Newest</option>
           <option value="sellingPrice-asc">Price: Low to High</option>

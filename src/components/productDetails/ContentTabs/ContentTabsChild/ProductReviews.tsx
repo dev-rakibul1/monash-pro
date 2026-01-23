@@ -53,7 +53,7 @@ export default function ProductReviewsFull() {
   // --- Logic: Handle Mouse Movement for Half/Full Stars ---
   const handleMouseMove = (
     e: MouseEvent<HTMLDivElement>,
-    starIndex: number
+    starIndex: number,
   ) => {
     const rect = e.currentTarget.getBoundingClientRect()
     const x = e.clientX - rect.left
@@ -219,7 +219,7 @@ export default function ProductReviewsFull() {
         />
 
         <div
-          className={`relative bg-white w-full max-w-md rounded-sm p-8 shadow-2xl transition-all duration-300 transform ${
+          className={`relative bg-white w-full max-w-md rounded-sm p-8   transition-all duration-300 transform ${
             isModalOpen ? 'scale-100 translate-y-0' : 'scale-95 translate-y-4'
           }`}
         >
@@ -305,7 +305,7 @@ export default function ProductReviewsFull() {
 
             <button
               type="submit"
-              className="w-full py-4 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-[0.2em] hover:bg-black transition-all shadow-lg active:shadow-none"
+              className="w-full py-4 bg-gray-900 text-white rounded-sm text-xs font-bold tracking-[0.2em] hover:bg-black transition-all   active:shadow-none"
             >
               POST REVIEW
             </button>

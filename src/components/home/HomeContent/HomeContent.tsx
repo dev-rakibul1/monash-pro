@@ -139,7 +139,7 @@ const HomeContent = () => {
               <span className="text-[9px] font-bold text-gray-300 uppercase tracking-[0.2em]">
                 Live Feed
               </span>
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-100 rounded-sm shadow-sm">
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-100 rounded-sm  ">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute h-full w-full rounded-sm bg-green-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-sm h-2 w-2 bg-green-500"></span>

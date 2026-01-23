@@ -157,7 +157,7 @@ const LoginCom = () => {
 
         {/* Right Panel - Login Form */}
         <div className="">
-          <Card className="w-full max-w-[450px] !border-none shadow-2xl">
+          <Card className="w-full max-w-[450px] !border-none  ">
             <div className="mb-8 text-center">
               <Title level={isMobile ? 3 : 2} className="!mb-2 !text-[#1a2a6c]">
                 Customer Login

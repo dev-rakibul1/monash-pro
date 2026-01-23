@@ -36,7 +36,7 @@ export default function OTPStep({
   return (
     <div className="animate-in fade-in duration-500">
       <div className="mb-8 text-center">
-        <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 mb-4">
+        <div className="inline-flex h-20 w-20 items-center justify-center rounded-sm bg-blue-50 mb-4">
           <KeyOutlined className="text-4xl text-[#1a2a6c]" />
         </div>
         <Title level={3} className="!mb-2 !font-bold !text-[#1a2a6c]">
@@ -83,7 +83,7 @@ export default function OTPStep({
             loading={loading}
             size="large"
             block
-            className="!bg-[linear-gradient(135deg,#1a2a6c_0%,#2b5876_100%)] !border-none h-12 text-base font-semibold shadow-lg"
+            className="!bg-[linear-gradient(135deg,#1a2a6c_0%,#2b5876_100%)] !border-none h-12 text-base font-semibold  "
           >
             {loading ? 'Verifying...' : 'Verify & Continue'}
           </Button>
@@ -91,7 +91,7 @@ export default function OTPStep({
       </Form>
 
       {/* Resend Section */}
-      <div className="mt-6 p-4 rounded-xl bg-gray-50 text-center border border-gray-100">
+      <div className="mt-6 p-4 rounded-sm bg-gray-50 text-center border border-gray-100">
         <p className="text-gray-400 block mb-3 text-[10px] uppercase tracking-[2px] font-bold">
           Resend Section
         </p>

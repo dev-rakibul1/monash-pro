@@ -125,7 +125,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
               return (
                 <div
                   key={product.id}
-                  className="p-3 border border-gray-100 rounded-sm hover:border-blue-200 hover:shadow-sm transition-all bg-white"
+                  className="p-3 border border-gray-100 rounded-sm hover:border-blue-200 hover:  transition-all bg-white"
                 >
                   <div className="flex gap-4">
                     {/* Product Image */}
@@ -184,7 +184,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                             size="small"
                             type="text"
                             icon={<MinusOutlined className="text-[10px]" />}
-                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white shadow-sm"
+                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white  "
                             onClick={() => dispatch(removeOneFromCart(product))}
                           />
                           <span className="text-xs font-bold text-gray-700">
@@ -194,7 +194,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                             size="small"
                             type="text"
                             icon={<PlusOutlined className="text-[10px]" />}
-                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white shadow-sm"
+                            className="flex items-center justify-center w-6 h-6 rounded-sm bg-white  "
                             onClick={() => dispatch(addToCart(product))}
                           />
                         </div>
@@ -261,7 +261,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                 size="large"
                 loading={isCheckingOut}
                 block
-                className="h-14 rounded-sm bg-gradient-to-r from-blue-600 to-indigo-600 border-none font-bold text-lg shadow-md hover:shadow-lg transition-all"
+                className="h-14 rounded-sm bg-gradient-to-r from-blue-600 to-indigo-600 border-none font-bold text-lg   hover:  transition-all"
                 onClick={handleCheckout}
               >
                 {!isCheckingOut && (

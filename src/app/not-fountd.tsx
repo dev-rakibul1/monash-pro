@@ -33,7 +33,7 @@ const NotFound = () => {
             icon={<HomeOutlined />}
             size="large"
             onClick={() => router.push('/')}
-            className="!bg-[#1a2a6c] !border-none h-12 px-8 font-semibold shadow-md hover:scale-105 transition-transform"
+            className="!bg-[#1a2a6c] !border-none h-12 px-8 font-semibold   hover:scale-105 transition-transform"
           >
             Back to Home
           </Button>,

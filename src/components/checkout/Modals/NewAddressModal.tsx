@@ -128,7 +128,7 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
     <Button
       key="submit"
       type="primary"
-      className="bg-green-600 hover:!bg-green-700 active:!bg-green-800 transition-all duration-200 shadow-lg shadow-green-200/50 transform hover:scale-[1.02] rounded-sm"
+      className="bg-green-600 hover:!bg-green-700 active:!bg-green-800 transition-all duration-200   shadow-green-200/50 transform hover:scale-[1.02] rounded-sm"
       onClick={handleSave}
       icon={<SaveOutlined />}
       loading={isLoading}
@@ -149,7 +149,7 @@ const NewAddressModal: React.FC<NewAddressModalProps> = ({
       centered
       width={'90%'}
       style={{ maxWidth: 600 }}
-      className="[&_.ant-modal-content]:!rounded-sm [&_.ant-modal-content]:!shadow-xl"
+      className="[&_.ant-modal-content]:!rounded-sm [&_.ant-modal-content]:! "
     >
       <div className="p-0">
         <Form

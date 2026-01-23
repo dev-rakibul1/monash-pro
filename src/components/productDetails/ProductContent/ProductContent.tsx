@@ -79,7 +79,7 @@ const ProductContent = ({ data }: IProps) => {
     }
     // console.log('Order Submitted:', orderPayload)
     message.success(
-      `Order Success! You saved $${totalSavings.toLocaleString()}`
+      `Order Success! You saved $${totalSavings.toLocaleString()}`,
     )
   }
 
@@ -201,7 +201,7 @@ const ProductContent = ({ data }: IProps) => {
                     onClick={() => setSelectedSize(size)}
                     className={`w-10 h-9 flex items-center justify-center border rounded-sm text-[11px] font-bold transition-all ${
                       selectedSize === size
-                        ? 'border-[#1890ff] text-[#1890ff] shadow-sm'
+                        ? 'border-[#1890ff] text-[#1890ff]  '
                         : 'border-gray-100 text-gray-300 hover:border-gray-200'
                     }`}
                   >
@@ -261,7 +261,7 @@ const ProductContent = ({ data }: IProps) => {
 
         {/* --- RIGHT: ORDER DETAILS SIDEBAR --- */}
         <div className="w-full lg:w-[340px]">
-          <div className="border border-gray-100 rounded-sm p-6 shadow-sm sticky top-6 bg-white">
+          <div className="border border-gray-100 rounded-sm p-6   sticky top-6 bg-white">
             <h2 className="text-[22px] font-bold text-gray-800 mb-8">
               Order Details
             </h2>

@@ -15,7 +15,7 @@ const Loading = () => {
       </div>
 
       {/* Hero Slider Skeleton */}
-      <div className="w-full h-[300px] mb-10 bg-gray-100 rounded-xl animate-pulse flex items-center justify-center">
+      <div className="w-full h-[300px] mb-10 bg-gray-100 rounded-sm animate-pulse flex items-center justify-center">
         <span className="text-gray-400">Loading Visuals...</span>
       </div>
 

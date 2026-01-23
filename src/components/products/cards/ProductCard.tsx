@@ -23,7 +23,7 @@ const ProductCard = ({ product }: { product: IProduct }) => {
   const cartQuantity = cartItem?.quantity || 0
 
   return (
-    <div className="group bg-white flex flex-col h-full border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 hover:shadow-md">
+    <div className="group bg-white flex flex-col h-full border border-gray-200 rounded-sm overflow-hidden transition-all duration-300 hover: ">
       {/* 1. Image Section - Full Width Square */}
       <div className="relative aspect-square w-full overflow-hidden bg-gray-50 rounded-sm">
         <Link

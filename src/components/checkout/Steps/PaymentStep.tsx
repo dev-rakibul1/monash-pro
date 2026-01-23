@@ -52,7 +52,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
         <label
           className={`flex items-center p-4 rounded-sm border-2 cursor-pointer transition-all ${
             selectedPaymentMethod === 'card'
-              ? 'border-blue-600 bg-blue-50 shadow-sm'
+              ? 'border-blue-600 bg-blue-50  '
               : 'border-gray-200 bg-white hover:border-gray-300'
           }`}
           onClick={() => setSelectedPaymentMethod('card')}
@@ -67,7 +67,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           />
           <div className="flex items-center w-full justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-sm flex items-center justify-center text-white shadow-md">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-sm flex items-center justify-center text-white  ">
                 <CreditCardOutlined className="text-xl" />
               </div>
               <div>
@@ -89,7 +89,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
         <label
           className={`flex items-center p-4 rounded-sm border-2 cursor-pointer transition-all ${
             selectedPaymentMethod === 'paypal'
-              ? 'border-blue-600 bg-blue-50 shadow-sm'
+              ? 'border-blue-600 bg-blue-50  '
               : 'border-gray-200 bg-white hover:border-gray-300'
           }`}
           onClick={() => setSelectedPaymentMethod('paypal')}
@@ -104,7 +104,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           />
           <div className="flex items-center w-full justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-[#003087] rounded-sm flex items-center justify-center p-1 shadow-md">
+              <div className="w-12 h-12 bg-[#003087] rounded-sm flex items-center justify-center p-1  ">
                 {/* Replace with actual PayPal SVG or use text fallback */}
                 <span className="text-white font-bold text-xs">PayPal</span>
               </div>
@@ -127,7 +127,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
         <label
           className={`flex items-center p-4 rounded-sm border-2 cursor-pointer transition-all ${
             selectedPaymentMethod === 'cod'
-              ? 'border-blue-600 bg-blue-50 shadow-sm'
+              ? 'border-blue-600 bg-blue-50  '
               : 'border-gray-200 bg-white hover:border-gray-300'
           }`}
           onClick={() => setSelectedPaymentMethod('cod')}
@@ -142,7 +142,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
           />
           <div className="flex items-center w-full justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-sm flex items-center justify-center text-white shadow-md">
+              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-sm flex items-center justify-center text-white  ">
                 <span className="text-lg font-bold">COD</span>
               </div>
               <div>
@@ -202,7 +202,7 @@ const PaymentStep: React.FC<PaymentStepProps> = ({
 
 
         <button
-          className='bg-blue-600 text-white hover:!bg-blue-700 !border-blue-600 !h-auto py-3 px-8 font-semibold text-lg shadow-sm'
+          className='bg-blue-600 text-white hover:!bg-blue-700 !border-blue-600 !h-auto py-3 px-8 font-semibold text-lg  '
           onClick={handlePlaceOrder}
           disabled={!isTermsAccepted}
         >

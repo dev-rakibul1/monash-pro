@@ -42,7 +42,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
 
   // Helper component to render a single product (extracted from main file)
   const ProductSummaryItem: React.FC<{ product: IProduct }> = ({ product }) => (
-    <div className="w-full p-2 mt-3 hover:shadow-sm transition-all duration-300 border border-gray-200 hover:border-blue-200 rounded-sm">
+    <div className="w-full p-2 mt-3 hover:  transition-all duration-300 border border-gray-200 hover:border-blue-200 rounded-sm">
       <div className="flex gap-4">
         {/* Product Image with Gradient Border */}
         <div className="flex-shrink-0 relative">
@@ -121,7 +121,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   return (
     <div className="sticky top-4 space-y-4">
       {/* Promo Code Input */}
-      <div className="shadow-sm rounded-sm p-4 bg-white">
+      <div className="  rounded-sm p-4 bg-white">
         <h3 className="font-bold mb-2 text-gray-800">Have a promo-code?</h3>
         <Space.Compact className="w-full">
           <Input
@@ -141,7 +141,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
       </div>
 
       {/* Order Summary */}
-      <div className="shadow-sm rounded-sm bg-white">
+      <div className="  rounded-sm bg-white">
         <div className="p-4 border-b-3 border-blue-600">
           <h2 className="text-xl font-extrabold text-blue-600">
             ORDER SUMMARY

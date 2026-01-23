@@ -61,7 +61,7 @@ const CustomPagination = ({
   }
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between items-center gap-4 mt-10 bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+    <div className="flex flex-col lg:flex-row justify-between items-center gap-4 mt-10 bg-white p-4 rounded-sm border border-gray-100  ">
       {/* 1. Limit Selector */}
       <div className="flex items-center gap-2 text-sm text-gray-600 order-2 lg:order-1">
         <span>Show:</span>

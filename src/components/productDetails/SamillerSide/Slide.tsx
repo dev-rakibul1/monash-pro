@@ -95,7 +95,7 @@ const ProductSlider = ({ data }: { data?: IProduct }) => {
 
           return (
             <SwiperSlide key={item?.id}>
-              <div className="group bg-white rounded-sm border border-gray-100 transition-all duration-500 hover:shadow-lg overflow-hidden h-full">
+              <div className="group bg-white rounded-sm border border-gray-100 transition-all duration-500 hover:  overflow-hidden h-full">
                 {/* Image Area with Smooth Blur Hover */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-50">
                   <Image
@@ -112,14 +112,14 @@ const ProductSlider = ({ data }: { data?: IProduct }) => {
                       href={`/${getPageTitle()}/details/${item?.id}`}
                       className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75"
                     >
-                      <button className="w-9 h-9 bg-blue-600 text-white rounded-sm flex items-center justify-center shadow-lg hover:bg-blue-700 transition-colors">
+                      <button className="w-9 h-9 bg-blue-600 text-white rounded-sm flex items-center justify-center   hover:bg-blue-700 transition-colors">
                         <EyeOutlined className="text-sm" />
                       </button>
                     </Link>
                   </div>
 
                   {discount > 0 && (
-                    <span className="absolute top-1.5 left-1.5 bg-red-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded shadow-sm">
+                    <span className="absolute top-1.5 left-1.5 bg-red-500 text-white text-[8px] font-black px-1.5 py-0.5 rounded  ">
                       -{discount}%
                     </span>
                   )}

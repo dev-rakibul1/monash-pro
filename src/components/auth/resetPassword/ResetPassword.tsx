@@ -117,7 +117,7 @@ const ResetPasswordCom = ({ identifier }: { identifier?: string }) => {
 
         <div>
           <Card
-            className="w-full max-w-[450px] !border-none shadow-2xl"
+            className="w-full max-w-[450px] !border-none  "
             styles={{ body: { padding: '40px 32px' } }}
           >
             <Button

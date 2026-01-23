@@ -127,7 +127,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
             return (
               <div
                 key={product.id}
-                className="w-full p-4 mb-4 hover:shadow-sm transition-all duration-300 border border-gray-200/60 hover:border-pink-200/80 rounded-sm bg-white/80 backdrop-blur-sm"
+                className="w-full p-4 mb-4 hover:  transition-all duration-300 border border-gray-200/60 hover:border-pink-200/80 rounded-sm bg-white/80 backdrop-blur-sm"
               >
                 <div className="flex gap-4 items-start">
                   {/* Product Image with Heart Badge */}
@@ -143,7 +143,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
                     </div>
                     <Tag
                       color="pink"
-                      className="absolute -top-2 -right-2 text-xs font-bold flex items-center gap-1 shadow-sm"
+                      className="absolute -top-2 -right-2 text-xs font-bold flex items-center gap-1  "
                     >
                       <HeartFilled className="text-xs" />
                       Saved
@@ -168,7 +168,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
                           type="primary"
                           size="middle"
                           loading={isLoading}
-                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 border-none rounded-sm font-semibold h-11 shadow-lg hover:shadow-sm transition-all duration-300"
+                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 border-none rounded-sm font-semibold h-11   hover:  transition-all duration-300"
                           onClick={() => handleAddToCart(product)}
                         >
                           <ShoppingOutlined className="mr-2" />
@@ -200,7 +200,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
         {wishlistItems.length === 0 && (
           <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
             <div className="relative mb-6">
-              <div className="w-28 h-28 bg-gradient-to-br from-pink-50 to-rose-50 rounded-sm flex items-center justify-center border-2 border-dashed border-pink-200 shadow-sm">
+              <div className="w-28 h-28 bg-gradient-to-br from-pink-50 to-rose-50 rounded-sm flex items-center justify-center border-2 border-dashed border-pink-200  ">
                 <HeartOutlined className="text-5xl text-pink-300" />
               </div>
             </div>
@@ -214,7 +214,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
             <Button
               type="primary"
               size="large"
-              className="bg-gradient-to-r from-pink-500 to-rose-500 border-none rounded-sm px-10 h-12 font-bold text-white shadow-lg hover:shadow-sm transition-all duration-300"
+              className="bg-gradient-to-r from-pink-500 to-rose-500 border-none rounded-sm px-10 h-12 font-bold text-white   hover:  transition-all duration-300"
               onClick={onClose}
             >
               <HeartOutlined className="mr-2" />
