@@ -93,7 +93,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
               strong
               style={{ fontSize: '20px', color: ThemeColors.primary }}
             >
-              ₹{product?.sellingPrice.toFixed(2)}
+              Tk{product?.sellingPrice}
             </Text>
 
             {/* Rating */}
@@ -105,7 +105,7 @@ const HomeProductDetailsPage = ({ product }: Props) => {
                 style={{ marginLeft: '10px' }}
               />
               <Text style={{ marginLeft: '5px' }}>
-                ({product?.rating ? product?.rating.toFixed(1) : 0})
+                ({product?.rating ? product?.rating?.toFixed(1) : 0})
               </Text>
             </div>
 

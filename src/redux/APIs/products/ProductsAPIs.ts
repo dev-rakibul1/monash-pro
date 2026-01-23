@@ -20,7 +20,7 @@ interface CursorResponse {
 }
 
 export const productApi = baseApi.injectEndpoints({
-  endpoints: (build) => ({
+  endpoints: build => ({
     getAllProduct: build.query({
       query: (arg: Record<string, unknown>) => ({
         url: `${PRODUCT_URL}/`,
@@ -49,7 +49,7 @@ export const productApi = baseApi.injectEndpoints({
 
     getRendomCatagoryProduct: build.query({
       query: (id: string) => ({
-        url: `${PRODUCT_URL}/category-porducts/${id}`,
+        url: `${PRODUCT_URL}/category-porducts/${id}`, //  for slider
         method: 'GET',
       }),
       providesTags: [TagTypes.products],

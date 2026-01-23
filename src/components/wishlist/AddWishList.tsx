@@ -158,7 +158,7 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
                           {product.name}
                         </h2>
                         <p className="text-sm text-gray-500 mb-4 font-medium">
-                          ${(product.sellingPrice ?? 0).toFixed(2)}
+                          ${product.sellingPrice ?? 0}
                         </p>
                       </div>
 

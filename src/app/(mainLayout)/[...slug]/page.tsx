@@ -1,4 +1,4 @@
-import MainPathClient from '@/components/MainPathClient/MainPathClient'
+import SingleCategoryPage from '@/components/MainPathClient/SingleCategoryPage' // ১. নাম ঠিক করা হলো
 import { Metadata } from 'next'
 
 type PageProps = {
@@ -7,15 +7,15 @@ type PageProps = {
 
 /**
  * 🔥 Dynamic SEO Metadata Generation
- * This ensures each category or path has a unique title and description for Google.
  */
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params
 
-  // Clean up the slug for display (e.g., "mens-fashion" -> "Mens Fashion")
+  // স্লাগ অ্যারে থেকে শেষ অংশটি নেওয়া (যাতে প্যারেন্ট ক্যাটাগরি থাকলেও সমস্যা না হয়)
   const rawPath = slug?.[slug.length - 1] || 'Category'
+
   const pageTitle = rawPath
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -23,14 +23,12 @@ export async function generateMetadata({
 
   return {
     title: `${pageTitle} | MONASH Lite`,
-    description: `Browse the best collection of ${pageTitle} at MONASH Lite. Discover high-quality products, competitive prices, and fast shipping on all orders.`,
+    description: `Browse the best collection of ${pageTitle} at MONASH Lite.`,
     openGraph: {
-      title: `${pageTitle} Online Shopping | MONASH Lite`,
-      description: `Shop ${pageTitle} online at MONASH Lite. High quality guaranteed.`,
+      title: `${pageTitle} Online Shopping`,
       url: `https://www.monashlite.com/${slug?.join('/')}`,
       type: 'website',
     },
-    // Prevent duplicate content issues
     alternates: {
       canonical: `/${slug?.join('/')}`,
     },
@@ -39,12 +37,18 @@ export async function generateMetadata({
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params
-  const categorySlug = slug?.[slug.length - 1]
+
+  // স্লাগ না থাকলে ডিফল্ট হ্যান্ডেল করা বা 404 পেজে পাঠানো উচিত
+  if (!slug || slug.length === 0) {
+    return <div>Category not found</div>
+  }
+
+  const categorySlug = slug[slug.length - 1] // স্ট্রিং বের করা হলো
 
   return (
-    // Wrap in a main tag for semantic HTML/SEO
     <main id="main-content" role="main">
-      <MainPathClient categorySlug={categorySlug} />
+      {/* ২. Props সঠিকভাবে অবজেক্ট আকারে পাঠানো হলো */}
+      <SingleCategoryPage params={{ slug: categorySlug }} />
     </main>
   )
 }

@@ -94,11 +94,11 @@ const ProductCard = ({ product }: { product: IProduct }) => {
         {/* Pricing */}
         <div className="flex items-center gap-2 mt-auto mb-4">
           <span className="text-base font-black text-gray-900">
-            ${discountPrice.toFixed(2)}
+            ${discountPrice}
           </span>
           {hasDiscount && (
             <span className="text-xs font-medium text-gray-400 line-through">
-              ${product.sellingPrice.toFixed(2)}
+              ${product?.sellingPrice}
             </span>
           )}
         </div>

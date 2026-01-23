@@ -35,8 +35,8 @@ const ProductCard = ({ product }: IProps) => {
           product?.isNew
             ? 'NEW'
             : product?.discount
-            ? `${product?.discount}% OFF`
-            : ''
+              ? `${product?.discount}% OFF`
+              : ''
         }
         color={product?.isNew ? 'green' : 'red'}
       >
@@ -75,7 +75,7 @@ const ProductCard = ({ product }: IProps) => {
           }
           actions={[
             <Button
-              type='primary'
+              type="primary"
               icon={<ShoppingCartOutlined />}
               key={product?.id}
               block
@@ -91,7 +91,7 @@ const ProductCard = ({ product }: IProps) => {
           >
             <div style={{ flexGrow: 1 }}>
               <div style={{ marginBottom: '8px' }}>
-                <Text type='secondary'>{product?.brand}</Text>
+                <Text type="secondary">{product?.brand}</Text>
               </div>
               <Title
                 level={5}
@@ -108,26 +108,26 @@ const ProductCard = ({ product }: IProps) => {
                   defaultValue={product?.rating}
                   style={{ fontSize: '14px' }}
                 />
-                <Text type='secondary' style={{ marginLeft: '8px' }}>
+                <Text type="secondary" style={{ marginLeft: '8px' }}>
                   ({product?.reviewsCount})
                 </Text>
               </div>
 
               <div style={{ marginBottom: '8px' }}>
                 <Text strong style={{ fontSize: '18px', color: '#1890ff' }}>
-                  ${product?.sellingPrice?.toFixed(2)}
+                  ${product?.sellingPrice}
                 </Text>
                 {product?.sellingPrice && (
-                  <Text delete type='secondary' style={{ marginLeft: '8px' }}>
-                    ${product?.sellingPrice?.toFixed(2)}
+                  <Text delete type="secondary" style={{ marginLeft: '8px' }}>
+                    ${product?.sellingPrice}
                   </Text>
                 )}
               </div>
 
               {product?.stock < 10 ? (
-                <Text type='danger'>Only {product?.stock} left in stock!</Text>
+                <Text type="danger">Only {product?.stock} left in stock!</Text>
               ) : (
-                <Text type='danger'>Out of stock!</Text>
+                <Text type="danger">Out of stock!</Text>
               )}
             </div>
           </Link>
@@ -135,7 +135,7 @@ const ProductCard = ({ product }: IProps) => {
           {product?.tags && product?.tags?.length > 0 && (
             <div style={{ marginTop: '8px' }}>
               <Space size={[4, 4]} wrap>
-                {product?.tags?.map((tag) => (
+                {product?.tags?.map(tag => (
                   <Tag key={tag}>{tag}</Tag>
                 ))}
               </Space>

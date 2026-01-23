@@ -29,7 +29,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   const dispatch = useAppDispatch()
   const productCount = products?.reduce(
     (total, product) => total + product.quantity!,
-    0
+    0,
   )
 
   const handleToCartIncrement = (product: IProduct) => {
@@ -68,14 +68,11 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
                 {product.name}
               </h2>
               <p className="text-sm text-gray-500 mb-2">
-                ${(product.sellingPrice ?? 0).toFixed(2)} each
+                ${product.sellingPrice ?? 0} each
               </p>
               <div className="flex items-center justify-between">
                 <span className="text-lg font-bold text-blue-600">
-                  $
-                  {(
-                    (product.sellingPrice ?? 0) * (product.quantity ?? 0)
-                  ).toFixed(2)}
+                  ${(product.sellingPrice ?? 0) * (product.quantity ?? 0)}
                 </span>
 
                 {/* Quantity Controls */}
@@ -166,13 +163,13 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           <div className="space-y-2 py-4 text-gray-700">
             <div className="flex justify-between font-semibold">
               <span>Subtotal:</span>
-              <span>{totalAmount.toFixed(3)} ֏</span>
+              <span>{totalAmount?.toFixed(3)} ֏</span>
             </div>
             {totals.sale > 0 && (
               <div className="flex justify-between">
                 <span>Sale / Discount:</span>
                 <span className="text-red-600 font-bold">
-                  - {totals.sale.toFixed(3)} ֏
+                  - {totals.sale?.toFixed(3)} ֏
                 </span>
               </div>
             )}
@@ -184,7 +181,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
           <Divider className="my-0" />
           <div className="flex justify-between items-center pt-4 font-extrabold text-3xl text-gray-900">
             <span>Total:</span>
-            <span className="text-blue-600">{totals.total.toFixed(3)} ֏</span>
+            <span className="text-blue-600">{totals.total?.toFixed(3)} ֏</span>
           </div>
           <Button
             type="link"

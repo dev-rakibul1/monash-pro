@@ -152,15 +152,15 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
   const totals = useMemo<OrderTotals>(() => {
     const totalQuantity = enrichedItems.reduce(
       (s, i) => s + Number(i.quantity || 0),
-      0
+      0,
     )
     const itemsTotal = enrichedItems.reduce(
       (s, i) => s + Number(i.subtotal || 0),
-      0
+      0,
     )
     const totalItemDiscounts = enrichedItems.reduce(
       (s, i) => s + Number(i.perItemDiscount || 0),
-      0
+      0,
     )
 
     let orderLevelDiscount = 0
@@ -177,7 +177,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
     const shipping = Number(order?.shippingCost ?? 0)
     const grand = itemsTotal + shipping - totalDiscount
     const paid = Number(
-      order?.PaymentInfo?.[0]?.amount ?? order?.paymentAmount ?? 0
+      order?.PaymentInfo?.[0]?.amount ?? order?.paymentAmount ?? 0,
     )
     const due = grand - paid
 
@@ -254,7 +254,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
       key: 'perItemDiscountPct',
       render: (v: number | null) =>
         v !== null ? (
-          <div style={{ textAlign: 'center' }}>{v.toFixed(2)}%</div>
+          <div style={{ textAlign: 'center' }}>{v}%</div>
         ) : (
           <div style={{ textAlign: 'center' }}>-</div>
         ),
@@ -339,7 +339,7 @@ const OrderSuccessInvoice: React.FC<{ response: APIEnvelope }> = ({
     const newWin = window.open('', '_blank', 'width=900,height=700')
     if (!newWin) return message.error('Could not open print window.')
     newWin.document.write(
-      `<html><head><title>Invoice</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #eee;padding:8px}</style></head><body>${html}</body></html>`
+      `<html><head><title>Invoice</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #eee;padding:8px}</style></head><body>${html}</body></html>`,
     )
     newWin.document.close()
     setTimeout(() => {

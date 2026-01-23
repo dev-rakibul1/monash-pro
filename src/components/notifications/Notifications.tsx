@@ -68,7 +68,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
               display: 'inline-block',
             }}
           >
-            Total amount: $ {totalAmount?.toFixed(2)}
+            Total amount: $ {totalAmount}
           </Text>
           <br />
           <Text
@@ -131,9 +131,7 @@ const NotificaitonsInfo = ({ open, setOpen }: Props) => {
                   >
                     Price: ${' '}
                     {(product.sellingPrice ?? 0) * (product.quantity ?? 0) > 0
-                      ? (
-                          (product.sellingPrice ?? 0) * (product.quantity ?? 0)
-                        ).toFixed(2)
+                      ? (product.sellingPrice ?? 0) * (product.quantity ?? 0)
                       : '0.00'}
                   </Text>
 

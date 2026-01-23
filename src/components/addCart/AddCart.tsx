@@ -40,7 +40,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
   const shippingThreshold = 50
   const freeShippingProgress = Math.min(
     (subtotal / shippingThreshold) * 100,
-    100
+    100,
   )
   const needsForFreeShipping = Math.max(shippingThreshold - subtotal, 0)
 
@@ -84,10 +84,8 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
               <RocketOutlined className="text-blue-600 text-lg" />
               <div className="flex-1">
                 <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                  <span>
-                    Add ${needsForFreeShipping.toFixed(2)} for free shipping!
-                  </span>
-                  <span>{freeShippingProgress.toFixed(0)}%</span>
+                  <span>Add ${needsForFreeShipping} for free shipping!</span>
+                  <span>{freeShippingProgress?.toFixed(0)}%</span>
                 </div>
                 <Progress
                   percent={freeShippingProgress}
@@ -169,11 +167,11 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
 
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-base font-bold text-gray-900">
-                            TK {finalPrice.toFixed(2)}
+                            TK {finalPrice}
                           </span>
                           {product.discount && (
                             <span className="text-xs text-gray-400 line-through">
-                              TK {product.sellingPrice.toFixed(2)}
+                              TK {product?.sellingPrice}
                             </span>
                           )}
                         </div>
@@ -203,7 +201,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
 
                         {cartItem?.saved && cartItem.saved > 0 && (
                           <span className="text-[11px] font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-sm">
-                            Saved TK {cartItem.saved.toFixed(2)}
+                            Saved TK {cartItem.saved}
                           </span>
                         )}
                       </div>
@@ -232,20 +230,18 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
             <div className="space-y-2 mb-4">
               <div className="flex justify-between text-gray-500 text-sm">
                 <span>Subtotal</span>
-                <span className="text-gray-900 font-medium">
-                  TK {subtotal.toFixed(2)}
-                </span>
+                <span className="text-gray-900 font-medium">TK {subtotal}</span>
               </div>
               <div className="flex justify-between text-gray-500 text-sm">
                 <span>Total Savings</span>
                 <span className="text-green-600 font-medium">
-                  -TK {totalSaved.toFixed(2)}
+                  -TK {totalSaved}
                 </span>
               </div>
               <div className="flex justify-between text-gray-500 text-sm">
                 <span>Shipping</span>
                 <span className="text-gray-900 font-medium">
-                  {shipping === 0 ? 'FREE' : `TK ${shipping.toFixed(2)}`}
+                  {shipping === 0 ? 'FREE' : `TK ${shipping}`}
                 </span>
               </div>
               <Divider className="my-2" />
@@ -254,7 +250,7 @@ const AddToProductCart = ({ open, setOpen }: Props) => {
                   Total Payable
                 </span>
                 <span className="text-xl font-black text-blue-600">
-                  TK {netPayable.toFixed(2)}
+                  TK {netPayable}
                 </span>
               </div>
             </div>

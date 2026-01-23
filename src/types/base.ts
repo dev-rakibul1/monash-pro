@@ -9,6 +9,17 @@ export type LogisticsType =
   | 'frozen'
   | 'bulky'
 
+export type ICategoryQuery = {
+  slug: string // URL এর জন্য জরুরি
+  searchTerm?: string // সার্চের জন্য
+  page?: number // প্যাজিনেশন
+  limit?: number // প্রতি পেজে কয়টি দেখাবে
+  sortBy?: string // সর্টিং (price/createdAt)
+  sortOrder?: 'asc' | 'desc'
+  minPrice?: number
+  maxPrice?: number
+}
+
 export interface Category {
   id: string
   name: string
