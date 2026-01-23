@@ -1,195 +1,233 @@
-// components/MainPathClient/FilterSidebar.tsx
 'use client'
 
-import { DownOutlined } from '@ant-design/icons'
-import { Checkbox, Collapse, Rate, Slider } from 'antd'
+import { useGetAllBrandQuery } from '@/redux/APIs/brands/brandAPIs'
+import { MinusSquareOutlined, PlusSquareOutlined } from '@ant-design/icons'
+import { Checkbox, Collapse, Slider } from 'antd'
 
 const { Panel } = Collapse
 
-type FilterProps = {
-  filters: any
-  setFilters: (filters: any) => void
-  className?: string // স্টাইলিং কাস্টমাইজ করার জন্য
+// টাইপ ডেফিনিশন
+type FilterState = {
+  brands?: string[] // এখন এখানে ব্র্যান্ডের ID গুলো থাকবে (e.g. ["123", "456"])
+  ram?: string[]
+  rom?: string[]
+  rating?: number[]
+  price?: { min: number; max: number }
 }
 
-const FilterSidebar = ({ filters, setFilters, className }: FilterProps) => {
-  // Demo Data (ছবির সাথে মিল রেখে)
-  const categories = [
-    {
-      name: 'Electronics',
-      count: 860,
-      children: [
-        { name: 'Smartphones', count: 450 },
-        { name: 'Laptops', count: 300 },
-      ],
-    },
-    { name: 'Accessories', count: 100 },
-  ]
+type FilterProps = {
+  filters: FilterState
+  setFilters: (filters: FilterState) => void
+  categorySlug: string
+  className?: string
+}
 
-  const brands = [
-    { name: 'Samsung', count: 25 },
-    { name: 'Apple', count: 15 },
-    { name: 'Xiaomi', count: 10 },
-    { name: 'Oppo', count: 5 },
-  ]
+const FilterSidebar = ({
+  filters,
+  setFilters,
+  categorySlug,
+  className,
+}: FilterProps) => {
+  // 1. Dynamic Brand Fetching
+  const { data: brandData } = useGetAllBrandQuery({
+    category: categorySlug,
+    pollingInterval: 60000,
+  })
 
-  const rams = ['4GB', '8GB', '12GB', '16GB']
-  const storage = ['64GB', '128GB', '256GB', '512GB', '1TB']
+  const availableBrands = brandData?.brands || []
 
-  const onChangeBrand = (checkedValues: any) => {
-    setFilters({ ...filters, brand: checkedValues.join(',') })
+  console.log(availableBrands)
+
+  // Static Options
+  const ramOptions = ['4GB', '8GB', '12GB', '16GB', '32GB']
+  const romOptions = ['64GB', '128GB', '256GB', '512GB', '1TB']
+  const ratingOptions = [5, 4, 3, 2, 1]
+
+  // --- HANDLERS ---
+  // ১. Brands Handler
+  const onChangeBrand = (checkedValues: any[]) => {
+    // checkedValues এখন ব্র্যান্ডের ID এর অ্যারে হবে
+    setFilters({ ...filters, brands: checkedValues })
   }
 
-  // Ant Design Custom Style for Soft Look
-  const customPanelStyle = {
-    background: 'white',
-    borderRadius: 8,
-    border: 'none',
-    marginBottom: 10,
-    overflow: 'hidden',
+  // ২. RAM Handler
+  const onChangeRam = (checkedValues: any[]) => {
+    setFilters({ ...filters, ram: checkedValues })
   }
+
+  // ৩. ROM Handler
+  const onChangeRom = (checkedValues: any[]) => {
+    setFilters({ ...filters, rom: checkedValues })
+  }
+
+  // ৪. Rating Handler
+  const onChangeRating = (checkedValues: any[]) => {
+    setFilters({ ...filters, rating: checkedValues })
+  }
+
+  // ৫. Price Handler
+  const onChangePrice = (value: number[]) => {
+    setFilters({
+      ...filters,
+      price: { min: value[0], max: value[1] },
+    })
+  }
+
+  // --- TREE HELPER ---
+  const TreeItem = ({
+    isLast,
+    children,
+  }: {
+    isLast: boolean
+    children: React.ReactNode
+  }) => (
+    <div className="relative flex items-center pl-4 py-1 text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer leading-snug">
+      <span
+        className={`absolute left-0 top-0 w-px bg-gray-300 ${isLast ? 'h-1/2' : 'h-full'}`}
+      ></span>
+      <span className="absolute left-0 top-1/2 w-3 h-px bg-gray-300"></span>
+      {children}
+    </div>
+  )
+
+  const treeContainer = 'ml-2 pl-0 relative'
 
   return (
     <div
-      className={`bg-white rounded-sm   border border-gray-100 p-4 ${className}`}
+      className={`bg-white p-2 border border-gray-200 rounded-lg w-full ${className}`}
     >
-      <h2 className="text-lg font-bold text-gray-800 mb-4 px-2">Filter by</h2>
+      <style jsx global>{`
+        .ant-collapse-ghost .ant-collapse-item .ant-collapse-header {
+          padding: 8px 0px !important;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .ant-collapse-expand-icon {
+          order: 2;
+        }
+        .ant-collapse-header-text {
+          order: 1;
+          flex: 1;
+        }
+        .ant-checkbox-wrapper {
+          width: 100%;
+          font-size: 13px !important;
+        }
+        .ant-checkbox + span {
+          padding-left: 8px;
+          width: 100%;
+        }
+      `}</style>
 
       <Collapse
-        defaultActiveKey={['1', '2', '3']}
+        defaultActiveKey={['1', '2', '3', '4', '5']}
         expandIconPosition="end"
         ghost
-        expandIcon={({ isActive }) => (
-          <DownOutlined
-            rotate={isActive ? 180 : 0}
-            className="text-gray-400 text-xs"
-          />
-        )}
+        expandIcon={({ isActive }) =>
+          isActive ? <MinusSquareOutlined /> : <PlusSquareOutlined />
+        }
       >
-        {/* --- 1. Categories (Tree Style) --- */}
-        <Panel
-          header={
-            <span className="font-semibold text-gray-700">Categories</span>
-          }
-          key="1"
-          style={customPanelStyle}
-        >
-          <div className="pl-2 space-y-2">
-            {categories.map((cat, idx) => (
-              <div key={idx}>
-                <div className="flex justify-between text-gray-600 hover:text-blue-600 cursor-pointer text-sm py-1">
-                  <span>{cat.name}</span>
-                  <span className="text-gray-400 text-xs">({cat.count})</span>
-                </div>
-                {/* Sub Categories */}
-                {cat.children && (
-                  <div className="pl-4 border-l-2 border-gray-100 mt-1 space-y-1">
-                    {cat.children.map((sub, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="flex justify-between text-gray-500 hover:text-blue-500 cursor-pointer text-xs py-1"
-                      >
-                        <span>{sub.name}</span>
-                        <span className="text-gray-300">({sub.count})</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </Panel>
-
-        {/* --- 2. Price Range --- */}
-        <Panel
-          header={
-            <span className="font-semibold text-gray-700">Price Range</span>
-          }
-          key="2"
-          style={customPanelStyle}
-        >
-          <div className="px-2">
+        {/* --- 1. PRICE --- */}
+        <Panel header="Price Range" key="1">
+          <div className="ml-2 pl-3 border-l border-gray-300 relative px-2 pt-2 pb-4">
             {/* @ts-ignore */}
             <Slider
               range
-              defaultValue={[0, 5000]}
-              max={10000}
-              onChange={val =>
-                setFilters({ ...filters, minPrice: val[0], maxPrice: val[1] })
-              }
-              trackStyle={{ backgroundColor: '#3b82f6' }}
-              handleStyle={{ borderColor: '#3b82f6' }}
+              defaultValue={[0, 100000]}
+              max={100000}
+              onChange={onChangePrice}
+              trackStyle={{ backgroundColor: '#2563eb' }}
+              handleStyle={{ borderColor: '#2563eb' }}
             />
-            <div className="flex justify-between text-xs text-gray-500 mt-2">
-              <span>Min: ${filters.minPrice || 0}</span>
-              <span>Max: ${filters.maxPrice || 10000}</span>
-            </div>
           </div>
         </Panel>
 
-        {/* --- 3. Brand --- */}
-        <Panel
-          header={<span className="font-semibold text-gray-700">Brand</span>}
-          key="3"
-          style={customPanelStyle}
-        >
-          <Checkbox.Group style={{ width: '100%' }} onChange={onChangeBrand}>
-            <div className="flex flex-col space-y-2">
-              {brands.map(brand => (
-                <Checkbox
-                  key={brand.name}
-                  value={brand.name}
-                  className="text-gray-600 text-sm"
-                >
-                  {brand.name}{' '}
-                  <span className="text-gray-400 text-xs ml-1">
-                    ({brand.count})
-                  </span>
-                </Checkbox>
+        {/* --- 2. BRAND --- */}
+        <Panel header="Brand" key="2">
+          <Checkbox.Group
+            style={{ width: '100%' }}
+            onChange={onChangeBrand}
+            value={filters.brands}
+          >
+            <div className={treeContainer}>
+              {availableBrands.length > 0 ? (
+                availableBrands.map((brand: any, index: number) => (
+                  <TreeItem
+                    key={brand.id}
+                    isLast={index === availableBrands.length - 1}
+                  >
+                    {/* ✅ এখানে value হিসেবে brand.id পাঠানো হচ্ছে */}
+                    <Checkbox value={brand.id}>
+                      <div className="flex justify-between w-full pr-1">
+                        <span>{brand.brandName}</span>
+                        <span className="text-gray-400 text-xs">
+                          ({brand?._count?.products || 0})
+                        </span>
+                      </div>
+                    </Checkbox>
+                  </TreeItem>
+                ))
+              ) : (
+                <div className="text-xs text-gray-400 pl-4">
+                  No brands for this category
+                </div>
+              )}
+            </div>
+          </Checkbox.Group>
+        </Panel>
+
+        {/* --- 3. RAM --- */}
+        <Panel header="RAM" key="3">
+          <Checkbox.Group
+            style={{ width: '100%' }}
+            onChange={onChangeRam}
+            value={filters.ram}
+          >
+            <div className={treeContainer}>
+              {ramOptions.map((ram, index) => (
+                <TreeItem key={ram} isLast={index === ramOptions.length - 1}>
+                  <Checkbox value={ram}>{ram}</Checkbox>
+                </TreeItem>
               ))}
             </div>
           </Checkbox.Group>
         </Panel>
 
-        {/* --- 4. RAM (Clone from image) --- */}
-        <Panel
-          header={<span className="font-semibold text-gray-700">RAM</span>}
-          key="4"
-          style={customPanelStyle}
-        >
-          <div className="flex flex-col space-y-2">
-            {rams.map(ram => (
-              <Checkbox key={ram} value={ram} className="text-gray-600 text-sm">
-                {ram}
-              </Checkbox>
-            ))}
-          </div>
+        {/* --- 4. ROM --- */}
+        <Panel header="Storage" key="4">
+          <Checkbox.Group
+            style={{ width: '100%' }}
+            onChange={onChangeRom}
+            value={filters.rom}
+          >
+            <div className={treeContainer}>
+              {romOptions.map((rom, index) => (
+                <TreeItem key={rom} isLast={index === romOptions.length - 1}>
+                  <Checkbox value={rom}>{rom}</Checkbox>
+                </TreeItem>
+              ))}
+            </div>
+          </Checkbox.Group>
         </Panel>
 
-        {/* --- 5. Customer Rating --- */}
-        <Panel
-          header={
-            <span className="font-semibold text-gray-700">Customer Rating</span>
-          }
-          key="6"
-          style={customPanelStyle}
-        >
-          <div className="space-y-2">
-            {[5, 4, 3, 2, 1].map(star => (
-              <div
-                key={star}
-                onClick={() => setFilters({ ...filters, minRating: star })}
-                className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 p-1 rounded"
-              >
-                <Rate
-                  disabled
-                  defaultValue={star}
-                  className="text-xs text-yellow-400"
-                />
-                <span className="text-xs text-gray-500">& Up</span>
-              </div>
-            ))}
-          </div>
+        {/* --- 5. RATING --- */}
+        <Panel header="Rating" key="5">
+          <Checkbox.Group
+            style={{ width: '100%' }}
+            onChange={onChangeRating}
+            value={filters.rating}
+          >
+            <div className={treeContainer}>
+              {ratingOptions.map((star, index) => (
+                <TreeItem
+                  key={star}
+                  isLast={index === ratingOptions.length - 1}
+                >
+                  <Checkbox value={star}>{star} Stars & Up</Checkbox>
+                </TreeItem>
+              ))}
+            </div>
+          </Checkbox.Group>
         </Panel>
       </Collapse>
     </div>

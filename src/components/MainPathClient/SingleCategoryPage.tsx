@@ -1,4 +1,3 @@
-// components/MainPathClient/SingleCategoryPage.tsx
 'use client'
 
 import { useDebounce } from '@/hooks/useDebounce'
@@ -34,11 +33,10 @@ const EmptyIcon = () => (
 )
 
 const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
-  // State
+  // State for Drawer
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
 
   // ✅ Responsive State (Hydration Safe)
-  // ডিফল্ট false রাখা নিরাপদ, useEffect এর মাধ্যমে পরে আপডেট হবে
   const [isDesktop, setIsDesktop] = useState(false)
 
   // Search & Pagination State
@@ -48,9 +46,14 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc')
 
-  // ✅ WINDOW RESIZE LOGIC (Hydration Safe)
+  // ✅ Filter State (Updated to support Arrays)
+  // Format: { brand: ["A", "B"], ram: ["8GB"], price: {min: 0, max: 100} }
+  const [filters, setFilters] = useState<any>({})
+
+  console.log('filters', filters)
+
+  // ✅ WINDOW RESIZE LOGIC
   useEffect(() => {
-    // এই ফাংশনটি স্ক্রিন সাইজ চেক করবে
     const handleResize = () => {
       if (window.innerWidth >= 992) {
         setIsDesktop(true)
@@ -60,26 +63,24 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
       }
     }
 
-    // প্রথমবার লোড হওয়ার সময় চেক করা
+    // Check on mount
     handleResize()
 
-    // রিসাইজ ইভেন্ট লিসেনার যোগ করা
+    // Add listener
     window.addEventListener('resize', handleResize)
 
-    // ক্লিনআপ ফাংশন
+    // Cleanup
     return () => window.removeEventListener('resize', handleResize)
-  }, []) // Empty array মানে শুধু মাউন্ট হওয়ার পর রান হবে
+  }, [])
 
-  // Filter State
-  const [filters, setFilters] = useState<{
-    minPrice?: number
-    maxPrice?: number
-    minRating?: number
-    brand?: string
-  }>({})
-
+  // Debouncing
   const debouncedSearchTerm = useDebounce(searchTerm, 500)
   const debouncedFilters = useDebounce(filters, 500)
+
+  // ✅ DEBUGGING: See the final object being sent to API
+  useEffect(() => {
+    // console.log("Sending to API:", { slug: params.slug, ...debouncedFilters })
+  }, [debouncedFilters, params.slug])
 
   // RTK Query
   const { data, isLoading, isFetching } = useGetSingleCategoryBySlugQuery({
@@ -89,7 +90,7 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
     limit,
     sortBy,
     sortOrder,
-    ...debouncedFilters,
+    ...debouncedFilters, // Spread the array/object filters here
   })
 
   const category = data?.data?.category
@@ -121,10 +122,7 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
           </div>
 
           <div className="flex items-center gap-3 w-full md:w-auto">
-            {/* ✅ MOBILE FILTER BUTTON 
-               - isDesktop সত্য হলে বাটন দেখাবে না (null)
-               - মিথ্যা হলে দেখাবে
-            */}
+            {/* ✅ MOBILE FILTER BUTTON (Visible only on Mobile/Tablet) */}
             {!isDesktop && (
               <Button
                 className="flex items-center gap-2"
@@ -139,13 +137,14 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
         </div>
 
         <div className="flex gap-6 items-start relative">
-          {/* ✅ DESKTOP SIDEBAR
-             - isDesktop সত্য হলে রেন্ডার হবে
-             - মিথ্যা হলে রেন্ডার হবে না (hidden)
-          */}
+          {/* ✅ DESKTOP SIDEBAR (Visible only on Desktop >= 992px) */}
           {isDesktop && (
             <aside className="w-72 shrink-0 sticky top-24 z-10 block transition-all">
-              <FilterSidebar filters={filters} setFilters={setFilters} />
+              <FilterSidebar
+                filters={filters}
+                setFilters={setFilters}
+                categorySlug={params.slug} // ✅ Passing Slug for Dynamic Brands
+              />
             </aside>
           )}
 
@@ -161,6 +160,7 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
             <FilterSidebar
               filters={filters}
               setFilters={setFilters}
+              categorySlug={params.slug} // ✅ Passing Slug here too
               className="border-none shadow-none bg-transparent"
             />
           </Drawer>
@@ -179,19 +179,19 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
 
             <div className="min-h-[500px]">
               {isLoading || isFetching ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-                  {[...Array(8)].map((_, i) => (
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+                  {[...Array(10)].map((_, i) => (
                     <ProductSkeleton key={i} />
                   ))}
                 </div>
               ) : products.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
                   {products.map((product: any) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center py-20 bg-white rounded-sm border border-gray-100  ">
+                <div className="flex flex-col items-center justify-center py-20 bg-white rounded-sm border border-gray-100">
                   <EmptyIcon />
                   <p className="text-gray-500 font-medium">
                     No products match your filters.

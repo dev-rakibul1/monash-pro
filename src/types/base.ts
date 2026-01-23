@@ -20,6 +20,12 @@ export type ICategoryQuery = {
   maxPrice?: number
 }
 
+export interface IMeta {
+  limit: string
+  page: string
+  total: string
+}
+
 export interface Category {
   id: string
   name: string
