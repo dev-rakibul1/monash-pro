@@ -1,0 +1,90 @@
+{
+  "id": "prod-123",
+  "brand": "Apple",
+  "model": "iPhone 15 Pro",
+  "productType": "MOBILE_PHONES",
+  "description": "Lightweight titanium iPhone featuring the powerful A17 Pro chip.",
+  "tags": ["Apple", "iPhone", "Titanium", "5G", "A17 Pro", "iOS", "Flagship"],
+  "features": [
+    "Aerospace Titanium: Strong, lightweight Grade-5 titanium frame for premium durability.",
+    "A17 Pro Chip: World's fastest mobile chip for pro-level gaming performance.",
+    "48MP Main Camera: High-resolution lens for incredible detail and color accuracy.",
+    "Action Button: Customizable shortcut button for your favorite phone functions.",
+    "USB-C 3.0: High-speed data transfers up to 10Gbps via USB-C.",
+    "ProMotion Display: Fluid 120Hz refresh rate for super smooth scrolling.",
+    "Dynamic Island: Interactive notch for real-time alerts and live activities.",
+    "Ceramic Shield: Toughest smartphone glass for superior drop protection.",
+    "All-Day Battery: Up to 23 hours of continuous video playback."
+  ],
+  "faqs": [
+    {
+      "question": "Does it have a memory card slot?",
+      "answer": "No, it relies on internal storage and cloud services."
+    },
+    {
+      "question": "Is the battery life good?",
+      "answer": "Yes, it provides up to 23 hours of video playback."
+    },
+    {
+      "question": "What charger does it use?",
+      "answer": "It uses a USB-C cable for charging and data."
+    }
+  ],
+  "mobilePhonesDetails": {
+    "productId": "prod-123",
+    "isOfficial": true,
+    "realiseDate": "2023-09-22",
+    "status": "Available",
+    "operatingSystem": "iOS 17",
+    "ui": "iOS UI",
+    "antutuScore": 1540000,
+    "batteryCapacity": "3274 mAh",
+    "chargingWatt": "20W Wired, 15W MagSafe",
+    "chipset": "Apple A17 Pro (3 nm)",
+    "cpu": "Hexa-core (2x3.78 GHz + 4x2.11 GHz)",
+    "gpu": "Apple GPU (6-core graphics)",
+    "displaySize": "6.1 inches",
+    "displayType": "LTPO Super Retina XDR OLED",
+    "refreshRate": "120Hz",
+    "resolution": "1179 x 2556 pixels",
+    "protection": "Ceramic Shield glass",
+    "rearCamera": "48MP (Wide) + 12MP (Telephoto) + 12MP (Ultrawide)",
+    "frontCamera": "12MP (Wide)",
+    "cameraFeatures": "Dual-LED dual-tone flash, HDR, Cinematic mode",
+    "videoRecording": "4K@24/25/30/60fps, 10-bit HDR",
+    "frontVideoRec": "4K@24/25/30/60fps, gyro-EIS",
+    "dimensions": "146.6 x 70.6 x 8.3 mm",
+    "weight": "187g",
+    "bodyMaterial": "Glass front/back (Corning), titanium frame (grade 5)",
+    "ipRating": "IP68 dust/water resistant",
+    "simType": "Nano-SIM and eSIM",
+    "networkTech": "GSM / CDMA / HSPA / EVDO / LTE / 5G",
+    "wifi": "Wi-Fi 802.11 a/b/g/n/ac/6e",
+    "bluetooth": "5.3, A2DP, LE",
+    "usb": "USB Type-C 3.0, DisplayPort",
+    "loudspeakerType": "Stereo speakers",
+    "nfc": true,
+    "has3_5mmJack": false,
+    "infraredPort": false,
+    "radio": false,
+    "wirelessCharging": true,
+    "memoryCardSlot": "No",
+    "colors": [
+      "Black Titanium",
+      "White Titanium",
+      "Blue Titanium",
+      "Natural Titanium"
+    ],
+    "sensors": [
+      "Face ID",
+      "accelerometer",
+      "gyro",
+      "proximity",
+      "compass",
+      "barometer"
+    ],
+    "boxContent": ["iPhone 15 Pro", "USB-C Charge Cable", "Documentation"]
+  },
+  "ram": ["8GB"],
+  "rom": ["128GB", "256GB", "512GB", "1TB"]
+}
