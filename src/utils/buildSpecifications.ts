@@ -71,50 +71,73 @@ export const useBuildSpecifications = (
         break
 
       case ENUM_PRODUCT_TYPE.MOBILE_PHONES:
-        // আপনার প্যাটার্ন অনুযায়ী সব মোবাইল ফিল্ড এখানে যোগ করা হলো
-        push('Official Release', fields.isOfficial ? 'Yes' : 'No')
-        push('Realise Date', fields.realiseDate)
-        push('Status', fields.status)
-        push('Operating System', fields.operatingSystem)
-        push('User Interface', fields.ui)
-        push('AnTuTu Score', fields.antutuScore)
-        push('Battery Capacity', fields.batteryCapacity)
-        push('Charging Watt', fields.chargingWatt)
-        push('Wireless Charging', fields.wirelessCharging ? 'Yes' : 'No')
-        push('Chipset', fields.chipset)
-        push('CPU', fields.cpu)
-        push('GPU', fields.gpu)
+        // ================= 1. GENERAL INFO (সাধারণ তথ্য) =================
+        // প্রথমে কাস্টমার জানতে চায় ফোনটি কবে এসেছে এবং স্ট্যাটাস কী
+        push('Status', fields.status) // Available / Upcoming
+        push('Release Date', fields.realiseDate)
+        push('Official Warranty', fields.isOfficial ? 'Yes' : 'No')
+
+        // ================= 2. BODY & DESIGN (বডি এবং ডিজাইন) =================
+        // ফোনের ফিজিক্যাল গঠন কেমন
+        push('Dimensions', fields.dimensions)
+        push('Weight', fields.weight)
+        push('Build Material', fields.bodyMaterial)
+        push('SIM Type', fields.simType)
+        push('IP Rating', fields.ipRating) // Water/Dust resistance
+        push('Colors', fields.colors)
+
+        // ================= 3. DISPLAY (ডিসপ্লে) =================
+        // স্ক্রিন কোয়ালিটি খুব গুরুত্বপূর্ণ
+        push('Display Type', fields.displayType) // AMOLED / IPS
         push('Display Size', fields.displaySize)
-        push('Display Type', fields.displayType)
         push('Resolution', fields.resolution)
         push('Refresh Rate', fields.refreshRate)
         push('Protection', fields.protection)
+
+        // ================= 4. PLATFORM & MEMORY (পারফরম্যান্স) =================
+        // গেমার এবং হেভি ইউজারদের জন্য এই পার্ট
+        push('Operating System', fields.operatingSystem)
+        push('User Interface (UI)', fields.ui)
+        push('Chipset', fields.chipset)
+        push('CPU', fields.cpu)
+        push('GPU', fields.gpu)
+        push('RAM Options', fields.ram)
+        push('Storage (ROM)', fields.rom)
+        push('Card Slot', fields.memoryCardSlot)
+        push('AnTuTu Score', fields.antutuScore)
+
+        // ================= 5. MAIN CAMERA (পেছনের ক্যামেরা) =================
         push('Rear Camera', fields.rearCamera)
-        push('Front Camera', fields.frontCamera)
         push('Camera Features', fields.cameraFeatures)
         push('Video Recording', fields.videoRecording)
-        push('Front Video Recording', fields.frontVideoRec)
-        push('Body Material', fields.bodyMaterial)
-        push('Dimensions', fields.dimensions)
-        push('Weight', fields.weight)
-        push('SIM Type', fields.simType)
-        push('Network Tech', fields.networkTech)
-        push('Wifi', fields.wifi)
-        push('Bluetooth', fields.bluetooth)
-        push('USB', fields.usb)
-        push('IP Rating', fields.ipRating)
-        push('Memory Card Slot', fields.memoryCardSlot)
+
+        // ================= 6. SELFIE CAMERA (সামনের ক্যামেরা) =================
+        push('Front Camera', fields.frontCamera)
+        push('Front Video Rec', fields.frontVideoRec)
+
+        // ================= 7. SOUND & MULTIMEDIA (সাউন্ড) =================
         push('Loudspeaker', fields.loudspeakerType)
-        push('NFC', fields.nfc ? 'Yes' : 'No')
         push('3.5mm Jack', fields.has3_5mmJack ? 'Yes' : 'No')
+
+        // ================= 8. CONNECTIVITY (কানেক্টিভিটি) =================
+        push('Network Technology', fields.networkTech) // 5G/4G
+        push('WLAN (WiFi)', fields.wifi)
+        push('Bluetooth', fields.bluetooth)
+        push('GPS/Navigation', 'Yes') // সাধারণত সব ফোনেই থাকে, ম্যানুয়ালি বা ডাটা থেকে দিতে পারেন
+        push('NFC', fields.nfc ? 'Yes' : 'No')
         push('Infrared Port', fields.infraredPort ? 'Yes' : 'No')
         push('Radio', fields.radio ? 'Yes' : 'No')
-        push('Colors', fields.colors)
+        push('USB', fields.usb)
+
+        // ================= 9. BATTERY & CHARGING (ব্যাটারি) =================
+        push('Battery Capacity', fields.batteryCapacity)
+        push('Charging Speed', fields.chargingWatt)
+        push('Wireless Charging', fields.wirelessCharging ? 'Yes' : 'No')
+
+        // ================= 10. FEATURES & OTHERS (অন্যান্য) =================
         push('Sensors', fields.sensors)
         push('Box Content', fields.boxContent)
-        // RAM/ROM options যদি আপনার product অবজেক্টে থাকে তবে নিচের গুলো থাকবে
-        push('RAM Options', fields.ram)
-        push('ROM Options', fields.rom)
+
         break
 
       case ENUM_PRODUCT_TYPE.COMPUTERS_LAPTOPS:
