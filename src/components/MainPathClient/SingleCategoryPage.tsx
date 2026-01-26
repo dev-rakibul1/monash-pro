@@ -96,6 +96,10 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
   const category = data?.data?.category
   const products = data?.data?.products || []
   const meta = data?.meta
+  const singleProduct = products[0] || []
+
+  // console.log('products', products)
+  // console.log('product types', singleProduct)
 
   const handlePageChange = (newPage: number) => setPage(newPage)
   const handleLimitChange = (newLimit: number) => {
@@ -144,6 +148,7 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
                 filters={filters}
                 setFilters={setFilters}
                 categorySlug={params.slug} // ✅ Passing Slug for Dynamic Brands
+                product={singleProduct}
               />
             </aside>
           )}
@@ -162,6 +167,7 @@ const SingleCategoryPage = ({ params }: { params: { slug: string } }) => {
               setFilters={setFilters}
               categorySlug={params.slug} // ✅ Passing Slug here too
               className="border-none shadow-none bg-transparent"
+              product={singleProduct}
             />
           </Drawer>
 

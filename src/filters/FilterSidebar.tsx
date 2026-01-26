@@ -1,6 +1,7 @@
 'use client'
 
 import { useGetAllBrandQuery } from '@/redux/APIs/brands/brandAPIs'
+import { IProduct } from '@/types/type.product'
 import { MinusSquareOutlined, PlusSquareOutlined } from '@ant-design/icons'
 import { Checkbox, Collapse, Slider } from 'antd'
 
@@ -20,6 +21,7 @@ type FilterProps = {
   setFilters: (filters: FilterState) => void
   categorySlug: string
   className?: string
+  product: Partial<IProduct>
 }
 
 const FilterSidebar = ({
@@ -27,6 +29,7 @@ const FilterSidebar = ({
   setFilters,
   categorySlug,
   className,
+  product,
 }: FilterProps) => {
   // 1. Dynamic Brand Fetching
   const { data: brandData } = useGetAllBrandQuery({
@@ -36,7 +39,7 @@ const FilterSidebar = ({
 
   const availableBrands = brandData?.brands || []
 
-  console.log(availableBrands)
+  console.log('product', product)
 
   // Static Options
   const ramOptions = ['4GB', '8GB', '12GB', '16GB', '32GB']
