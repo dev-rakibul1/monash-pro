@@ -2,18 +2,19 @@
 
 import { useGetAllBrandQuery } from '@/redux/APIs/brands/brandAPIs'
 import { IProduct } from '@/types/type.product'
-import { MinusSquareOutlined, PlusSquareOutlined } from '@ant-design/icons'
+import { DownOutlined } from '@ant-design/icons'
 import { Checkbox, Collapse, Slider } from 'antd'
+import { useState } from 'react'
+import { getDynamicFilters } from './filterConstants'
 
 const { Panel } = Collapse
 
-// টাইপ ডেফিনিশন
+// --- TYPE DEFINITIONS ---
 type FilterState = {
-  brands?: string[] // এখন এখানে ব্র্যান্ডের ID গুলো থাকবে (e.g. ["123", "456"])
-  ram?: string[]
-  rom?: string[]
+  brands?: string[]
   rating?: number[]
   price?: { min: number; max: number }
+  [key: string]: any
 }
 
 type FilterProps = {
@@ -31,209 +32,323 @@ const FilterSidebar = ({
   className,
   product,
 }: FilterProps) => {
-  // 1. Dynamic Brand Fetching
+  // 1. DATA & LOGIC
   const { data: brandData } = useGetAllBrandQuery({
     category: categorySlug,
     pollingInterval: 60000,
   })
 
   const availableBrands = brandData?.brands || []
+  const productType = product?.productType || ''
+  const dynamicFilters = getDynamicFilters(productType!)
 
-  console.log('product', product)
+  // 2. STATE MANAGEMENT
+  const allKeys = [
+    'price',
+    'brand',
+    'rating',
+    ...dynamicFilters.map(f => f.key),
+  ]
+  const [activeKeys, setActiveKeys] = useState<string[]>(allKeys)
 
-  // Static Options
-  const ramOptions = ['4GB', '8GB', '12GB', '16GB', '32GB']
-  const romOptions = ['64GB', '128GB', '256GB', '512GB', '1TB']
-  const ratingOptions = [5, 4, 3, 2, 1]
-
-  // --- HANDLERS ---
-  // ১. Brands Handler
-  const onChangeBrand = (checkedValues: any[]) => {
-    // checkedValues এখন ব্র্যান্ডের ID এর অ্যারে হবে
-    setFilters({ ...filters, brands: checkedValues })
+  // 3. HANDLERS
+  const handleCollapseChange = (keys: string | string[]) => {
+    setActiveKeys(typeof keys === 'string' ? [keys] : keys)
   }
 
-  // ২. RAM Handler
-  const onChangeRam = (checkedValues: any[]) => {
-    setFilters({ ...filters, ram: checkedValues })
+  const handleFilterChange = (key: string, values: any[]) => {
+    setFilters({ ...filters, [key]: values })
   }
 
-  // ৩. ROM Handler
-  const onChangeRom = (checkedValues: any[]) => {
-    setFilters({ ...filters, rom: checkedValues })
-  }
-
-  // ৪. Rating Handler
-  const onChangeRating = (checkedValues: any[]) => {
-    setFilters({ ...filters, rating: checkedValues })
-  }
-
-  // ৫. Price Handler
   const onChangePrice = (value: number[]) => {
-    setFilters({
-      ...filters,
-      price: { min: value[0], max: value[1] },
-    })
+    setFilters({ ...filters, price: { min: value[0], max: value[1] } })
   }
 
-  // --- TREE HELPER ---
-  const TreeItem = ({
+  // =========================================================
+  // 🎨 CHILD TREE ITEM (Inner Level)
+  // =========================================================
+  const ChildTreeItem = ({
     isLast,
-    children,
+    label,
+    value,
   }: {
     isLast: boolean
-    children: React.ReactNode
+    label: string
+    value: string | number
   }) => (
-    <div className="relative flex items-center pl-4 py-1 text-[13px] text-gray-700 hover:text-blue-600 cursor-pointer leading-snug">
+    <div className="relative flex items-center pl-[28px] py-[4px] group transition-colors hover:bg-gray-50 rounded-r-md -ml-2 pr-2 cursor-pointer">
+      {/* ─── Child Vertical Line ─── */}
       <span
-        className={`absolute left-0 top-0 w-px bg-gray-300 ${isLast ? 'h-1/2' : 'h-full'}`}
+        className={`absolute left-[14px] top-0 w-[1px] bg-gray-300 group-hover:bg-gray-400 transition-colors ${
+          isLast ? 'h-[50%]' : 'h-full'
+        }`}
       ></span>
-      <span className="absolute left-0 top-1/2 w-3 h-px bg-gray-300"></span>
-      {children}
+
+      {/* ─── Child Horizontal Line ─── */}
+      <span className="absolute left-[14px] top-[50%] w-[10px] h-[1px] bg-gray-300 group-hover:bg-gray-400 transition-colors"></span>
+
+      {/* ─── Checkbox & Label ─── */}
+      <Checkbox value={value} className="w-full custom-checkbox z-10">
+        <span className="text-[14px] text-gray-600 ml-2 font-medium group-hover:text-gray-900 transition-colors leading-tight select-none">
+          {label}
+        </span>
+      </Checkbox>
     </div>
   )
 
-  const treeContainer = 'ml-2 pl-0 relative'
+  // =========================================================
+  // 🎨 PARENT HEADER COMPONENT (Root Level)
+  // =========================================================
+  const RootHeader = ({
+    title,
+    count,
+    itemKey,
+    isLastPanel,
+  }: {
+    title: string
+    count?: number
+    itemKey: string
+    isLastPanel?: boolean
+  }) => {
+    const isActive = activeKeys.includes(itemKey)
+
+    return (
+      <div className="relative flex items-center w-full select-none group h-full">
+        {/* ─── Root Connector Lines (Outside the Panel) ─── 
+            These lines connect the Main Trunk to this Header 
+        */}
+        <div className="absolute -left-[24px] top-1/2 -mt-px w-[16px] h-[1px] bg-gray-300"></div>
+
+        {/* Cover the bottom part of the vertical line if this is the last panel 
+            to make it look like an 'L' shape instead of a 'T'
+        */}
+        {isLastPanel && (
+          <div className="absolute -left-[25px] top-1/2 h-[50px] w-[2px] bg-white"></div>
+        )}
+
+        <div className="flex items-center justify-between w-full pl-2">
+          <span className="text-[15px] font-bold text-gray-800 tracking-wide group-hover:text-black transition-colors">
+            {title}
+          </span>
+          <div className="flex items-center gap-2">
+            {count !== undefined && count > 0 && (
+              <span className="text-[10px] text-gray-500 bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded font-semibold">
+                {count}
+              </span>
+            )}
+            <DownOutlined
+              className={`text-[11px] text-gray-400 transition-transform duration-300 ease-in-out transform ${
+                isActive ? 'rotate-180' : 'rotate-0'
+              }`}
+            />
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div
-      className={`bg-white p-2 border border-gray-200 rounded-lg w-full ${className}`}
+    <aside
+      className={`relative w-full bg-white rounded-lg border border-gray-100 shadow-sm pl-4 py-2 ${className} filter-sidebar-wrapper`}
     >
+      {/* ─── MAIN ROOT TRUNK ─── 
+          The continuous vertical line running down the left side 
+      */}
+      <div className="absolute left-[16px] top-[24px] bottom-[24px] w-[1px] bg-gray-300"></div>
+
+      {/* 🎨 CSS OVERRIDES */}
       <style jsx global>{`
-        .ant-collapse-ghost .ant-collapse-item .ant-collapse-header {
-          padding: 8px 0px !important;
-          font-size: 14px;
-          font-weight: 600;
+        /* --- Collapse Styling --- */
+        .filter-sidebar-wrapper .ant-collapse-ghost > .ant-collapse-item {
+          border-bottom: none; /* Removed borders to emphasize tree lines */
+          margin-bottom: 4px;
         }
-        .ant-collapse-expand-icon {
-          order: 2;
+
+        /* Header Padding */
+        .filter-sidebar-wrapper .ant-collapse-header {
+          padding: 8px 16px 8px 8px !important; /* Adjusted for lines */
+          align-items: center !important;
+          background: transparent !important;
         }
-        .ant-collapse-header-text {
-          order: 1;
-          flex: 1;
+
+        /* Content Box - Indented */
+        .filter-sidebar-wrapper .ant-collapse-content-box {
+          padding: 0 16px 12px 24px !important; /* Indented for hierarchy */
+          border-left: 1px solid transparent; /* Placeholder */
         }
-        .ant-checkbox-wrapper {
-          width: 100%;
-          font-size: 13px !important;
+
+        /* --- Checkbox Customization --- */
+        .filter-sidebar-wrapper .ant-checkbox-inner {
+          border-color: #d1d5db;
+          border-radius: 4px;
+          width: 16px;
+          height: 16px;
         }
-        .ant-checkbox + span {
-          padding-left: 8px;
-          width: 100%;
+        .filter-sidebar-wrapper .ant-checkbox-checked .ant-checkbox-inner {
+          background-color: #1f2937;
+          border-color: #1f2937;
+        }
+        .filter-sidebar-wrapper
+          .ant-checkbox-wrapper:hover
+          .ant-checkbox-inner {
+          border-color: #1f2937;
+        }
+        .filter-sidebar-wrapper .ant-checkbox + span {
+          padding-left: 0;
+        }
+
+        /* --- Custom Scrollbar --- */
+        .custom-tree-scroll::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-tree-scroll::-webkit-scrollbar-thumb {
+          background-color: #e5e7eb;
+          border-radius: 10px;
         }
       `}</style>
 
       <Collapse
-        defaultActiveKey={['1', '2', '3', '4', '5']}
-        expandIconPosition="end"
+        activeKey={activeKeys}
+        onChange={handleCollapseChange}
         ghost
-        expandIcon={({ isActive }) =>
-          isActive ? <MinusSquareOutlined /> : <PlusSquareOutlined />
-        }
+        expandIcon={() => null}
+        destroyInactivePanel={false}
       >
-        {/* --- 1. PRICE --- */}
-        <Panel header="Price Range" key="1">
-          <div className="ml-2 pl-3 border-l border-gray-300 relative px-2 pt-2 pb-4">
+        {/* ================= 1. PRICE RANGE ================= */}
+        <Panel
+          header={<RootHeader title="Price Range" itemKey="price" />}
+          key="price"
+        >
+          <div className="px-1 pt-2 pb-1 pl-4 relative">
+            {/* Connector line for content */}
+            <div className="absolute left-[0px] top-0 bottom-1/2 w-[1px] bg-gray-200"></div>
+
             {/* @ts-ignore */}
             <Slider
               range
               defaultValue={[0, 100000]}
               max={100000}
               onChange={onChangePrice}
-              trackStyle={{ backgroundColor: '#2563eb' }}
-              handleStyle={{ borderColor: '#2563eb' }}
+              trackStyle={{ backgroundColor: '#1f2937', height: 4 }}
+              handleStyle={{
+                borderColor: '#1f2937',
+                backgroundColor: '#fff',
+                opacity: 1,
+                boxShadow: '0 2px 4px rgba(0,0,0,0.15)',
+                height: 14,
+                width: 14,
+                marginTop: -5,
+              }}
+              railStyle={{ backgroundColor: '#e5e7eb', height: 4 }}
             />
+            <div className="flex justify-between text-[12px] text-gray-500 mt-2 font-medium">
+              <span className="bg-gray-50 px-2 py-0.5 rounded border border-gray-100">
+                0 ৳
+              </span>
+              <span className="bg-gray-50 px-2 py-0.5 rounded border border-gray-100">
+                100K+ ৳
+              </span>
+            </div>
           </div>
         </Panel>
 
-        {/* --- 2. BRAND --- */}
-        <Panel header="Brand" key="2">
-          <Checkbox.Group
-            style={{ width: '100%' }}
-            onChange={onChangeBrand}
-            value={filters.brands}
-          >
-            <div className={treeContainer}>
+        {/* ================= 2. BRANDS ================= */}
+        <Panel
+          header={
+            <RootHeader
+              title="Brands"
+              count={availableBrands.length}
+              itemKey="brand"
+            />
+          }
+          key="brand"
+        >
+          <div className="max-h-[260px] overflow-y-auto custom-tree-scroll pr-1 relative">
+            {/* Vertical connector line for the children group */}
+            <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+
+            <Checkbox.Group
+              className="w-full flex flex-col"
+              onChange={vals => handleFilterChange('brands', vals)}
+              value={filters.brands}
+            >
               {availableBrands.length > 0 ? (
                 availableBrands.map((brand: any, index: number) => (
-                  <TreeItem
+                  <ChildTreeItem
                     key={brand.id}
+                    value={brand.id}
+                    label={brand.brandName}
                     isLast={index === availableBrands.length - 1}
-                  >
-                    {/* ✅ এখানে value হিসেবে brand.id পাঠানো হচ্ছে */}
-                    <Checkbox value={brand.id}>
-                      <div className="flex justify-between w-full pr-1">
-                        <span>{brand.brandName}</span>
-                        <span className="text-gray-400 text-xs">
-                          ({brand?._count?.products || 0})
-                        </span>
-                      </div>
-                    </Checkbox>
-                  </TreeItem>
+                  />
                 ))
               ) : (
-                <div className="text-xs text-gray-400 pl-4">
-                  No brands for this category
+                <div className="pl-6 text-[13px] text-gray-400 italic py-1">
+                  No brands found
                 </div>
               )}
-            </div>
-          </Checkbox.Group>
+            </Checkbox.Group>
+          </div>
         </Panel>
 
-        {/* --- 3. RAM --- */}
-        <Panel header="RAM" key="3">
-          <Checkbox.Group
-            style={{ width: '100%' }}
-            onChange={onChangeRam}
-            value={filters.ram}
-          >
-            <div className={treeContainer}>
-              {ramOptions.map((ram, index) => (
-                <TreeItem key={ram} isLast={index === ramOptions.length - 1}>
-                  <Checkbox value={ram}>{ram}</Checkbox>
-                </TreeItem>
-              ))}
-            </div>
-          </Checkbox.Group>
-        </Panel>
-
-        {/* --- 4. ROM --- */}
-        <Panel header="Storage" key="4">
-          <Checkbox.Group
-            style={{ width: '100%' }}
-            onChange={onChangeRom}
-            value={filters.rom}
-          >
-            <div className={treeContainer}>
-              {romOptions.map((rom, index) => (
-                <TreeItem key={rom} isLast={index === romOptions.length - 1}>
-                  <Checkbox value={rom}>{rom}</Checkbox>
-                </TreeItem>
-              ))}
-            </div>
-          </Checkbox.Group>
-        </Panel>
-
-        {/* --- 5. RATING --- */}
-        <Panel header="Rating" key="5">
-          <Checkbox.Group
-            style={{ width: '100%' }}
-            onChange={onChangeRating}
-            value={filters.rating}
-          >
-            <div className={treeContainer}>
-              {ratingOptions.map((star, index) => (
-                <TreeItem
+        {/* ================= 3. RATING ================= */}
+        <Panel
+          header={<RootHeader title="Rating" itemKey="rating" />}
+          key="rating"
+        >
+          <div className="relative">
+            <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+            <Checkbox.Group
+              className="w-full flex flex-col"
+              onChange={vals => handleFilterChange('rating', vals)}
+              value={filters.rating}
+            >
+              {[5, 4, 3, 2, 1].map((star, index) => (
+                <ChildTreeItem
                   key={star}
-                  isLast={index === ratingOptions.length - 1}
-                >
-                  <Checkbox value={star}>{star} Stars & Up</Checkbox>
-                </TreeItem>
+                  value={star}
+                  label={`${star} Stars & Up`}
+                  isLast={index === 4}
+                />
               ))}
-            </div>
-          </Checkbox.Group>
+            </Checkbox.Group>
+          </div>
         </Panel>
+
+        {/* ================= 4. DYNAMIC FILTERS ================= */}
+        {dynamicFilters.map((filter, index) => (
+          <Panel
+            header={
+              <RootHeader
+                title={filter.label}
+                count={filter.options.length}
+                itemKey={filter.key}
+                // Check if this is truly the last item in the whole sidebar
+                isLastPanel={index === dynamicFilters.length - 1}
+              />
+            }
+            key={filter.key}
+          >
+            <div className="max-h-[200px] overflow-y-auto custom-tree-scroll pr-1 relative">
+              <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+              <Checkbox.Group
+                className="w-full flex flex-col"
+                onChange={vals => handleFilterChange(filter.key, vals)}
+                value={filters[filter.key]}
+              >
+                {filter.options.map((option, idx) => (
+                  <ChildTreeItem
+                    key={`${filter.key}-${option.value}`}
+                    value={option.value}
+                    label={option.label}
+                    isLast={idx === filter.options.length - 1}
+                  />
+                ))}
+              </Checkbox.Group>
+            </div>
+          </Panel>
+        ))}
       </Collapse>
-    </div>
+    </aside>
   )
 }
 
