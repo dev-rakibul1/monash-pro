@@ -28,6 +28,9 @@ import { ProductType } from './unions'
 
 // Base product interface (all common fields)
 export interface IProduct {
+  weight(weight: any): unknown
+  warranty: string
+  sku(arg0: string, sku: any): unknown
   // common fields
   id: string
   name: string
