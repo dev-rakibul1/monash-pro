@@ -1,10 +1,10 @@
 import {
-  Category,
-  FAQ,
-  LogisticsType,
-  ProductStatus,
-  Review,
-  Variant,
+    Category,
+    FAQ,
+    LogisticsType,
+    ProductStatus,
+    Review,
+    Variant,
 } from './base'
 import { IAutomotiveAccessoryFormValues } from './type.automotiveAccessory'
 import { IBeautyCosmeticsFormValues } from './type.beauty'
@@ -104,7 +104,7 @@ export interface IProduct {
   automotiveAccessoriesDetails?: IAutomotiveAccessoryFormValues
   beautyCosmeticsDetails?: IBeautyCosmeticsFormValues
   booksStationeryDetails?: IBooksStationeryFormValues
-  computersLaptopsDetails?: IComputerLaptopFormValues
+  computerLaptopDetails?: IComputerLaptopFormValues
   electronicsDetails?: IElectronicsFormValues
   gadgetToolsDetails?: IGadgetFormValues
   gardeningToolsDetails?: IGardeningToolFormValues //gardening dupplicate
