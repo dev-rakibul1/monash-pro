@@ -1,6 +1,30 @@
 // utils/filterConstants.ts
-import { ENUM_PRODUCT_TYPE } from '@/lib/role'
-// Make sure this path matches where your ProductType enum is defined
+
+// আপনার প্রোজেক্টে যেখানে ProductType Enum আছে সেখান থেকে ইমপোর্ট করুন
+// অথবা ম্যানুয়ালি ডিফাইন করুন যদি টাইপ ফাইলে থাকে
+export enum ENUM_PRODUCT_TYPE {
+  ELECTRONICS = 'electronics',
+  MOBILE_PHONES = 'mobile_phones',
+  COMPUTERS_LAPTOPS = 'computers_laptops',
+  SMART_WATCHES = 'smart_watches',
+  CLOTHING = 'clothing',
+  SHOES_FOOTWEAR = 'shoes_footwear',
+  FURNITURE = 'furniture',
+  HOME_APPLIANCES = 'home_appliances',
+  KITCHEN_APPLIANCES = 'kitchen_appliances',
+  JEWELLERY = 'jewellery',
+  SPORTS_FITNESS = 'sports_fitness',
+  TOYS_GAMES = 'toys_games',
+  BEAUTY_COSMETICS = 'beauty_cosmetics',
+  HEALTH_PERSONAL_CARE = 'health_personal_care',
+  GROCERIES = 'groceries',
+  MEDICINE_PHARMACY = 'medicine_pharmacy',
+  BOOKS_STATIONERY = 'books_stationery',
+  AUTOMOTIVE_ACCESSORIES = 'automotive_accessories',
+  PET_SUPPLIES = 'pet_supplies',
+  GARDENING_TOOLS = 'gardening_tools',
+  GADGET_TOOLS = 'gadget_tools',
+}
 
 export type FilterOption = {
   label: string
@@ -8,15 +32,14 @@ export type FilterOption = {
 }
 
 export type FilterConfig = {
-  key: string // matches the field name in your Prisma schema or frontend state
-  label: string // UI Display Name
+  key: string // এটি আপনার স্কিমা/সার্ভিসের ফিল্ডের নামের সাথে মিলতে হবে
+  label: string
   options: FilterOption[]
 }
 
 // =========================================================
-// 1. ELECTRONICS & COMPUTING CONSTANTS
+// 1. TECH & ELECTRONICS CONSTANTS
 // =========================================================
-
 const RAM_OPTIONS = [
   { label: '2GB', value: '2GB' },
   { label: '4GB', value: '4GB' },
@@ -39,13 +62,10 @@ const PROCESSOR_OPTIONS = [
   { label: 'Intel Core i3', value: 'Intel Core i3' },
   { label: 'Intel Core i5', value: 'Intel Core i5' },
   { label: 'Intel Core i7', value: 'Intel Core i7' },
-  { label: 'Intel Core i9', value: 'Intel Core i9' },
   { label: 'AMD Ryzen 3', value: 'AMD Ryzen 3' },
   { label: 'AMD Ryzen 5', value: 'AMD Ryzen 5' },
-  { label: 'AMD Ryzen 7', value: 'AMD Ryzen 7' },
   { label: 'Apple M1', value: 'Apple M1' },
   { label: 'Apple M2', value: 'Apple M2' },
-  { label: 'Apple M3', value: 'Apple M3' },
 ]
 
 const OS_OPTIONS = [
@@ -56,10 +76,11 @@ const OS_OPTIONS = [
   { label: 'iOS', value: 'iOS' },
 ]
 
-const SCREEN_SIZE_OPTIONS = [
-  { label: '13-14 inch', value: '13-14 inch' },
-  { label: '15-16 inch', value: '15-16 inch' },
-  { label: '17+ inch', value: '17+ inch' },
+const DISPLAY_OPTIONS = [
+  { label: 'IPS', value: 'ips' },
+  { label: 'OLED', value: 'oled' },
+  { label: 'AMOLED', value: 'amoled' },
+  { label: 'Retina', value: 'retina' },
 ]
 
 const NETWORK_OPTIONS = [
@@ -68,15 +89,15 @@ const NETWORK_OPTIONS = [
 ]
 
 const POWER_SOURCE_OPTIONS = [
-  { label: 'Battery', value: 'Battery' },
-  { label: 'Electric (Corded)', value: 'Electric' },
-  { label: 'Solar', value: 'Solar' },
+  { label: 'Battery', value: 'battery' },
+  { label: 'Electric', value: 'electric' },
+  { label: 'Solar', value: 'solar' },
+  { label: 'Manual', value: 'manual' },
 ]
 
 // =========================================================
-// 2. FASHION (CLOTHING, SHOES, JEWELLERY)
+// 2. FASHION & LIFESTYLE
 // =========================================================
-
 const SIZE_CLOTHING_OPTIONS = [
   { label: 'XS', value: 'XS' },
   { label: 'S', value: 'S' },
@@ -103,102 +124,51 @@ const GENDER_OPTIONS = [
   { label: 'Unisex', value: 'Unisex' },
 ]
 
-const MATERIAL_CLOTHING_OPTIONS = [
+const MATERIAL_OPTIONS = [
   { label: 'Cotton', value: 'Cotton' },
   { label: 'Polyester', value: 'Polyester' },
   { label: 'Silk', value: 'Silk' },
-  { label: 'Denim', value: 'Denim' },
   { label: 'Leather', value: 'Leather' },
   { label: 'Wool', value: 'Wool' },
+  { label: 'Plastic', value: 'plastic' },
+  { label: 'Metal', value: 'metal' },
+  { label: 'Wood', value: 'wood' },
 ]
 
 const SEASON_OPTIONS = [
-  { label: 'Summer', value: 'Summer' },
-  { label: 'Winter', value: 'Winter' },
-  { label: 'Spring', value: 'Spring' },
-  { label: 'All Season', value: 'All Season' },
-]
-
-const JEWELLERY_TYPE_OPTIONS = [
-  { label: 'Gold', value: 'Gold' },
-  { label: 'Silver', value: 'Silver' },
-  { label: 'Diamond', value: 'Diamond' },
-  { label: 'Platinum', value: 'Platinum' },
+  { label: 'Summer', value: 'summer' },
+  { label: 'Winter', value: 'winter' },
+  { label: 'Rainy', value: 'rainy' },
+  { label: 'All Season', value: 'all_season' },
 ]
 
 // =========================================================
-// 3. HOME, FURNITURE, GARDEN
+// 3. HOME, BEAUTY, HEALTH
 // =========================================================
-
-const FURNITURE_MATERIAL_OPTIONS = [
-  { label: 'Wood', value: 'Wood' },
-  { label: 'Metal', value: 'Metal' },
-  { label: 'Glass', value: 'Glass' },
-  { label: 'Engineered Wood', value: 'Engineered Wood' },
-]
-
-const ROOM_TYPE_OPTIONS = [
-  { label: 'Living Room', value: 'Living Room' },
-  { label: 'Bedroom', value: 'Bedroom' },
-  { label: 'Office', value: 'Office' },
-  { label: 'Dining', value: 'Dining' },
-]
-
-// =========================================================
-// 4. BEAUTY, HEALTH & GROCERY
-// =========================================================
-
 const SKIN_TYPE_OPTIONS = [
-  { label: 'Oily', value: 'Oily' },
-  { label: 'Dry', value: 'Dry' },
-  { label: 'Combination', value: 'Combination' },
-  { label: 'Normal', value: 'Normal' },
-  { label: 'Sensitive', value: 'Sensitive' },
+  { label: 'Oily', value: 'oily' },
+  { label: 'Dry', value: 'dry' },
+  { label: 'Normal', value: 'normal' },
+  { label: 'Sensitive', value: 'sensitive' },
 ]
 
-const DIETARY_OPTIONS = [
-  { label: 'Organic', value: 'true' }, // Boolean string mapping
-  { label: 'Vegan', value: 'true' },
-  { label: 'Gluten Free', value: 'true' },
+const BOOLEAN_OPTIONS = [
+  { label: 'Yes', value: 'true' },
+  { label: 'No', value: 'false' },
 ]
 
 // =========================================================
-// 5. BOOKS & STATIONERY
+// 4. MAIN FUNCTION (getDynamicFilters)
 // =========================================================
-
-const BOOK_GENRE_OPTIONS = [
-  { label: 'Fiction', value: 'Fiction' },
-  { label: 'Non-Fiction', value: 'Non-Fiction' },
-  { label: 'Educational', value: 'Educational' },
-  { label: 'Thriller', value: 'Thriller' },
-  { label: 'Romance', value: 'Romance' },
-]
-
-const BOOK_FORMAT_OPTIONS = [
-  { label: 'Hardcover', value: 'Hardcover' },
-  { label: 'Paperback', value: 'Paperback' },
-  { label: 'E-Book', value: 'E-Book' },
-]
-
-// === MAIN CONFIG FUNCTION ===
 export const getDynamicFilters = (productType: string): FilterConfig[] => {
   switch (productType) {
-    // ----------------------------
-    // 📱 MOBILE PHONES
-    // ----------------------------
+    // --- TECH ---
     case ENUM_PRODUCT_TYPE.MOBILE_PHONES:
       return [
         { key: 'ram', label: 'RAM', options: RAM_OPTIONS },
         { key: 'rom', label: 'Storage', options: STORAGE_OPTIONS },
         { key: 'networkTech', label: 'Network', options: NETWORK_OPTIONS },
-        {
-          key: 'operatingSystem',
-          label: 'OS',
-          options: [
-            { label: 'Android', value: 'Android' },
-            { label: 'iOS', value: 'iOS' },
-          ],
-        },
+        { key: 'operatingSystem', label: 'OS', options: OS_OPTIONS },
         {
           key: 'simType',
           label: 'SIM Type',
@@ -210,75 +180,54 @@ export const getDynamicFilters = (productType: string): FilterConfig[] => {
         },
       ]
 
-    // ----------------------------
-    // 💻 COMPUTER & LAPTOP
-    // ----------------------------
     case ENUM_PRODUCT_TYPE.COMPUTERS_LAPTOPS:
       return [
         { key: 'processor', label: 'Processor', options: PROCESSOR_OPTIONS },
         { key: 'ram', label: 'RAM', options: RAM_OPTIONS },
         { key: 'storage', label: 'Storage', options: STORAGE_OPTIONS },
-        { key: 'os', label: 'Operating System', options: OS_OPTIONS },
-        {
-          key: 'screenSize',
-          label: 'Screen Size',
-          options: SCREEN_SIZE_OPTIONS,
-        },
         {
           key: 'gpu',
           label: 'Graphics',
           options: [
-            { label: 'NVIDIA', value: 'NVIDIA' },
-            { label: 'AMD', value: 'AMD' },
-            { label: 'Integrated', value: 'Integrated' },
+            { label: 'NVIDIA', value: 'nvidia' },
+            { label: 'AMD', value: 'amd' },
+            { label: 'Integrated', value: 'integrated' },
+          ],
+        },
+        {
+          key: 'screenSize',
+          label: 'Screen Size',
+          options: [
+            { label: '13"', value: 'inch13' },
+            { label: '14"', value: 'inch14' },
+            { label: '15.6"', value: 'inch15' },
           ],
         },
       ]
 
-    // ----------------------------
-    // ⌚ SMART WATCHES
-    // ----------------------------
     case ENUM_PRODUCT_TYPE.SMART_WATCHES:
       return [
-        {
-          key: 'os',
-          label: 'OS',
-          options: [
-            { label: 'WatchOS', value: 'WatchOS' },
-            { label: 'WearOS', value: 'WearOS' },
-          ],
-        },
+        { key: 'operatingSystem', label: 'OS', options: OS_OPTIONS },
         {
           key: 'strapWidth',
           label: 'Strap Width',
           options: [
             { label: '20mm', value: '20mm' },
             { label: '22mm', value: '22mm' },
-            { label: '24mm', value: '24mm' },
           ],
         },
         {
           key: 'waterResistance',
-          label: 'Water Resistance',
-          options: [
-            { label: 'IP67', value: 'IP67' },
-            { label: 'IP68', value: 'IP68' },
-            { label: '5ATM', value: '5ATM' },
-          ],
+          label: 'Water Proof',
+          options: BOOLEAN_OPTIONS,
         },
       ]
 
-    // ----------------------------
-    // 👕 CLOTHING
-    // ----------------------------
+    // --- FASHION ---
     case ENUM_PRODUCT_TYPE.CLOTHING:
       return [
         { key: 'sizes', label: 'Size', options: SIZE_CLOTHING_OPTIONS },
-        {
-          key: 'material',
-          label: 'Material',
-          options: MATERIAL_CLOTHING_OPTIONS,
-        },
+        { key: 'material', label: 'Material', options: MATERIAL_OPTIONS },
         { key: 'season', label: 'Season', options: SEASON_OPTIONS },
         {
           key: 'fit',
@@ -286,185 +235,67 @@ export const getDynamicFilters = (productType: string): FilterConfig[] => {
           options: [
             { label: 'Slim', value: 'Slim' },
             { label: 'Regular', value: 'Regular' },
-            { label: 'Oversized', value: 'Oversized' },
           ],
         },
       ]
 
-    // ----------------------------
-    // 👟 SHOES & FOOTWEAR
-    // ----------------------------
     case ENUM_PRODUCT_TYPE.SHOES_FOOTWEAR:
       return [
         { key: 'sizes', label: 'Size', options: SIZE_SHOE_OPTIONS },
         {
-          key: 'material',
-          label: 'Material',
+          key: 'soleMaterial',
+          label: 'Sole Material',
           options: [
-            { label: 'Leather', value: 'Leather' },
-            { label: 'Synthetic', value: 'Synthetic' },
-            { label: 'Canvas', value: 'Canvas' },
+            { label: 'Rubber', value: 'rubber' },
+            { label: 'Leather', value: 'leather' },
           ],
         },
-        { key: 'gender', label: 'Gender', options: GENDER_OPTIONS },
         {
           key: 'closureType',
           label: 'Closure',
           options: [
-            { label: 'Lace-Up', value: 'Lace-Up' },
-            { label: 'Slip-On', value: 'Slip-On' },
-            { label: 'Velcro', value: 'Velcro' },
+            { label: 'Lace', value: 'lace' },
+            { label: 'Slip On', value: 'slip_on' },
           ],
         },
       ]
 
-    // ----------------------------
-    // 💄 BEAUTY & COSMETICS
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.BEAUTY_COSMETICS:
-      return [
-        { key: 'skinType', label: 'Skin Type', options: SKIN_TYPE_OPTIONS },
-        {
-          key: 'vegan',
-          label: 'Vegan',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
-        },
-        {
-          key: 'crueltyFree',
-          label: 'Cruelty Free',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
-        },
-      ]
-
-    // ----------------------------
-    // 📚 BOOKS & STATIONERY
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.BOOKS_STATIONERY:
-      return [
-        { key: 'genre', label: 'Genre', options: BOOK_GENRE_OPTIONS },
-        { key: 'format', label: 'Format', options: BOOK_FORMAT_OPTIONS },
-        {
-          key: 'language',
-          label: 'Language',
-          options: [
-            { label: 'English', value: 'English' },
-            { label: 'Bengali', value: 'Bengali' },
-          ],
-        },
-      ]
-
-    // ----------------------------
-    // 🪑 FURNITURE
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.FURNITURE:
-      return [
-        {
-          key: 'materialType',
-          label: 'Material',
-          options: FURNITURE_MATERIAL_OPTIONS,
-        },
-        { key: 'roomType', label: 'Room', options: ROOM_TYPE_OPTIONS },
-        {
-          key: 'upholstery',
-          label: 'Upholstery',
-          options: [
-            { label: 'Fabric', value: 'Fabric' },
-            { label: 'Leather', value: 'Leather' },
-          ],
-        },
-      ]
-
-    // ----------------------------
-    // 💍 JEWELLERY
-    // ----------------------------
     case ENUM_PRODUCT_TYPE.JEWELLERY:
       return [
-        { key: 'metalType', label: 'Metal', options: JEWELLERY_TYPE_OPTIONS },
+        {
+          key: 'metalType',
+          label: 'Metal',
+          options: [
+            { label: 'Gold', value: 'Gold' },
+            { label: 'Silver', value: 'Silver' },
+          ],
+        },
         {
           key: 'gemstone',
           label: 'Gemstone',
           options: [
+            { label: 'Diamond', value: 'Diamond' },
             { label: 'Ruby', value: 'Ruby' },
-            { label: 'Sapphire', value: 'Sapphire' },
-            { label: 'Emerald', value: 'Emerald' },
-          ],
-        },
-        {
-          key: 'designStyle',
-          label: 'Style',
-          options: [
-            { label: 'Modern', value: 'Modern' },
-            { label: 'Traditional', value: 'Traditional' },
           ],
         },
       ]
 
-    // ----------------------------
-    // 🍎 GROCERIES
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.GROCERIES:
+    // --- HOME & TOOLS ---
+    case ENUM_PRODUCT_TYPE.FURNITURE:
       return [
+        { key: 'material', label: 'Material', options: MATERIAL_OPTIONS },
         {
-          key: 'organic',
-          label: 'Organic',
+          key: 'roomType',
+          label: 'Room',
           options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
-        },
-        {
-          key: 'glutenFree',
-          label: 'Gluten Free',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
-        },
-        {
-          key: 'vegan',
-          label: 'Vegan',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
+            { label: 'Living', value: 'Living' },
+            { label: 'Bedroom', value: 'Bedroom' },
           ],
         },
       ]
 
-    // ----------------------------
-    // 💊 MEDICINE
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.MEDICINE_PHARMACY:
-      return [
-        {
-          key: 'prescriptionRequired',
-          label: 'Prescription Required',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
-        },
-        {
-          key: 'form',
-          label: 'Form',
-          options: [
-            { label: 'Tablet', value: 'Tablet' },
-            { label: 'Syrup', value: 'Syrup' },
-            { label: 'Injection', value: 'Injection' },
-          ],
-        },
-      ]
-
-    // ----------------------------
-    // 🛠️ GADGETS & TOOLS (Gardening/Automotive)
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.GADGET_TOOLS:
     case ENUM_PRODUCT_TYPE.GARDENING_TOOLS:
+    case ENUM_PRODUCT_TYPE.GADGET_TOOLS:
     case ENUM_PRODUCT_TYPE.AUTOMOTIVE_ACCESSORIES:
       return [
         {
@@ -472,57 +303,66 @@ export const getDynamicFilters = (productType: string): FilterConfig[] => {
           label: 'Power Source',
           options: POWER_SOURCE_OPTIONS,
         },
+        { key: 'waterproof', label: 'Waterproof', options: BOOLEAN_OPTIONS },
+        { key: 'material', label: 'Material', options: MATERIAL_OPTIONS },
+      ]
+
+    // --- HEALTH & BEAUTY ---
+    case ENUM_PRODUCT_TYPE.BEAUTY_COSMETICS:
+      return [
+        { key: 'skinType', label: 'Skin Type', options: SKIN_TYPE_OPTIONS },
+        { key: 'organic', label: 'Organic', options: BOOLEAN_OPTIONS },
+        { key: 'vegan', label: 'Vegan', options: BOOLEAN_OPTIONS },
+      ]
+
+    case ENUM_PRODUCT_TYPE.MEDICINE_PHARMACY:
+      return [
         {
-          key: 'waterproof',
-          label: 'Waterproof',
-          options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
-          ],
+          key: 'prescriptionRequired',
+          label: 'Prescription Need',
+          options: BOOLEAN_OPTIONS,
         },
         {
-          key: 'material',
-          label: 'Material',
+          key: 'form',
+          label: 'Form',
           options: [
-            { label: 'Steel', value: 'Steel' },
-            { label: 'Plastic', value: 'Plastic' },
+            { label: 'Tablet', value: 'tablet' },
+            { label: 'Syrup', value: 'syrup' },
           ],
         },
       ]
 
-    // ----------------------------
-    // 🏀 SPORTS & TOYS
-    // ----------------------------
-    case ENUM_PRODUCT_TYPE.SPORTS_FITNESS:
+    case ENUM_PRODUCT_TYPE.GROCERIES:
       return [
-        {
-          key: 'sportType',
-          label: 'Sport Type',
-          options: [
-            { label: 'Cricket', value: 'Cricket' },
-            { label: 'Football', value: 'Football' },
-            { label: 'Gym', value: 'Gym' },
-          ],
-        },
+        { key: 'organic', label: 'Organic', options: BOOLEAN_OPTIONS },
+        { key: 'glutenFree', label: 'Gluten Free', options: BOOLEAN_OPTIONS },
       ]
 
-    case ENUM_PRODUCT_TYPE.TOYS_GAMES:
+    // --- BOOKS ---
+    case ENUM_PRODUCT_TYPE.BOOKS_STATIONERY:
       return [
         {
-          key: 'ageGroup',
-          label: 'Age Group',
+          key: 'genre',
+          label: 'Genre',
           options: [
-            { label: '0-2 Yrs', value: '0-2 Yrs' },
-            { label: '3-5 Yrs', value: '3-5 Yrs' },
-            { label: '6+ Yrs', value: '6+ Yrs' },
+            { label: 'Fiction', value: 'fiction' },
+            { label: 'Thriller', value: 'thriller' },
           ],
         },
         {
-          key: 'educational',
-          label: 'Educational',
+          key: 'format',
+          label: 'Format',
           options: [
-            { label: 'Yes', value: 'true' },
-            { label: 'No', value: 'false' },
+            { label: 'Hardcover', value: 'hardcover' },
+            { label: 'Paperback', value: 'paperback' },
+          ],
+        },
+        {
+          key: 'language',
+          label: 'Language',
+          options: [
+            { label: 'English', value: 'english' },
+            { label: 'Bangla', value: 'bangla' },
           ],
         },
       ]

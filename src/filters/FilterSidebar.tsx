@@ -76,16 +76,16 @@ const FilterSidebar = ({
     label: string
     value: string | number
   }) => (
-    <div className="relative flex items-center pl-[28px] py-[4px] group transition-colors hover:bg-gray-50 rounded-r-md -ml-2 pr-2 cursor-pointer">
+    <div className="relative flex items-center pl-7 py-1 group transition-colors hover:bg-gray-50 rounded-r-md -ml-2 pr-2 cursor-pointer">
       {/* ─── Child Vertical Line ─── */}
       <span
-        className={`absolute left-[14px] top-0 w-[1px] bg-gray-300 group-hover:bg-gray-400 transition-colors ${
+        className={`absolute left-3.5 top-0 w-px bg-gray-300 group-hover:bg-gray-400 transition-colors ${
           isLast ? 'h-[50%]' : 'h-full'
         }`}
       ></span>
 
       {/* ─── Child Horizontal Line ─── */}
-      <span className="absolute left-[14px] top-[50%] w-[10px] h-[1px] bg-gray-300 group-hover:bg-gray-400 transition-colors"></span>
+      <span className="absolute left-3.5 top-[50%] w-2.5 h-px bg-gray-300 group-hover:bg-gray-400 transition-colors"></span>
 
       {/* ─── Checkbox & Label ─── */}
       <Checkbox value={value} className="w-full custom-checkbox z-10">
@@ -117,13 +117,13 @@ const FilterSidebar = ({
         {/* ─── Root Connector Lines (Outside the Panel) ─── 
             These lines connect the Main Trunk to this Header 
         */}
-        <div className="absolute -left-[24px] top-1/2 -mt-px w-[16px] h-[1px] bg-gray-300"></div>
+        <div className="absolute -left-6 top-1/2 -mt-px w-4 h-px bg-gray-300"></div>
 
         {/* Cover the bottom part of the vertical line if this is the last panel 
             to make it look like an 'L' shape instead of a 'T'
         */}
         {isLastPanel && (
-          <div className="absolute -left-[25px] top-1/2 h-[50px] w-[2px] bg-white"></div>
+          <div className="absolute -left-[25px] top-1/2 h-[50px] w-0.5 bg-white"></div>
         )}
 
         <div className="flex items-center justify-between w-full pl-2">
@@ -154,7 +154,7 @@ const FilterSidebar = ({
       {/* ─── MAIN ROOT TRUNK ─── 
           The continuous vertical line running down the left side 
       */}
-      <div className="absolute left-[16px] top-[24px] bottom-[24px] w-[1px] bg-gray-300"></div>
+      <div className="absolute left-4 top-6 bottom-6 w-px bg-gray-300"></div>
 
       {/* 🎨 CSS OVERRIDES */}
       <style jsx global>{`
@@ -221,7 +221,7 @@ const FilterSidebar = ({
         >
           <div className="px-1 pt-2 pb-1 pl-4 relative">
             {/* Connector line for content */}
-            <div className="absolute left-[0px] top-0 bottom-1/2 w-[1px] bg-gray-200"></div>
+            <div className="absolute left-0 top-0 bottom-1/2 w-px bg-gray-200"></div>
 
             {/* @ts-ignore */}
             <Slider
@@ -265,7 +265,7 @@ const FilterSidebar = ({
         >
           <div className="max-h-[260px] overflow-y-auto custom-tree-scroll pr-1 relative">
             {/* Vertical connector line for the children group */}
-            <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+            <div className="absolute left-[7px] top-0 bottom-4 w-px bg-gray-200"></div>
 
             <Checkbox.Group
               className="w-full flex flex-col"
@@ -296,7 +296,7 @@ const FilterSidebar = ({
           key="rating"
         >
           <div className="relative">
-            <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+            <div className="absolute left-[7px] top-0 bottom-4 w-px bg-gray-200"></div>
             <Checkbox.Group
               className="w-full flex flex-col"
               onChange={vals => handleFilterChange('rating', vals)}
@@ -329,7 +329,7 @@ const FilterSidebar = ({
             key={filter.key}
           >
             <div className="max-h-[200px] overflow-y-auto custom-tree-scroll pr-1 relative">
-              <div className="absolute left-[7px] top-0 bottom-4 w-[1px] bg-gray-200"></div>
+              <div className="absolute left-[7px] top-0 bottom-4 w-px bg-gray-200"></div>
               <Checkbox.Group
                 className="w-full flex flex-col"
                 onChange={vals => handleFilterChange(filter.key, vals)}
