@@ -2,7 +2,7 @@ import OrderHistory from '@/components/dashboard/orders/OrderHistory'
 
 const Orders = () => {
   return (
-    <div>
+    <div className="mt-7 px-2">
       <OrderHistory />
     </div>
   )
