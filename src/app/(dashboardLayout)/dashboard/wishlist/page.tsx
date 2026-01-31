@@ -1,5 +1,11 @@
+import DashboardWishlist from './DashboardWishlist'
+
 const Wishlist = () => {
-  return <div>Wishlist</div>
+  return (
+    <div>
+      <DashboardWishlist />
+    </div>
+  )
 }
 
 export default Wishlist

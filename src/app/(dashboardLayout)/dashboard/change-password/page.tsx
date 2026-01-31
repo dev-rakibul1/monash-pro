@@ -101,7 +101,7 @@ const ResetPasswordCom = () => {
           <h1 className="flex items-center gap-2 text-lg font-bold text-slate-800">
             Security Credentials
           </h1>
-          <p className="text-xs font-medium text-slate-400">
+          <p className="text-xs font-medium  text-slate-700">
             Current Session: <span className="text-slate-600">{identifier}</span>
           </p>
         </div>
@@ -115,7 +115,7 @@ const ResetPasswordCom = () => {
         >
           {/* Step 1: Verification */}
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase text-slate-400">Current Password</span>}
+            label={<span className="text-[10px] font-bold uppercase  text-slate-700">Current Password</span>}
             name="oldPassword"
             rules={[{ required: true, message: 'Current password is required' }]}
           >
@@ -130,7 +130,7 @@ const ResetPasswordCom = () => {
 
           {/* Step 2: New Credentials */}
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase text-slate-400">New Password</span>}
+            label={<span className="text-[10px] font-bold uppercase  text-slate-700">New Password</span>}
             name="password"
             rules={[
               { required: true, message: 'New password is required' },
@@ -145,7 +145,7 @@ const ResetPasswordCom = () => {
           </Form.Item>
 
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase text-slate-400">Verify New Password</span>}
+            label={<span className="text-[10px] font-bold uppercase  text-slate-700">Verify New Password</span>}
             name="confirmPassword"
             dependencies={['password']}
             rules={[
@@ -167,7 +167,7 @@ const ResetPasswordCom = () => {
 
           {/* Info Badge */}
           <div className="mb-6 flex gap-3 rounded-sm border border-slate-100 bg-slate-50/50 p-3">
-            <SafetyCertificateOutlined className="text-base text-slate-400" />
+            <SafetyCertificateOutlined className="text-base  text-slate-700" />
             <p className="m-0 text-[10px] font-medium leading-normal text-slate-500">
               Identity verification is mandatory for security updates. Your current ecosystem session will remain active.
             </p>
