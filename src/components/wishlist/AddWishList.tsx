@@ -1,22 +1,19 @@
 'use client'
 
-import { removeFromWishlist } from '@/redux/features/wishlist' // ✅ Updated import
-import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { IProduct } from '@/types/type.product'
-import { useNotification } from '@/utils/Notify'
-import { getRTKErrorMessage } from '@/utils/rtkError'
+import { useAppSelector } from '@/redux/hooks';
+import { IProduct } from '@/types/type.product';
+import { useNotification } from '@/utils/Notify';
 import {
-  DeleteOutlined,
   GiftOutlined,
   HeartFilled,
   HeartOutlined,
-  ShoppingOutlined,
-} from '@ant-design/icons'
-import type { DrawerProps } from 'antd'
+  ShoppingOutlined
+} from '@ant-design/icons';
+import type { DrawerProps } from 'antd';
 
-import { Button, Drawer, Tag, message } from 'antd'
-import Image from 'next/image'
-import { useState } from 'react'
+import { Button, Drawer } from 'antd';
+import { useState } from 'react';
+import WishlistItem from './WishlistItem';
 
 type Props = {
   open: boolean
@@ -25,7 +22,6 @@ type Props = {
 
 const WishlistDrawer = ({ open, setOpen }: Props) => {
   const [placement] = useState<DrawerProps['placement']>('right')
-  const [loadingItems, setLoadingItems] = useState<Record<string, boolean>>({})
   const { openNotification } = useNotification()
 
   const onClose = () => {
@@ -33,47 +29,9 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
   }
 
   const { wishlistItems } = useAppSelector(state => state.wishlist)
-  const dispatch = useAppDispatch()
 
-  //console.log('wishlist items___', wishlistItems)
 
-  // ✅ FIXED: Add to Cart (uses cart store - UPDATE THIS IMPORT)
-  const handleAddToCart = async (product: IProduct) => {
-    const itemId = product.id!
-    setLoadingItems(prev => ({ ...prev, [itemId]: true }))
-
-    try {
-      // ✅ CHANGE: Import addToCart from cart slice instead
-      // dispatch(addToCart(product))  // Uncomment when you have cart slice
-      message.success('Added to cart! 🎉')
-
-      // ✅ OPTIONAL: Remove from wishlist after adding to cart
-      // dispatch(removeFromWishlist(product))
-    } catch (error) {
-      openNotification({
-        type: 'error',
-        title: 'Failed to add to cart',
-        message: getRTKErrorMessage(error!),
-      })
-    } finally {
-      setLoadingItems(prev => ({ ...prev, [itemId]: false }))
-    }
-  }
-
-  // ✅ WORKING: Remove from wishlist
-  const handleRemoveFromWishlist = async (product: IProduct) => {
-    const itemId = product.id!
-    setLoadingItems(prev => ({ ...prev, [itemId]: true }))
-
-    try {
-      dispatch(removeFromWishlist(product))
-      message.success('Removed from wishlist! 💔')
-    } catch (error) {
-      message.error(getRTKErrorMessage(error!))
-    } finally {
-      setLoadingItems(prev => ({ ...prev, [itemId]: false }))
-    }
-  }
+// ✅ Logic moved to WishlistItem component
 
   const features = [
     { icon: <HeartFilled />, text: 'Saved for later' },
@@ -120,80 +78,9 @@ const WishlistDrawer = ({ open, setOpen }: Props) => {
 
         {/* Products List */}
         <div className="flex-1">
-          {wishlistItems.map((product: IProduct) => {
-            const itemId = product.id!
-            const isLoading = loadingItems[itemId]
-
-            return (
-              <div
-                key={product.id}
-                className="w-full p-4 mb-4 hover:  transition-all duration-300 border border-gray-200/60 hover:border-pink-200/80 rounded-sm bg-white/80 backdrop-blur-sm"
-              >
-                <div className="flex gap-4 items-start">
-                  {/* Product Image with Heart Badge */}
-                  <div className="flex-shrink-0 relative">
-                    <div className="w-20 h-20 bg-gradient-to-br from-pink-400/20 to-rose-500/20 rounded-sm p-1">
-                      <Image
-                        width={300}
-                        height={300}
-                        src={product.images?.[0] ?? '/placeholder-image.jpg'}
-                        alt={product?.name}
-                        className="w-full h-full object-cover rounded-sm"
-                      />
-                    </div>
-                    <Tag
-                      color="pink"
-                      className="absolute -top-2 -right-2 text-xs font-bold flex items-center gap-1  "
-                    >
-                      <HeartFilled className="text-xs" />
-                      Saved
-                    </Tag>
-                  </div>
-
-                  {/* Product Info */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex flex-col h-full justify-between">
-                      <div>
-                        <h2 className="text-base font-semibold text-gray-800 line-clamp-2 mb-2">
-                          {product.name}
-                        </h2>
-                        <p className="text-sm text-gray-500 mb-4 font-medium">
-                          ${product.sellingPrice ?? 0}
-                        </p>
-                      </div>
-
-                      {/* Action Buttons */}
-                      <div className="flex items-center gap-3 pt-2 border-t border-gray-100">
-                        <Button
-                          type="primary"
-                          size="middle"
-                          loading={isLoading}
-                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 border-none rounded-sm font-semibold h-11   hover:  transition-all duration-300"
-                          onClick={() => handleAddToCart(product)}
-                        >
-                          <ShoppingOutlined className="mr-2" />
-                          {isLoading ? 'Adding...' : 'Add to Cart'}
-                        </Button>
-
-                        {/* ✅ DELETE BUTTON - NOW FULLY WORKING */}
-                        <Button
-                          type="text"
-                          danger
-                          size="middle"
-                          loading={isLoading}
-                          className="flex items-center justify-center w-11 h-11 rounded-sm hover:bg-red-50/80 group"
-                          onClick={() => handleRemoveFromWishlist(product)}
-                          title="Remove from wishlist"
-                        >
-                          <DeleteOutlined className="text-sm group-hover:text-red-600 transition-colors duration-200" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+          {wishlistItems.map((product: IProduct) => (
+            <WishlistItem key={product.id} product={product} />
+          ))}
         </div>
 
         {/* Empty State */}

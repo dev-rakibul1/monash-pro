@@ -17,9 +17,9 @@ export const useProductLogic = (product: IProduct) => {
 
   // সার্ভারে ডেটা পাঠানোর কমন ফাংশন
   const syncData = useCallback(
-    async (type: 'cart' | 'wishlist') => {
+    async (type: 'cart' | 'wishlist', customItems?: IProduct[]) => {
       try {
-        const items = type === 'cart' ? products : wishlistItems
+        const items = customItems || (type === 'cart' ? products : wishlistItems)
         const payload = {
           items: items.map(item => ({
             productId: item.id!,
@@ -43,8 +43,21 @@ export const useProductLogic = (product: IProduct) => {
   }, [products, syncData])
 
   const handleWishlist = async () => {
+    // 1. Calculate new state locally
+    const isWishlisted = wishlistItems.some(item => item.id === product.id)
+    let newWishlistItems: IProduct[]
+
+    if (isWishlisted) {
+      newWishlistItems = wishlistItems.filter(item => item.id !== product.id)
+    } else {
+      newWishlistItems = [...wishlistItems, product]
+    }
+
+    // 2. Dispatch UI update
     dispatch(toggleWishlist(product))
-    await syncData('wishlist')
+
+    // 3. Sync with explicit new state
+    await syncData('wishlist', newWishlistItems)
   }
 
   const handleBuyNow = async (isInCart: boolean) => {
