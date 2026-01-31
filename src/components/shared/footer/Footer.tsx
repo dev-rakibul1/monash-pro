@@ -113,9 +113,21 @@ const Footer = () => {
       {/* 3. Bottom Bar */}
       <div className="bg-slate-50 py-6 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[11px]">
-            &copy; {currentYear} BPS-X Ecosystem for the Monash. Developed by <Link href="https://bpsnx.com" target='_blank' className="font-semibold text-slate-700">BPSNX</Link>.
-          </p>
+         <p className="text-[10px] md:text-xs text-slate-400 tracking-wide">
+  © {currentYear} <span className="text-slate-600 font-medium">BPSN-X Ecosystem</span>
+  <span className="mx-2 text-slate-300">•</span>
+  Monash Platform
+  <span className="mx-2 text-slate-300">•</span>
+  Developed by{' '}
+  <Link 
+    href="https://bpsnx.com" 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    className="text-slate-600 hover:text-blue-500 font-semibold transition-colors"
+  >
+    BPSNX
+  </Link>
+</p>
           <div className="flex gap-6 text-[11px]">
             <Link href="/privacy" className="hover:text-slate-800">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-800">Terms of Service</Link>

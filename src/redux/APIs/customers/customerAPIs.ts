@@ -38,26 +38,7 @@ export const customerApi = baseApi.injectEndpoints({
       invalidatesTags: [TagTypes.customer],
     }),
 
-    // getProfile: build.query<IUser, void>({
-    //   query: () => ({
-    //     url: `${CUSTOMER_URL}/profile`,
-    //     method: 'GET',
-    //     withCredentials: true,
-    //   }),
-    //   providesTags: [TagTypes.customer],
-    //   async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
-    //     try {
-    //       const { data } = await queryFulfilled
-    //       //console.log('from customer apis', data)
-
-    //       // Directly set the profile in Redux
-    //       dispatch(setUserProfile(data))
-    //     } catch (error) {
-    //       console.error('Failed to fetch user profile:', error)
-    //     }
-    //   },
-    // }),
-
+    
     getProfile: build.query({
       query: () => {
         // //console.log('from customer apis slice', payload)
