@@ -11,6 +11,7 @@ export enum TagTypes {
   slider = 'slider',
   forgotPassword = 'forgotPassword',
   brands = 'brands',
+  orderGroup = 'orderGroup',
 }
 
 export const TagTypesList = [
@@ -26,4 +27,5 @@ export const TagTypesList = [
   TagTypes.slider,
   TagTypes.forgotPassword,
   TagTypes.brands,
+  TagTypes.orderGroup,
 ] as const
