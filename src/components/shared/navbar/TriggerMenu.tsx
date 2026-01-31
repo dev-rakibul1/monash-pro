@@ -5,27 +5,30 @@ import MessageAndNotifications from '@/components/navbar/triggerMenu/MessageNoti
 import TriggerMenuSignArea from '@/components/navbar/triggerMenu/TriggerMenuSignArea'
 import Profile from '@/components/profile/Profile'
 import AddWishList from '@/components/wishlist/AddWishList'
+import { useTranslation } from '@/hooks/useTranslation'
 import { useGetProfileQuery } from '@/redux/APIs/customers/customerAPIs'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
 import {
-  TriggerMenuIconParent,
-  TriggerMenuParent,
-  TriggerMenuSignShape,
+    TriggerMenuIconParent,
+    TriggerMenuParent,
+    TriggerMenuSignShape,
 } from '@/styles/GStyles'
 import { ThemeColors } from '@/theme/color'
 import { isUserLoggedIn } from '@/utils/auth'
 import {
-  AlignRightOutlined,
-  HeartOutlined,
-  ShoppingCartOutlined,
+    AlignRightOutlined,
+    HeartOutlined,
+    ShoppingCartOutlined,
 } from '@ant-design/icons'
 import { Badge, Space, Spin } from 'antd'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import LanguageSwitcher from '../LanguageSwitcher'
 import TriggerMenuItems from './TriggerMenuItems'
 
 const TriggerMenu = () => {
+  const { t } = useTranslation()
   const [collapsed, setCollapsed] = useState<boolean>(true)
   const [open, setOpen] = useState(false)
   const [wishilist, setWishlist] = useState(false)
@@ -189,7 +192,7 @@ const TriggerMenu = () => {
                   <p style={TriggerMenuSignShape}></p>
                 </div>
 
-                {/* Cart */}
+                  {/* Cart */}
                 <Space onClick={showDrawer}>
                   <Badge count={prdocutCount || 0}>
                     <p
@@ -212,7 +215,7 @@ const TriggerMenu = () => {
                         className={`${mobileView < 992 ? 'hidden' : 'block'}`}
                       >
                         {' '}
-                        Cart
+                        {t('cart')}
                       </span>
                     </p>
                   </Badge>
@@ -241,11 +244,16 @@ const TriggerMenu = () => {
                         <span
                           className={`${mobileView < 992 ? 'hidden' : 'block'}`}
                         >
-                          Wishlist
+                          {t('wishlist')}
                         </span>
                       </p>
                     </Badge>
                   </Space>
+                </div>
+
+                {/* Language Switcher */}
+                <div style={{ margin: '0 5px' }}>
+                    <LanguageSwitcher />
                 </div>
 
                 {loggedIn ? (

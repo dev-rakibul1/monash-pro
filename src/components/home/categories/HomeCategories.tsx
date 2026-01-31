@@ -6,7 +6,10 @@ import { Skeleton } from 'antd'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { useTranslation } from '@/hooks/useTranslation'
+
 const HomeCategories = () => {
+  const { t } = useTranslation()
   const { data, isLoading } = useGetAllCategoryQuery(1)
   const categories: ICategory[] = data?.data
 
@@ -39,19 +42,19 @@ const HomeCategories = () => {
           <div className="flex items-center gap-3">
             <span className="w-10 h-[1.5px] bg-blue-600"></span>
             <span className="text-blue-600 text-[10px] font-black uppercase tracking-[0.4em]">
-              Curated Collections
+              {t('curated_collections')}
             </span>
           </div>
 
           <h2 className="text-xl mt-3 font-black text-gray-900 uppercase tracking-tighter leading-none">
-            Shop by Category
+            {t('shop_by_category')}
           </h2>
         </div>
         <Link
           href="/categories"
           className="group flex items-center gap-2 text-xs font-bold text-gray-900 uppercase tracking-widest hover:text-blue-600 transition-all"
         >
-          <span>View All</span>
+          <span>{t('view_all')}</span>
           <div className="w-8 h-[1px] bg-gray-300 group-hover:w-12 group-hover:bg-blue-600 transition-all duration-300"></div>
         </Link>
       </div>
@@ -83,7 +86,7 @@ const HomeCategories = () => {
                   {/* "Quick Link" Icon or Label */}
                   <div className="absolute bottom-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                     <span className="text-[9px] font-black text-blue-600 uppercase tracking-tighter">
-                      Shop Now
+                      {t('shop_now')}
                     </span>
                   </div>
                 </div>
@@ -95,7 +98,7 @@ const HomeCategories = () => {
                   </h3>
                   {/* Optional: Static Item Count or Placeholder */}
                   <span className="text-[9px] text-gray-400 font-medium tracking-tighter opacity-70">
-                    New Arrivals
+                    {t('new_arrivals')}
                   </span>
                 </div>
               </div>

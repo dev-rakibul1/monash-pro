@@ -1,6 +1,15 @@
+import FontManager from '@/components/shared/FontManager'
+import { LanguageProvider } from '@/context/LanguageContext'
 import Providers from '@/lib/Providers'
 import type { Metadata } from 'next'
+import { Hind_Siliguri, Inter } from 'next/font/google'
 import './globals.css'
+
+const inter = Inter({ subsets: ['latin'] })
+const hindSiliguri = Hind_Siliguri({
+  weight: ['300', '400', '500', '600', '700'],
+  subsets: ['bengali'],
+})
 
 export const metadata: Metadata = {
   title: {
@@ -27,8 +36,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
+      <body className={inter.className}>
+        <Providers>
+            <LanguageProvider>
+                <FontManager
+                    englishFont={inter.className}
+                    banglaFont={hindSiliguri.className}
+                />
+                {children}
+            </LanguageProvider>
+        </Providers>
       </body>
     </html>
   )

@@ -32,7 +32,10 @@ export interface ProductGroup {
 
 // Enhanced Component Implementation - Simple, Lightweight, Small Font
 
+import { useTranslation } from '@/hooks/useTranslation'
+
 export default function HomeCategoryGrid() {
+  const { t } = useTranslation()
   const { data } = useHomeProductGroupQuery({ pollingInerval: 3000 })
 
   // console.log(data)
@@ -52,19 +55,19 @@ export default function HomeCategoryGrid() {
           <div className="flex items-center gap-3">
             <span className="w-10 h-[1.5px] bg-blue-600"></span>
             <span className="text-blue-600 text-[10px] font-black uppercase tracking-[0.4em]">
-              Curated for You
+              {t('curated_for_you')}
             </span>
           </div>
 
           <h2 className="text-xl mt-3 font-black text-gray-900 uppercase tracking-tighter leading-none">
-            Explore Collections
+            {t('explore_collections')}
           </h2>
         </div>
         <Link
           href="/categories"
           className="group flex items-center gap-2 text-xs font-bold text-gray-900 uppercase tracking-widest hover:text-blue-600 transition-all"
         >
-          <span>View All</span>
+          <span>{t('view_all')}</span>
           <div className="w-8 h-[1px] bg-gray-300 group-hover:w-12 group-hover:bg-blue-600 transition-all duration-300"></div>
         </Link>
       </div>
