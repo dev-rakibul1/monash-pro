@@ -7,6 +7,7 @@ interface OrderSummaryProps {
   nextStep: () => void
   prevStep: () => void
   handlePlaceOrder: () => void
+  isStepValid: boolean
 }
 
 const formatCurrency = (v: number) =>
@@ -23,6 +24,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
   nextStep,
   prevStep,
   handlePlaceOrder,
+  isStepValid,
 }) => {
   const {
     totalSelling,
@@ -129,6 +131,7 @@ const OrderSummary: React.FC<OrderSummaryProps> = ({
             size="large"
             onClick={isPaymentStep ? handlePlaceOrder : nextStep}
             className="h-12 font-bold"
+            disabled={!isStepValid}
           >
             {isPaymentStep ? 'Confirm & Place Order' : 'Continue to Payment'}
           </Button>

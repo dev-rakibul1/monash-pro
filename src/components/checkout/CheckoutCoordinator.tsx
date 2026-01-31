@@ -20,6 +20,7 @@ import { NewAddressFormValues } from '@/types/Common'
 import { useNotification } from '@/utils/Notify'
 
 import { getRTKErrorMessage } from '@/utils/rtkError'
+import EmptyCartBlock from '../guard/EmptyCartBlock'
 import CartItems from './CartItems'
 import NewAddressModal from './Modals/NewAddressModal'
 import OrderFailure from './orderStatus/OrderFailure'
@@ -449,6 +450,12 @@ const CheckoutCoordinator: React.FC = () => {
     return <OrderFailure />
   }
 
+  // Guard Logic moved here
+  const safeProducts = products ?? []
+  if (safeProducts.length === 0) {
+    return <EmptyCartBlock />
+  }
+
   const productCount = (products ?? []).reduce(
     (acc, p) => acc + (p?.quantity ?? 0),
     0
@@ -508,6 +515,13 @@ const CheckoutCoordinator: React.FC = () => {
               nextStep={nextStep}
               prevStep={prevStep}
               handlePlaceOrder={handlePlaceOrder}
+              isStepValid={
+                currentStep === 0
+                  ? Boolean(
+                      selectedAddressId && selectedDate && selectedTimeSlot
+                    )
+                  : Boolean(selectedPaymentMethod)
+              }
             />
           </div>
         </div>

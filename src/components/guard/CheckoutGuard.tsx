@@ -1,8 +1,8 @@
 'use client'
 
-import EmptyCartBlock from '@/components/guard/EmptyCartBlock'
 import { useAppSelector } from '@/redux/hooks'
 import { useEffect, useState } from 'react'
+import EmptyCartBlock from './EmptyCartBlock'
 
 interface CheckoutGuardProps {
   children: React.ReactNode
