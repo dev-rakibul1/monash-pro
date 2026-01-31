@@ -2,8 +2,7 @@
 
 import { useGetSingleProductQuery } from '@/redux/APIs/products/ProductsAPIs'
 import { IProduct } from '@/types/type.product'
-import { SafetyCertificateOutlined, TruckOutlined } from '@ant-design/icons'
-import { Col, Row, Space, Spin, Typography } from 'antd'
+import { Col, Row, Spin, Typography } from 'antd'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ContentTabs from './ContentTabs/ContentTabs'
@@ -45,33 +44,6 @@ const ProductDetails = ({ id }: { id: string }) => {
             <Row gutter={[30, 30]}>
               <Col xs={24} sm={12} md={8} lg={8} xl={8}>
                 <ImagePreview data={data} />
-
-                <Space
-                  direction="vertical"
-                  size="middle"
-                  style={{ width: '100%' }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <SafetyCertificateOutlined
-                      style={{
-                        color: '#52c41a',
-                        fontSize: 20,
-                        marginRight: 12,
-                      }}
-                    />
-                    <Text>Authenticity Guaranteed</Text>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
-                    <TruckOutlined
-                      style={{
-                        color: '#1890ff',
-                        fontSize: 20,
-                        marginRight: 12,
-                      }}
-                    />
-                    <Text>Free Shipping & Returns</Text>
-                  </div>
-                </Space>
               </Col>
               <Col xs={24} sm={12} md={16} lg={16} xl={16}>
                 <ProductContent data={data} />

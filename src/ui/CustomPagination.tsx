@@ -1,4 +1,6 @@
 // components/ui/CustomPagination.tsx
+'use client'
+
 import { Input, Select } from 'antd'
 import { useState } from 'react'
 
@@ -27,7 +29,7 @@ const CustomPagination = ({
     }
   }
 
-  // Logic to show pages like: 1 ... 4 5 6 ... 100
+  // Improved Logic for page numbers (Cleaned up code, same result)
   const getPageNumbers = () => {
     const pages = []
     if (totalPage <= 6) {
@@ -61,12 +63,13 @@ const CustomPagination = ({
   }
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between items-center gap-4 mt-10 bg-white p-4 rounded-sm border border-gray-100  ">
-      {/* 1. Limit Selector */}
-      <div className="flex items-center gap-2 text-sm text-gray-600 order-2 lg:order-1">
+    <div className="w-full flex flex-col md:flex-row justify-between items-center gap-4 mt-10 bg-white p-4 rounded-sm border border-gray-100">
+      {/* 1. Limit Selector (Left) */}
+      <div className="flex items-center gap-2 text-sm text-gray-600 w-full md:w-auto justify-center md:justify-start">
         <span>Show:</span>
         <Select
           value={limit}
+          className="!h-8" // Force height to match buttons
           style={{ width: 70 }}
           onChange={onLimitChange}
           options={[
@@ -78,60 +81,66 @@ const CustomPagination = ({
         />
       </div>
 
-      {/* 2. Pagination Buttons */}
-      <div className="flex items-center gap-2 order-1 lg:order-2">
+      {/* 2. Pagination Buttons (Center) */}
+      <div className="flex items-center gap-1.5 w-full md:w-auto justify-center">
+        {/* PREV */}
         <button
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="px-3 py-1.5 text-sm bg-gray-50 border rounded hover:bg-blue-50 disabled:opacity-50 transition-all"
+          className="h-8 px-3 text-sm bg-gray-50 border border-gray-200 rounded text-gray-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           Prev
         </button>
 
+        {/* NUMBERS */}
         <div className="flex gap-1">
           {getPageNumbers().map((page, idx) => (
             <button
               key={idx}
               disabled={page === '...'}
               onClick={() => typeof page === 'number' && onPageChange(page)}
-              className={`w-8 h-8 flex items-center justify-center rounded text-sm font-medium transition-all ${
-                page === currentPage
-                  ? 'bg-blue-600 text-white'
-                  : page === '...'
-                    ? 'text-gray-400 cursor-default'
-                    : 'text-gray-600 hover:bg-gray-100'
-              }`}
+              className={`
+                h-8 min-w-[32px] px-1 flex items-center justify-center rounded text-sm font-medium transition-all border
+                ${
+                  page === currentPage
+                    ? 'bg-blue-600 border-blue-600 text-white' // Active Design
+                    : page === '...'
+                      ? 'border-transparent text-gray-400 cursor-default bg-transparent' // Ellipsis
+                      : 'bg-white border-transparent text-gray-600 hover:bg-gray-100 hover:text-black' // Default
+                }
+              `}
             >
               {page}
             </button>
           ))}
         </div>
 
+        {/* NEXT */}
         <button
           disabled={currentPage === totalPage}
           onClick={() => onPageChange(currentPage + 1)}
-          className="px-3 py-1.5 text-sm bg-gray-50 border rounded hover:bg-blue-50 disabled:opacity-50 transition-all"
+          className="h-8 px-3 text-sm bg-gray-50 border border-gray-200 rounded text-gray-600 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           Next
         </button>
       </div>
 
-      {/* 3. Jump to Page (Input) */}
-      <div className="flex items-center gap-2 order-3">
-        <span className="text-sm text-gray-500">Go to:</span>
+      {/* 3. Jump to Page (Right) */}
+      <div className="flex items-center gap-2 w-full md:w-auto justify-center md:justify-end">
+        <span className="text-sm text-gray-500 whitespace-nowrap">Go to:</span>
         <Input
           type="number"
           min={1}
           max={totalPage}
           value={jumpPage}
           onChange={e => setJumpPage(e.target.value)}
-          onPressEnter={handleJump} // Hit enter to go
-          className="w-16 h-8 text-sm"
+          onPressEnter={handleJump}
+          className="!h-8 !w-16 !text-sm !text-center" // Force height and alignment
         />
         <button
           onClick={handleJump}
           disabled={!jumpPage}
-          className="text-xs px-2 py-1 bg-blue-100 text-blue-600 rounded hover:bg-blue-200"
+          className="h-8 px-3 text-xs font-medium bg-blue-50 text-blue-600 border border-blue-100 rounded hover:bg-blue-100 hover:border-blue-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
         >
           Go
         </button>
