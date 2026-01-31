@@ -63,7 +63,7 @@ const DashboardWishlist = () => {
   // Empty State - English
   if (!wishlistItems || wishlistItems.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 border border-dashed border-gray-200 rounded-sm bg-gray-50/20 font-sans">
+      <div className="flex flex-col items-center justify-center py-24 border border-dashed border-gray-200 rounded-sm bg-gray-50/20  ">
         <div className="bg-white p-4 rounded-full shadow-sm mb-4 border border-gray-50">
           <Heart size={32} className="text-gray-200" />
         </div>
@@ -84,7 +84,7 @@ const DashboardWishlist = () => {
   }
 
   return (
-    <div className="space-y-6 font-sans">
+    <div className="space-y-6  ">
       {/* Header Section */}
       <div className="flex justify-between items-center border-b border-gray-100 pb-3">
         <h2 className="text-[15px] font-black text-gray-900 uppercase tracking-tight">

@@ -1,18 +1,18 @@
-"use client"
+'use client'
 
-import { useGetProfileQuery } from '@/redux/APIs/customers/customerAPIs'; // Importing profile query
-import { useResetPasswordMutation } from '@/redux/APIs/forgotPassword/forgotPasswordAPIs';
-import { useNotification } from '@/utils/Notify';
-import { getRTKErrorMessage } from '@/utils/rtkError';
+import { useGetProfileQuery } from '@/redux/APIs/customers/customerAPIs' // Importing profile query
+import { useResetPasswordMutation } from '@/redux/APIs/forgotPassword/forgotPasswordAPIs'
+import { useNotification } from '@/utils/Notify'
+import { getRTKErrorMessage } from '@/utils/rtkError'
 import {
   CheckCircleOutlined,
   LoadingOutlined,
   LockOutlined,
   SafetyCertificateOutlined,
-  SyncOutlined
-} from '@ant-design/icons';
-import { Button, Divider, Form, Input, Spin } from 'antd';
-import { useState } from 'react';
+  SyncOutlined,
+} from '@ant-design/icons'
+import { Button, Divider, Form, Input, Spin } from 'antd'
+import { useState } from 'react'
 
 const ResetPasswordCom = () => {
   const [form] = Form.useForm()
@@ -20,7 +20,9 @@ const ResetPasswordCom = () => {
   const { openNotification } = useNotification()
 
   // 1. Fetch Profile Data to get the identifier (email)
-  const { data: profile, isLoading: isProfileLoading } = useGetProfileQuery({ pollingInterval: 60000 })
+  const { data: profile, isLoading: isProfileLoading } = useGetProfileQuery({
+    pollingInterval: 60000,
+  })
   const identifier = profile?.data?.email
 
   // 2. Mutation for password reset
@@ -31,7 +33,7 @@ const ResetPasswordCom = () => {
       return openNotification({
         type: 'error',
         title: 'Session Error',
-        message: 'Unable to identify user session. Please refresh.'
+        message: 'Unable to identify user session. Please refresh.',
       })
     }
 
@@ -40,7 +42,7 @@ const ResetPasswordCom = () => {
         identifier,
         oldPassword: values.oldPassword,
         newPassword: values.password,
-        purpose: 'passwordReset'
+        purpose: 'passwordReset',
       }
 
       const res = await resetPassword(payload).unwrap()
@@ -50,14 +52,15 @@ const ResetPasswordCom = () => {
         openNotification({
           type: 'success',
           title: 'Security Updated',
-          message: res?.message || 'Your password has been changed successfully.'
+          message:
+            res?.message || 'Your password has been changed successfully.',
         })
       }
     } catch (error: any) {
       openNotification({
         type: 'error',
         title: 'Update Failed',
-        message: getRTKErrorMessage(error)
+        message: getRTKErrorMessage(error),
       })
     }
   }
@@ -66,7 +69,11 @@ const ResetPasswordCom = () => {
   if (isProfileLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Spin indicator={<LoadingOutlined style={{ fontSize: 24, color: '#1e293b' }} spin />} />
+        <Spin
+          indicator={
+            <LoadingOutlined style={{ fontSize: 24, color: '#1e293b' }} spin />
+          }
+        />
       </div>
     )
   }
@@ -79,10 +86,11 @@ const ResetPasswordCom = () => {
         </div>
         <h2 className="text-lg font-bold text-slate-800">Security Updated</h2>
         <p className="mb-6 text-sm text-slate-500">
-          Your credentials have been refreshed. This session remains active within the <b>BPS-X</b> ecosystem.
+          Your credentials have been refreshed. This session remains active
+          within the <b>BPS-X</b> ecosystem.
         </p>
-        <Button 
-          type="primary" 
+        <Button
+          type="primary"
           onClick={() => setIsSuccess(false)}
           className="h-10 rounded-sm border-none bg-slate-800 px-8 text-xs font-bold uppercase shadow-none"
         >
@@ -93,16 +101,16 @@ const ResetPasswordCom = () => {
   }
 
   return (
-    <div className="mx-auto max-w-md overflow-hidden rounded-sm border border-slate-100 bg-white shadow-sm font-sans">
+    <div className="mx-auto max-w-md overflow-hidden rounded-sm border border-slate-100 bg-white shadow-sm  ">
       <div className="p-6">
-        
         {/* Header Section */}
         <div className="mb-6">
           <h1 className="flex items-center gap-2 text-lg font-bold text-slate-800">
             Security Credentials
           </h1>
           <p className="text-xs font-medium  text-slate-700">
-            Current Session: <span className="text-slate-600">{identifier}</span>
+            Current Session:{' '}
+            <span className="text-slate-600">{identifier}</span>
           </p>
         </div>
 
@@ -115,9 +123,15 @@ const ResetPasswordCom = () => {
         >
           {/* Step 1: Verification */}
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase  text-slate-700">Current Password</span>}
+            label={
+              <span className="text-[10px] font-bold uppercase  text-slate-700">
+                Current Password
+              </span>
+            }
             name="oldPassword"
-            rules={[{ required: true, message: 'Current password is required' }]}
+            rules={[
+              { required: true, message: 'Current password is required' },
+            ]}
           >
             <Input.Password
               placeholder="Confirm current identity"
@@ -130,11 +144,15 @@ const ResetPasswordCom = () => {
 
           {/* Step 2: New Credentials */}
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase  text-slate-700">New Password</span>}
+            label={
+              <span className="text-[10px] font-bold uppercase  text-slate-700">
+                New Password
+              </span>
+            }
             name="password"
             rules={[
               { required: true, message: 'New password is required' },
-              { min: 8, message: 'Min. 8 characters' }
+              { min: 8, message: 'Min. 8 characters' },
             ]}
           >
             <Input.Password
@@ -145,14 +163,19 @@ const ResetPasswordCom = () => {
           </Form.Item>
 
           <Form.Item
-            label={<span className="text-[10px] font-bold uppercase  text-slate-700">Verify New Password</span>}
+            label={
+              <span className="text-[10px] font-bold uppercase  text-slate-700">
+                Verify New Password
+              </span>
+            }
             name="confirmPassword"
             dependencies={['password']}
             rules={[
               { required: true, message: 'Please re-type password' },
               ({ getFieldValue }) => ({
                 validator(_, value) {
-                  if (!value || getFieldValue('password') === value) return Promise.resolve()
+                  if (!value || getFieldValue('password') === value)
+                    return Promise.resolve()
                   return Promise.reject(new Error('Passwords do not match'))
                 },
               }),
@@ -169,7 +192,8 @@ const ResetPasswordCom = () => {
           <div className="mb-6 flex gap-3 rounded-sm border border-slate-100 bg-slate-50/50 p-3">
             <SafetyCertificateOutlined className="text-base  text-slate-700" />
             <p className="m-0 text-[10px] font-medium leading-normal text-slate-500">
-              Identity verification is mandatory for security updates. Your current ecosystem session will remain active.
+              Identity verification is mandatory for security updates. Your
+              current ecosystem session will remain active.
             </p>
           </div>
 

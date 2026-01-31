@@ -84,7 +84,7 @@ const ProductContent = ({ data }: IProps) => {
   }
 
   return (
-    <div className="w-full bg-white font-sans antialiased text-[#333] p-6 max-w-[1200px] mx-auto">
+    <div className="w-full bg-white   antialiased text-[#333] p-6 max-w-[1200px] mx-auto">
       <div className="flex flex-col lg:flex-row gap-10">
         {/* --- LEFT: PRODUCT INFO --- */}
         <div className="flex-1">

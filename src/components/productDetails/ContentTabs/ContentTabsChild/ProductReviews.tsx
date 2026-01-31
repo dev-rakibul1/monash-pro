@@ -118,7 +118,7 @@ export default function ProductReviewsFull() {
   )
 
   return (
-    <div className=" mx-auto mt-10 mb-20 font-sans text-gray-800 antialiased">
+    <div className=" mx-auto mt-10 mb-20   text-gray-800 antialiased">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* LEFT COLUMN: Summary Card */}
         <div className="lg:col-span-4">

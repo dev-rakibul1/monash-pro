@@ -2,6 +2,7 @@ import Footer from '@/components/shared/footer/Footer'
 import StickyMenuWrapper from '@/components/shared/navbar/StickyMenuWrapper'
 import Providers from '@/lib/Providers'
 import type { Metadata, Viewport } from 'next'
+import '../globals.css'
 
 export const metadata: Metadata = {
   // Title Template: সাব-পেজগুলোতে অটোমেটিক "Page Name | MONASH Lite" দেখাবে

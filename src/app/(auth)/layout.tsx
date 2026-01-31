@@ -1,5 +1,6 @@
 import Providers from '@/lib/Providers'
 import type { Metadata, Viewport } from 'next'
+import '../globals.css'
 
 export const metadata: Metadata = {
   // Title Template: This automatically formats sub-page titles

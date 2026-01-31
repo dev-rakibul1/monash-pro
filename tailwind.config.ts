@@ -9,9 +9,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // ✅ এখানে কাস্টম ব্রেকপয়েন্ট যোগ করুন
+      // ✅ Add the custom font family here
+      fontFamily: {
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       screens: {
-        laptop: '992px', // নাম দিলাম 'laptop', আপনি যা খুশি দিতে পারেন
+        laptop: '992px',
       },
       colors: {
         background: 'var(--background)',
