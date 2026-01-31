@@ -27,6 +27,15 @@ export const orderApis = baseApi.injectEndpoints({
       providesTags: [TagTypes.order],
     }),
 
+    getAllOrders: build.query({
+      query: (arg: Record<string, any>) => ({
+        url: `${ORDER_URL}/get-all-sells`, // using get-all-sells convention based on create-sell
+        method: 'GET',
+        params: arg,
+      }),
+      providesTags: [TagTypes.order],
+    }),
+
     // getOrderGroup: build.query({
     //   query: (id: string) => ({
     //     url: `/sell-group/${id}`,
@@ -38,4 +47,4 @@ export const orderApis = baseApi.injectEndpoints({
   overrideExisting: false,
 })
 
-export const { usePlaceOrderMutation, useGetOrderGroupQuery } = orderApis
+export const { usePlaceOrderMutation, useGetOrderGroupQuery, useGetAllOrdersQuery } = orderApis

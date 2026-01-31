@@ -1,286 +1,130 @@
-'use client'
-
-import { ThemeColors } from '@/theme/color'
-import { footer01, footer02 } from '@/types/Common'
-import { PhoneOutlined, WhatsAppOutlined } from '@ant-design/icons'
-import { Col, List, Row, Typography } from 'antd'
-import Image from 'next/image'
-import Link from 'next/link'
-
-const { Title, Text } = Typography
+import {
+  ExternalLink,
+  Globe,
+  Headset,
+  ShieldCheck,
+  ShoppingBag,
+  Truck
+} from 'lucide-react';
+import Link from 'next/link';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <div
-      className="mt-50"
-      style={{
-        background: ThemeColors.primary,
-        color: ThemeColors.bgBase,
-        padding: '20px 0',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div
-        className="box-container"
-        style={{ position: 'relative', zIndex: '5' }}
-      >
-        {/* Columns */}
-        <Row gutter={[20, 20]}>
-          {/* Column 01 */}
-          <Col xs={24} sm={12} lg={8}>
-            <Link href={`/`}>
-              {' '}
-              <Title level={2} style={{ color: ThemeColors.bgBase }}>
-                monash
-              </Title>
-            </Link>
-            <article>
-              <Text
-                style={{
-                  fontSize: '18px',
-                  fontWeight: '500',
-                  color: ThemeColors.bgBase,
-                }}
-              >
-                Contact Us
-              </Text>
-
-              {/* WhatsApp */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'start',
-                  marginTop: '10px',
-                }}
-              >
-                <WhatsAppOutlined
-                  style={{ fontSize: '20px', color: ThemeColors.bgBase }}
-                />
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    marginLeft: '15px',
-                    marginTop: '-3px',
-                  }}
-                >
-                  <Text
-                    style={{
-                      fontSize: '15px',
-                      fontWeight: '400',
-                      color: ThemeColors.bgBase,
-                    }}
-                  >
-                    {` What's App`}
-                  </Text>
-                  <Text
-                    style={{
-                      fontSize: '15px',
-                      fontWeight: '400',
-                      color: ThemeColors.bgBase,
-                    }}
-                  >
-                    +1 202-918-2132
-                  </Text>
-                </div>
-              </div>
-
-              {/* Call us */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'start',
-                  marginTop: '25px',
-                }}
-              >
-                <PhoneOutlined
-                  style={{ fontSize: '20px', color: ThemeColors.bgBase }}
-                />
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    marginLeft: '15px',
-                    marginTop: '-3px',
-                  }}
-                >
-                  <Text
-                    style={{
-                      fontSize: '15px',
-                      fontWeight: '400',
-                      color: ThemeColors.bgBase,
-                    }}
-                  >
-                    Call Us
-                  </Text>
-                  <Text
-                    style={{
-                      fontSize: '15px',
-                      fontWeight: '400',
-                      color: ThemeColors.bgBase,
-                    }}
-                  >
-                    +1 202-918-2132
-                  </Text>
-                </div>
-              </div>
-
-              {/* Download App */}
-              <div style={{ marginTop: '25px' }}>
-                <Text
-                  style={{
-                    fontSize: '18px',
-                    fontWeight: '500',
-                    color: ThemeColors.bgBase,
-                  }}
-                >
-                  Download app
-                </Text>
-
-                <div
-                  style={{ marginTop: '15px', display: 'flex', gap: '10px' }}
-                >
-                  <Image
-                    src="https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/astore_h00if2.png"
-                    alt="store"
-                    width={300}
-                    height={150}
-                    style={{ maxWidth: '120px', cursor: 'pointer' }}
-                    priority
-                  />
-                  <Image
-                    src="https://res.cloudinary.com/dd7uhuhan/image/upload/v1735457676/gplay_n4ccvl.png"
-                    alt="store"
-                    width={300}
-                    height={150}
-                    style={{ maxWidth: '120px', cursor: 'pointer' }}
-                    priority
-                  />
-                </div>
-              </div>
-            </article>
-          </Col>
-
-          {/* Column 02 */}
-          <Col xs={24} sm={12} lg={8}>
-            <Text
-              style={{
-                fontSize: '19px',
-                fontWeight: '400',
-                color: ThemeColors.bgBase,
-                borderBottom: `2px solid ${ThemeColors.bgBase}`,
-                paddingBottom: '10px',
-              }}
-            >
-              Most Popular Categories
-            </Text>
-
-            <div style={{ color: ThemeColors.bgBase, marginTop: '25px' }}>
-              <List
-                dataSource={footer01}
-                renderItem={item => (
-                  <List.Item
-                    style={{
-                      color: ThemeColors.bgBase,
-                      border: 'none',
-                      listStyleType: 'unset',
-                      marginTop: '-10px',
-                      fontWeight: '400',
-                    }}
-                  >
-                    {item}
-                  </List.Item>
-                )}
-              />
+    <footer className="w-full bg-white border-t border-slate-100 text-slate-500 font-sans">
+      {/* 1. Value Propositions (Trust Bar) */}
+      <div className="max-w-7xl mx-auto px-6 py-8 border-b border-slate-50">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-blue-50 rounded-full text-blue-600"><Truck size={18} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-800">Fast Delivery</p>
+              <p className="text-[10px]">Across Bangladesh</p>
             </div>
-          </Col>
-
-          {/* Column 03 */}
-          <Col xs={24} sm={12} lg={8}>
-            <Text
-              style={{
-                fontSize: '19px',
-                fontWeight: '400',
-                color: ThemeColors.bgBase,
-                borderBottom: `2px solid ${ThemeColors.bgBase}`,
-                paddingBottom: '10px',
-              }}
-            >
-              Customer Service
-            </Text>
-
-            <div style={{ color: ThemeColors.bgBase, marginTop: '25px' }}>
-              <List
-                dataSource={footer02}
-                renderItem={item => (
-                  <List.Item
-                    style={{
-                      color: ThemeColors.bgBase,
-                      border: 'none',
-                      listStyleType: 'unset',
-                      marginTop: '-10px',
-                      fontWeight: '400',
-                    }}
-                  >
-                    {item}
-                  </List.Item>
-                )}
-              />
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-green-50 rounded-full text-green-600"><ShieldCheck size={18} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-800">Secure Payment</p>
+              <p className="text-[10px]">100% Protected</p>
             </div>
-          </Col>
-        </Row>
-
-        {/* Copyright */}
-        <Row>
-          <Col span={24}>
-            <div
-              style={{
-                borderTop: `1px solid ${ThemeColors.bgBase}`,
-                marginTop: '20px',
-                paddingTop: '10px',
-                textAlign: 'center',
-              }}
-            >
-              <Text style={{ color: ThemeColors.bgBase }}>
-                &copy; {new Date().getFullYear()} All rights reserved. Reliance
-                Retail Ltd.
-              </Text>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-orange-50 rounded-full text-orange-600"><ShoppingBag size={18} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-800">Authentic Products</p>
+              <p className="text-[10px]">Verified Brands</p>
             </div>
-          </Col>
-        </Row>
-      </div>
-
-      {/* shape */}
-      <div
-        className="footer-shape"
-        style={{ position: 'absolute', top: '-20%', right: '-15%' }}
-      >
-        <div
-          style={{
-            width: '400px',
-            height: '400px',
-            border: '1px solid #0c9bda',
-            borderRadius: '100%',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-        >
-          <div
-            style={{
-              width: '360px',
-              height: '360px',
-              display: 'inline-block',
-              border: '1px solid #0c9bda',
-              background: '#0c9bda',
-              borderRadius: '100%',
-            }}
-          ></div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-purple-50 rounded-full text-purple-600"><Headset size={18} /></div>
+            <div>
+              <p className="text-xs font-bold text-slate-800">24/7 Support</p>
+              <p className="text-[10px]">Dedicated Help</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  )
-}
 
-export default Footer
+      {/* 2. Main Navigation */}
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-8">
+          {/* Brand Column */}
+          <div className="col-span-2 lg:col-span-1 space-y-4">
+            <h2 className="text-xl font-bold text-slate-900 tracking-tight">BPS</h2>
+            <p className="text-xs leading-relaxed">
+              Empowering the next generation of e-commerce in Bangladesh with a seamless ecosystem.
+            </p>
+            <div className="flex items-center gap-2 text-xs font-medium text-blue-600 cursor-pointer hover:underline">
+              <Globe size={14} />
+              <span>English (BD)</span>
+            </div>
+          </div>
+
+          {/* Ecosystem Column */}
+          <div>
+            <h3 className="text-xs font-bold uppercase text-slate-900 mb-4 tracking-widest">Ecosystem</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/shop" className="hover:text-blue-500 transition-colors">Customer Marketplace</Link></li>
+              <li><Link href="/seller/login" className="flex items-center gap-1 hover:text-blue-500 transition-colors">Seller Center <ExternalLink size={12}/></Link></li>
+              <li><Link href="/brand-portal" className="hover:text-blue-600 transition-colors">Brand Solutions</Link></li>
+              <li><Link href="/logistics" className="hover:text-blue-600 transition-colors">BPS Logistics</Link></li>
+            </ul>
+          </div>
+
+          {/* Categories Column */}
+          <div>
+            <h3 className="text-xs font-bold uppercase text-slate-900 mb-4 tracking-widest">Top Categories</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/category/electronics" className="hover:text-blue-500 transition-colors">Electronics</Link></li>
+              <li><Link href="/category/fashion" className="hover:text-blue-500 transition-colors">Fashion</Link></li>
+              <li><Link href="/category/home" className="hover:text-blue-500 transition-colors">Home & Living</Link></li>
+              <li><Link href="/category/beauty" className="hover:text-blue-500 transition-colors">Beauty & Personal Care</Link></li>
+            </ul>
+          </div>
+
+          {/* Support Column */}
+          <div>
+            <h3 className="text-xs font-bold uppercase text-slate-900 mb-4 tracking-widest">Support</h3>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/help" className="hover:text-blue-500 transition-colors">Help Center</Link></li>
+              <li><Link href="/returns" className="hover:text-blue-500 transition-colors">Returns & Refunds</Link></li>
+              <li><Link href="/contact" className="hover:text-blue-500 transition-colors">Contact Us</Link></li>
+              <li><Link href="/track" className="hover:text-blue-500 transition-colors">Track Order</Link></li>
+            </ul>
+          </div>
+
+          {/* App Download Column */}
+          <div className="col-span-2 lg:col-span-1 space-y-4">
+            <h3 className="text-xs font-bold uppercase text-slate-900 mb-4 tracking-widest">Experience BPS App</h3>
+            <div className="flex flex-col gap-2">
+              <div className="h-10 w-32 bg-slate-900 rounded-md flex items-center justify-center text-white text-[10px] cursor-pointer hover:bg-slate-800 transition-all">
+                Download on App Store
+              </div>
+              <div className="h-10 w-32 bg-slate-900 rounded-md flex items-center justify-center text-white text-[10px] cursor-pointer hover:bg-slate-800 transition-all">
+                Get it on Google Play
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Bottom Bar */}
+      <div className="bg-slate-50 py-6 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-[11px]">
+            &copy; {currentYear} BPS-X Ecosystem for the Monash. Developed by <Link href="https://bpsnx.com" target='_blank' className="font-semibold text-slate-700">BPSNX</Link>.
+          </p>
+          <div className="flex gap-6 text-[11px]">
+            <Link href="/privacy" className="hover:text-slate-800">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-slate-800">Terms of Service</Link>
+            <Link href="/cookies" className="hover:text-slate-800">Cookies</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
