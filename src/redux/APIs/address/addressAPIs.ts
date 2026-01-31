@@ -1,12 +1,13 @@
 import { TagTypes } from '@/redux/tags/tagTypes'
-import { NewAddressFormValues } from '@/types/Common'
+import { CreateAddressPayload } from '@/types/Common'
 import { baseApi } from '../BaseAPIs'
 
 const ADDRESS_URL = '/address'
 
 export const addressApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    createAddress: build.mutation<NewAddressFormValues, NewAddressFormValues>({
+    // 🏠 Create Address
+    createAddress: build.mutation<any, CreateAddressPayload>({
       query: (payload) => ({
         url: `${ADDRESS_URL}/create-address`,
         method: 'POST',
@@ -50,7 +51,7 @@ export const { useCreateAddressMutation, useGetAllAddressesQuery } = addressApi
 
 // // src/redux/APIs/address/addressApi.ts
 // import { TagTypes } from '@/redux/tags/tagTypes'
-// import { NewAddressFormValues } from '@/types/Common'
+// import { CreateAddressPayload, NewAddressFormValues } from '@/types/Common'
 // import { baseApi } from '../BaseAPIs'
 
 // const ADDRESS_URL = '/address'

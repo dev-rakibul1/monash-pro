@@ -16,7 +16,7 @@ import {
 import { useSetVisitorCartMutation } from '@/redux/APIs/visitor/visitorAPIs'
 import { clearCart } from '@/redux/features/cart'
 import { useAppDispatch, useAppSelector } from '@/redux/hooks'
-import { NewAddressFormValues } from '@/types/Common'
+import { CreateAddressPayload, NewAddressFormValues } from '@/types/Common'
 import { useNotification } from '@/utils/Notify'
 
 import { getRTKErrorMessage } from '@/utils/rtkError'
@@ -92,13 +92,24 @@ const CheckoutCoordinator: React.FC = () => {
   const [createAddress, { isLoading }] = useCreateAddressMutation()
   const [setVisitorCart] = useSetVisitorCartMutation()
 
-  const visitorIdFromStorage =
-    typeof window !== 'undefined' ? localStorage.getItem('visitorId') || '' : ''
+  // State initialization for Visitor ID
+  const [visitorId, setVisitorId] = useState<string>('')
+
+  // Initialize visitorId from localStorage on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const storedId = localStorage.getItem('visitorId')
+      if (storedId) setVisitorId(storedId)
+    }
+  }, [])
+
   const customerId = profile?.id
-  const currentAddressId = visitorIdFromStorage
+  const currentAddressId = visitorId
 
   const { data: fetchedAddressesData, refetch } =
-    useGetAllAddressesQuery(currentAddressId)
+    useGetAllAddressesQuery(currentAddressId, {
+      skip: !currentAddressId && !customerId, // Skip if we have NEITHER
+    })
   const { data: fetchedOrderGroupData } = useGetOrderGroupQuery(orderId, {
     skip: !orderId,
   })
@@ -178,32 +189,43 @@ const CheckoutCoordinator: React.FC = () => {
     a => a.id === selectedAddressId
   )
 
-  const handleAddNewAddress = async (formValues: NewAddressFormValues) => {
+  const handleAddNewAddress = async (formValues: Omit<NewAddressFormValues, 'id'>) => {
     try {
       const payloadCustomerId: string | null = customerId || null
       let payloadVisitorId: string | null = null
 
       if (!payloadCustomerId) {
-        let existingVisitorId = localStorage.getItem('visitorId')
+        // Use existing state or check storage/create new
+        let existingVisitorId = visitorId || localStorage.getItem('visitorId')
         if (!existingVisitorId) {
           existingVisitorId = uuidv4()
           localStorage.setItem('visitorId', existingVisitorId)
+          setVisitorId(existingVisitorId) // Update state immediately
         }
         payloadVisitorId = existingVisitorId
       }
 
-      const payload = {
+      const payload: CreateAddressPayload = {
         ...formValues,
-        customerId: payloadCustomerId,
-        visitorId: payloadVisitorId,
+        customerId: payloadCustomerId || undefined,
+        visitorId: payloadVisitorId || undefined,
       }
 
-      console.log(payload)
+      console.log('Creating address with payload:', payload)
 
       const response = await createAddress(payload).unwrap()
+      console.log('Address creation response:', response)
+
+      // Handle potential API wrapper structure: { success: true, data: { ... } } or direct object
+      const createdAddressData = response?.data || response
+      const realAddressId = createdAddressData?.id
+
+      if (!realAddressId) {
+        console.warn('Backend did not return an Address ID. Using local fallback (might fail order).')
+      }
 
       const newAddress: NewAddressFormValues = {
-        id: response.id || uuidv4(),
+        id: realAddressId || uuidv4(),
         name: formValues.name,
         phone: formValues.phone,
         street: formValues.street,
@@ -217,9 +239,11 @@ const CheckoutCoordinator: React.FC = () => {
       setIsModalVisible(false)
       message.success('Address added successfully')
       refetch?.()
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to create address:', error)
-      message.error('Failed to create address. Please try again.')
+      const errorMsg = error?.data?.message || error?.message || 'Failed to create address. Please try again.'
+      const errorDetails = error?.data?.errorMessages?.map((e: any) => e.message).join(', ')
+      message.error(`${errorMsg}${errorDetails ? ': ' + errorDetails : ''}`)
     }
   }
 
@@ -312,7 +336,7 @@ const CheckoutCoordinator: React.FC = () => {
 
     const orderPayload = {
       customerId: profile?.id ?? null,
-      visitorId: !profile?.id ? currentAddressId : null,
+      visitorId: !profile?.id ? visitorId : null,
       status: 1,
       shippingCost: totals.shipping,
       products: productFromCart,

@@ -1,14 +1,14 @@
 import { NewAddressFormValues } from '@/types/Common'
 import {
-  BankOutlined,
-  CloseOutlined,
-  EnvironmentOutlined,
-  GlobalOutlined,
-  HomeOutlined,
-  MailOutlined,
-  PhoneOutlined,
-  SaveOutlined,
-  UserOutlined,
+    BankOutlined,
+    CloseOutlined,
+    EnvironmentOutlined,
+    GlobalOutlined,
+    HomeOutlined,
+    MailOutlined,
+    PhoneOutlined,
+    SaveOutlined,
+    UserOutlined,
 } from '@ant-design/icons'
 import { Button, Form, Input, Modal, Select, Switch } from 'antd'
 import React from 'react'
@@ -18,7 +18,7 @@ const { Option } = Select
 interface NewAddressModalProps {
   visible: boolean
   onClose: () => void
-  onSave: (values: NewAddressFormValues) => void
+  onSave: (values: Omit<NewAddressFormValues, 'id'>) => void
   isLoading: boolean
 }
 

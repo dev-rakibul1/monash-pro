@@ -312,7 +312,8 @@ export interface NewAddressFormValues {
   isDefault?: boolean
 }
 
-export interface CreateAddressPayload extends NewAddressFormValues {
+export interface CreateAddressPayload extends Omit<NewAddressFormValues, 'id'> {
+  id?: string
   customerId?: string
   visitorId?: string
 }
