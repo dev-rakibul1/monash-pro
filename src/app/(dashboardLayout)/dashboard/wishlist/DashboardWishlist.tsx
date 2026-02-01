@@ -71,7 +71,7 @@ const DashboardWishlist = () => {
           Your wishlist is empty
         </h3>
         <p className="text-[11px] text-gray-400 mb-8 mt-1">
-          You haven't added any favorite items yet.
+          You haven&apos;t added any favorite items yet.
         </p>
         <Link
           href="/products"

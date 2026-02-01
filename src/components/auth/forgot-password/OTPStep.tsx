@@ -43,8 +43,8 @@ export default function OTPStep({
           Verification Code
         </Title>
         <p className="text-[15px] text-gray-500">
-          We've sent a code to your email. Please enter it below to continue.{' '}
-          <br />
+          We&apos;ve sent a code to your email. Please enter it below to
+          continue. <br />
           <Space className="mt-2">
             <MailOutlined className="text-gray-400" />
             <b className="text-[#1a2a6c]">{maskedEmail}</b>
@@ -83,7 +83,7 @@ export default function OTPStep({
             loading={loading}
             size="large"
             block
-            className="!bg-[linear-gradient(135deg,#1a2a6c_0%,#2b5876_100%)] !border-none h-12 text-base font-semibold  "
+            className="bg-blue-600 !border-none h-12 text-base font-semibold  "
           >
             {loading ? 'Verifying...' : 'Verify & Continue'}
           </Button>

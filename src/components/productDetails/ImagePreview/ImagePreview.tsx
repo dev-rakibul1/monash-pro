@@ -11,6 +11,7 @@ import LightGallery from 'lightgallery/react'
 import 'lightgallery/css/lg-thumbnail.css'
 import 'lightgallery/css/lg-zoom.css'
 import 'lightgallery/css/lightgallery.css'
+import Image from 'next/image'
 
 interface GalleryItem {
   src: string
@@ -104,7 +105,9 @@ export const ImagePreview = ({
         onClick={openLightbox}
       >
         {/* Standard Image */}
-        <img
+        <Image
+          width={300}
+          height={300}
           src={galleryItems[activeIndex].src}
           alt="Product View"
           className="w-full h-full object-contain pointer-events-none transition-opacity duration-200"
@@ -154,7 +157,9 @@ export const ImagePreview = ({
             onMouseEnter={() => setActiveIndex(index)} // Alibaba 'Hover to Switch'
             onClick={() => setActiveIndex(index)}
           >
-            <img
+            <Image
+              width={300}
+              height={300}
               src={item.thumb}
               alt={`Thumb ${index}`}
               className="w-full h-full object-cover"
