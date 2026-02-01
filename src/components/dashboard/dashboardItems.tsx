@@ -13,7 +13,7 @@ import Link from 'next/link'
 
 export const getCustomerSidebarItems = (): MenuProps['items'] => [
   {
-    label: <Link href='/home'>Home</Link>,
+    label: <Link href="/home">Home</Link>,
     key: 'home',
     icon: <HomeOutlined />,
   },
@@ -49,11 +49,7 @@ export const getCustomerSidebarItems = (): MenuProps['items'] => [
         key: `/dashboard/orders`,
         icon: <ArrowRightOutlined />,
       },
-      {
-        label: <Link href={`/dashboard/order-tracking`}>Track Order</Link>,
-        key: `/dashboard/order-tracking`,
-        icon: <ArrowRightOutlined />,
-      },
+
       {
         label: <Link href={`/dashboard/returns`}>Return Requests</Link>,
         key: `/dashboard/returns`,
