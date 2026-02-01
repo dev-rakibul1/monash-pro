@@ -1,5 +1,5 @@
-const OrderTracking = () => {
-  return <div>OrderTracking</div>
+const page = () => {
+  return <div>page</div>
 }
 
-export default OrderTracking
+export default page

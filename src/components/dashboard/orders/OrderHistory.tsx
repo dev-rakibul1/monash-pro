@@ -3,7 +3,7 @@
 import { useGetOrderAllGroupQuery } from '@/redux/APIs/orderGroup/orderGroupApis'
 import { Skeleton, Switch, Table, Tag } from 'antd'
 import { motion } from 'framer-motion'
-import { ChevronDown, Clock, Eye, Package } from 'lucide-react'
+import { ChevronDown, Clock, Package, Truck } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
@@ -194,16 +194,16 @@ const OrderHistory = () => {
       ),
     },
     {
-      title: '',
+      title: 'Tracking',
       key: 'action',
-      align: 'right' as const,
+      // align: 'right' as const,
       width: 50,
       render: (_: any, record: any) => (
         <Link
-          href={`/dashboard/orders/${record.id}`}
+          href={`/dashboard/orders/order-tracking/${record.id}`}
           className="text-gray-300 hover:text-blue-600 transition-colors"
         >
-          <Eye size={16} />
+          <Truck size={16} />
         </Link>
       ),
     },
