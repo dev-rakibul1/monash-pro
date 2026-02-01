@@ -21,8 +21,19 @@ export const orderGroupApi = baseApi.injectEndpoints({
       }),
       providesTags: [TagTypes.orderGroup],
     }),
+
+    getCustomerSelfOrders: build.query({
+      query: (id: string) => ({
+        url: `${SELL_GROUP}/get-customer-self-orders/${id}`,
+        method: 'GET',
+      }),
+      providesTags: [TagTypes.orderGroup],
+    }),
   }),
 })
 
-export const { useGetOrderAllGroupQuery, useGetSingleOrderGroupsQuery } =
-  orderGroupApi
+export const {
+  useGetOrderAllGroupQuery,
+  useGetSingleOrderGroupsQuery,
+  useGetCustomerSelfOrdersQuery,
+} = orderGroupApi

@@ -1,6 +1,7 @@
 'use client'
 
-import { useGetOrderAllGroupQuery } from '@/redux/APIs/orderGroup/orderGroupApis'
+import { useGetProfileQuery } from '@/redux/APIs/customers/customerAPIs'
+import { useGetCustomerSelfOrdersQuery } from '@/redux/APIs/orderGroup/orderGroupApis'
 import { Skeleton, Switch, Table, Tag } from 'antd'
 import { motion } from 'framer-motion'
 import { ChevronDown, Clock, Package, Truck } from 'lucide-react'
@@ -27,23 +28,27 @@ const OrderHistory = () => {
     [],
   )
 
-  const { data, isLoading } = useGetOrderAllGroupQuery({
+  // API Integration
+  const { data: profile, isLoading: profileLoading } = useGetProfileQuery({
     pollingInterval: 60000,
   })
+  const customerId = profile?.data?.id
+  const { data: orders, isLoading: ordersLoading } =
+    useGetCustomerSelfOrdersQuery(customerId, { skip: !customerId })
+
+  const isLoading = profileLoading || ordersLoading
 
   const filteredData = useMemo(() => {
-    const list = Array.isArray(data) ? data : data?.data || []
+    const list = Array.isArray(orders) ? orders : orders?.data || []
     return activeTab === 'all'
       ? list
       : list.filter((o: any) => o.status === activeTab)
-  }, [data, activeTab])
+  }, [orders, activeTab])
 
   useEffect(() => {
-    if (showProducts) {
+    if (showProducts)
       setExpandedRowKeys(filteredData.map((item: any) => item.id))
-    } else {
-      setExpandedRowKeys([])
-    }
+    else setExpandedRowKeys([])
   }, [showProducts, filteredData])
 
   const onExpand = (expanded: boolean, record: any) => {
@@ -85,7 +90,7 @@ const OrderHistory = () => {
                   {item.product?.name}
                 </p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[9px] bg-blue-50 text-blue-600 px-1 py-0 rounded-sm font-bold uppercase">
+                  <span className="text-[9px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded-sm font-bold uppercase">
                     {item.product?.brand || 'N/A'}
                   </span>
                   <span className="text-[9px] text-gray-400 font-medium italic">
@@ -96,7 +101,7 @@ const OrderHistory = () => {
             </div>
             <div className="flex items-center gap-6 text-right">
               <div className="hidden sm:block">
-                <p className="text-[8px] text-gray-400 font-black uppercase tracking-tighter">
+                <p className="text-[8px] text-gray-400 font-black uppercase">
                   Unit
                 </p>
                 <p className="text-[11px] text-gray-600 font-bold">
@@ -104,7 +109,7 @@ const OrderHistory = () => {
                 </p>
               </div>
               <div>
-                <p className="text-[8px] text-gray-400 font-black uppercase tracking-tighter">
+                <p className="text-[8px] text-gray-400 font-black uppercase">
                   Qty
                 </p>
                 <p className="text-[11px] text-gray-800 font-black">
@@ -112,7 +117,7 @@ const OrderHistory = () => {
                 </p>
               </div>
               <div className="min-w-[50px]">
-                <p className="text-[8px] text-blue-400 font-black uppercase tracking-tighter">
+                <p className="text-[8px] text-blue-400 font-black uppercase">
                   Total
                 </p>
                 <p className="text-[12px] text-blue-600 font-black">
@@ -132,7 +137,7 @@ const OrderHistory = () => {
       dataIndex: 'uniqueId',
       width: 120,
       render: (id: string) => (
-        <span className="text-[11px] font-bold text-gray-800 uppercase tracking-tighter">
+        <span className="text-[11px] font-bold text-gray-800 uppercase">
           {id}
         </span>
       ),
@@ -166,7 +171,7 @@ const OrderHistory = () => {
       dataIndex: 'paymentMethod',
       width: 100,
       render: (m: string) => (
-        <span className="text-[10px] font-bold text-gray-500 uppercase italic tracking-tight">
+        <span className="text-[10px] font-bold text-gray-500 uppercase italic">
           {m}
         </span>
       ),
@@ -194,9 +199,8 @@ const OrderHistory = () => {
       ),
     },
     {
-      title: 'Tracking',
+      title: 'TRACK',
       key: 'action',
-      // align: 'right' as const,
       width: 50,
       render: (_: any, record: any) => (
         <Link
@@ -210,17 +214,21 @@ const OrderHistory = () => {
   ]
 
   if (isLoading)
-    return <Skeleton active paragraph={{ rows: 10 }} className="mt-8" />
+    return (
+      <div className="p-4 space-y-4">
+        <Skeleton active paragraph={{ rows: 8 }} />
+      </div>
+    )
 
   return (
     <div className="font-sans antialiased space-y-5">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
         <div className="space-y-0.5">
-          <h2 className="text-[15px] font-black uppercase tracking-tighter text-gray-900">
+          <h2 className="text-[15px] font-black uppercase text-gray-900 leading-none">
             Purchase History
           </h2>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+          <p className="text-[10px] text-gray-400 font-bold uppercase">
             Order logs & tracking
           </p>
         </div>
@@ -230,7 +238,7 @@ const OrderHistory = () => {
               size={13}
               className={showProducts ? 'text-blue-600' : 'text-gray-300'}
             />{' '}
-            Detailed
+            Detailed View
           </label>
           <Switch
             size="small"
@@ -244,7 +252,7 @@ const OrderHistory = () => {
       <div className="flex gap-4 overflow-x-auto no-scrollbar border-b border-gray-50">
         <button
           onClick={() => setActiveTab('all')}
-          className={`pb-2 text-[11px] font-bold uppercase tracking-widest transition-all border-b-2 whitespace-nowrap ${
+          className={`pb-2 text-[11px] font-bold uppercase transition-all border-b-2 whitespace-nowrap ${
             activeTab === 'all'
               ? 'border-gray-900 text-gray-900'
               : 'border-transparent text-gray-400 hover:text-gray-600'
@@ -256,7 +264,7 @@ const OrderHistory = () => {
           <button
             key={key}
             onClick={() => setActiveTab(Number(key))}
-            className={`pb-2 text-[11px] font-bold uppercase tracking-widest transition-all border-b-2 whitespace-nowrap ${
+            className={`pb-2 text-[11px] font-bold uppercase transition-all border-b-2 whitespace-nowrap ${
               activeTab === Number(key)
                 ? 'border-blue-600 text-blue-600'
                 : 'border-transparent text-gray-400 hover:text-gray-600'
@@ -288,7 +296,7 @@ const OrderHistory = () => {
             ),
           }}
           pagination={{
-            pageSize: 10,
+            pageSize: 8,
             hideOnSinglePage: true,
             className: 'p-4 text-[11px] font-bold uppercase',
             showTotal: t => (
